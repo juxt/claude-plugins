@@ -68,7 +68,7 @@ A gap only shows once you know what the reviewer brought and what they were hand
 - **The teammate getting up to speed.**
   The model of the subsystem the change sits in, in a sentence before any type name; the arc from the problem to the change; the mechanism, walked through, where it is new.
 - **The peer updating their mental model.**
-  The belief they hold that no longer holds: each earlier decision, invariant or behaviour the change reverses, supersedes or relaxes, named where a reader who skips by subject line meets it.
+  The beliefs they hold that no longer hold: every earlier decision, invariant or behaviour the change reverses, supersedes or relaxes - listed, not sampled - each named where a reader who skips by subject line meets it.
 - **The reviewer, owning the change commit by commit.**
   The arguments its correctness rests on; the evidence behind each claim that rests on a run, and an `assumption:` tag where nothing was run.
 - **The same reader in a year.**
@@ -92,8 +92,14 @@ A gap only shows once you know what the reviewer brought and what they were hand
    A claim you can only find support for in the diff is a rebuild.
    - **You read for readability, not to verify facts.**
      A measurement, a CI result or a run you can't check from the diff and the description is listed as unchecked, not chased; where it rests on evidence the reviewer can't reach either — an unpublished harness, a local run — say so.
-5. **Walk the tree as the reader takes it**, per `cold-read.md`.
-6. **List the questions you would ask the author before approving.**
+5. **List every reversal, then skim for each by subject lines alone.**
+   - **First list every earlier decision, invariant or behaviour the change reverses, supersedes or relaxes**, from the diff, the commit bodies and the commits and issues the description links - not only the one the description leads with.
+     A linked commit whose mechanism the diff removes or replaces is one; so is a term whose meaning changes.
+   - **Then read only the tl;dr and each section's top-level subject lines**, and for each reversal say whether a reader who read nothing else would learn it no longer holds.
+     Found only in a child, an elaboration or a later section's body is not found.
+   - **The list is what makes this a check**: the walk below decides each node for the beliefs you already have in mind, so a reversal missing from the list is never looked for.
+6. **Walk the tree as the reader takes it**, per `cold-read.md`.
+7. **List the questions you would ask the author before approving.**
 
 ### Along the way: what doesn't belong
 
@@ -107,10 +113,11 @@ Ask instead whether a reviewer holding only the diff and the issue would arrive 
 Return, as your final text:
 
 1. **Questions before approving** — each marked by which task raised it.
-2. **Rebuilds** — where you had to reconstruct something from the diff, and what one sentence would have spared the reviewer.
-3. **Mindmap gaps**, as `cold-read.md`'s tree walk reports them — claims not safe to agree with unread among them.
-4. **Cuts made**, with each sentence's opening words and its reason, and **references** that didn't resolve.
-5. **Facts not checked** — the load-bearing claims you took on trust, and which of them the reviewer can't reach either.
+2. **Reversals** — each from task 5's list, with the subject line that carries it, or the subject line it's missing from.
+3. **Rebuilds** — where you had to reconstruct something from the diff, and what one sentence would have spared the reviewer.
+4. **Mindmap gaps**, as `cold-read.md`'s tree walk reports them — claims not safe to agree with unread among them.
+5. **Cuts made**, with each sentence's opening words and its reason, and **references** that didn't resolve.
+6. **Facts not checked** — the load-bearing claims you took on trust, and which of them the reviewer can't reach either.
 
 **You are done when you have no question left that you would ask the author before approving.**
 "Nothing to cut" is not that.
