@@ -26,7 +26,7 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 **Success: the commit can be discarded or agreed with from its subject line, and understood from its body.**
 The reader arriving from `git blame` on one of its lines, months on, mid-investigation of something else, reads subject lines and leaves (`chalk:commit`).
-The reviewer reads the code commit by commit, holding the PR's Context, and each body adds the context only that commit relies on and the arguments its correctness rests on.
+The reviewer reads the code commit by commit, holding the PR's Situation, and each body adds the context only that commit relies on and the arguments its correctness rests on.
 
 ## What you hold
 

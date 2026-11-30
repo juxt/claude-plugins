@@ -14,12 +14,12 @@ Where two entries below overlap, put the material in one of them and don't split
 - **issue + PR** — the issue carries the problem, the prior art, the constraints and the direction.
   The PR opens `Resolves #N` and carries the theory as built: the model the change sits in, the mechanism, the decisions inside it.
   **It MUST NOT restate the problem**: assume the reader has read the issue.
-  Its Context MAY restate the model the issue's Potential approach sketched: the issue holds a direction, the PR the model as it landed.
+  Its Situation MAY restate the model the issue's Potential approach sketched: the issue holds a direction, the PR the model as it landed.
 
-- **standalone PR** — it carries the problem too, so the problem sections are inserted between Context and What changes: **Symptoms → Root cause** for a bug fix, **Problem** for a feature.
-  Context comes first so that the gap is stated against a model the reader already holds.
+- **standalone PR** — it carries the problem too, so the problem sections are inserted between Situation and What changes: **Symptoms → Root cause** for a bug fix, **Problem** for a feature.
+  Situation comes first so that the gap is stated against a model the reader already holds.
   **Those only.** Properties of a good solution, Prior art and Potential approach are design-space or forward-looking material, and a PR is retrospective — evaluation criteria written after the choice read as justification for it.
-  Current state is dropped too: Context holds what still holds, and What changes what no longer does.
+  Current state is dropped too: Situation holds what still holds, and What changes what no longer does.
 
 **The issue is a living document; the PR freezes at merge.**
 That is why an issue MAY hold marked speculation — it has a mechanism for resolving it — and a PR mostly may not.
@@ -46,7 +46,7 @@ It surfaces in four places, and MUST be carried in each.
 ## Link the earlier decisions that still bind
 
 **A PR, an issue and a commit's body link each earlier decision whose constraint still binds this work, and each one this work changes.**
-On a PR a binding one goes in Context and a changed one in What changes, at the delta it was the before of; on an issue both go in the tl;dr mindmap's context branch.
+On a PR a binding one goes in Situation and a changed one in What changes, at the delta it was the before of; on an issue both go in the tl;dr mindmap's context branch.
 The prior art is Nygard's ADRs, where a decision links the one it supersedes with the new reasons; we depart in linking the record where it already lives — a PR, an issue, a commit, an ADR — rather than keeping a decision log of our own.
 
 - **A constraint is named at its link**: "writes stay single-threaded (#4120, for the log's ordering)" lets the reader follow it back to where it was set, and re-check whether its premise still holds.
@@ -55,7 +55,7 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
   Unmarked, the next reader re-litigates it, or reverts to it from its own record.
   It is the dated rejection's other half: that one tells the reader what to re-check before reopening a road, this one says the road was reopened and what had changed.
 
-- **A commit's body links a decision the commit changes even where its PR already does, and a constraint that binds that commit alone**; one that binds the whole change stays in the PR's Context.
+- **A commit's body links a decision the commit changes even where its PR already does, and a constraint that binds that commit alone**; one that binds the whole change stays in the PR's Situation.
   The reader arriving from `git blame` holds only the commit, and the decision it reverses is most likely an earlier commit they read next.
 
 - **An earlier decision with no live constraint on this work stays out**, however much of the model it shaped — history the reader doesn't need is the before restated.
@@ -91,17 +91,17 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
 
     - **On an issue, the earlier decisions that still bind the work, and any it changes, are context too**, linked per *Link the earlier decisions that still bind*.
 
-  - **On a PR resolving an issue the abstract names the thing that changes, and what changes in it**; the context half is the issue link and the why-now only, since the model is Context's.
+  - **On a PR resolving an issue the abstract names the thing that changes, and what changes in it**; the context half is the issue link and the why-now only, since the model is Situation's.
     Where the change adds a capability, name the capability — "you can now query across blocks without a full scan" — never its significance.
 
-- **Context** — **PR only, right after the tl;dr on every path; cut only where a senior engineer on the project already holds it.**
-  **What the reader must hold for What changes to read as the answer** — Minto's *Situation*, the statements a reader accepts before the change is put to them, and Google design docs' "Context and scope".
+- **Situation** — **PR only, right after the tl;dr on every path; cut only where a senior engineer on the project already holds it.**
+  **What the reader must hold for What changes to read as the answer: it situates them** — Minto's *Situation*, the statements a reader accepts before the change is put to them; Google design docs' "Context and scope" is the same section.
   It never restates the problem, which on the issue + PR path stays the issue's.
 
   - **It is a short succession of what still holds**: the subsystem's model in a sentence before any type name, then each fact the change turns on — who calls it, its shape, an analogue the reader already knows, the constraints that still bind — each a subject the reader can agree with unread.
 
   - **It states nothing the change alters.**
-    What was true and is no longer is What changes', at its delta; a Context subject that tells that history hides the reversal from a reader who skips by subject line.
+    What was true and is no longer is What changes', at its delta; a Situation subject that tells that history hides the reversal from a reader who skips by subject line.
 
   - **It links the earlier decisions whose constraints still bind the change**, per *Link the earlier decisions that still bind*.
 
@@ -118,7 +118,7 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
 
   - **What writers drop is the gap itself.**
     A description of today's behaviour with no statement of what it can't do leaves the reader to infer the problem from the absence of a feature.
-    Today's behaviour goes in Current state on an issue, or in Context on a PR; the gap stays here.
+    Today's behaviour goes in Current state on an issue, or in Situation on a PR; the gap stays here.
 
 - **Current state** — **only where today's behaviour holds details the reader needs to see the problem or bound its solution.**
   A `###` under Problem on a feature; its own section on a bug.
@@ -185,7 +185,7 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
   Written to PEP's **"How to Teach This"** test: how would you explain this to someone who already knows the old system?
 
   **It is one tree of deltas, and each top-level bullet is one**: what was true and why, what is true now and why, and what follows from it.
-  It opens with the change in a sentence; where Context is cut, with the model first.
+  It opens with the change in a sentence; where Situation is cut, with the model first.
   Where the change introduces an algorithm or a process, it carries a worked example aimed at the path that isn't obvious.
 
   - **Each delta MUST name the fact that was true and is no longer**, per `chalk:voice`.

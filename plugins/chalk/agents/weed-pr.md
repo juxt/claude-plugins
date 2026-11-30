@@ -81,7 +81,7 @@ A gap only shows once you know what the reviewer brought and what they were hand
 
 **Do each task from the description alone, then check against the diff.**
 
-1. **Where Context is present, or the reviewer wouldn't already hold the model, say from the tl;dr and Context alone what the subsystem is and where the change sits in it.**
+1. **Where Situation is present, or the reviewer wouldn't already hold the model, say from the tl;dr and Situation alone what the subsystem is and where the change sits in it.**
    Report where you can't, or where you needed What changes or the diff to do it.
 2. **Explain the change to a teammate in three sentences.**
    Mark each sentence you could only write from the diff, and report it.
