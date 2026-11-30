@@ -40,15 +40,15 @@ Where the author worked in a session nobody watched — a background agent, a lo
 - **Resolves an issue** — the palette's `issue + PR` mode.
   Reference it at the top: `Resolves #N` where merging it finishes the issue, `Part of #N` where the issue stays open afterwards. What this adds is the theory as built: the model the change sits in, how the problem shaped it, the decisions, the trade-offs, the dead ends.
 
-  **tl;dr → Context → What changes → Usage / migration → Evidence → Consequences → Out of scope → Alternative approaches → Open questions**
+  **tl;dr → Situation → What changes → Usage / migration → Evidence → Out of scope → Alternative approaches → Open questions**
 
 - **Standalone** — the palette's `standalone PR` mode: there is no issue, so this description carries the problem itself.
   **The first line MUST state what and why** — the line that would have been a reference has to do the issue's opening job instead.
   A *why now* belongs there only where the session has one; you MUST NOT invent one.
 
-  - **fixing a bug** — **tl;dr → Context → Symptoms → Root cause → What changes → Usage / migration → Evidence → Consequences → Alternative approaches (optional) → Open questions**
+  - **fixing a bug** — **tl;dr → Situation → Symptoms → Root cause → What changes → Usage / migration → Evidence → Alternative approaches (optional) → Open questions**
 
-  - **adding a feature** — **tl;dr → Context → Problem → What changes → Usage / migration → Evidence → Consequences → Out of scope → Alternative approaches → Open questions**
+  - **adding a feature** — **tl;dr → Situation → Problem → What changes → Usage / migration → Evidence → Out of scope → Alternative approaches → Open questions**
 
 Each section's content is in the palette, and not every change needs every section — but where a section appears, this is its position.
 
@@ -125,10 +125,9 @@ It is the theory distilled across the branch.
 
 **Open one or two levels of abstraction above the work**, per `chalk:voice`'s hourglass.
 
-**Open with Context: teach the model of the subsystem the change sits in, before any type name.**
-State the model in a sentence, then descend: its callers, its shape, an analogue the reader already knows, and what the old state cost.
-**What changes then opens with the delta**, and descends: the mechanism, then the decisions inside it, then the specifics.
-Where Context is cut, What changes opens with the model in a sentence instead.
+**Open with Situation: what the reader must hold for What changes to read as the answer**, as a short succession of what still holds, the model first and before any type name.
+**What changes is then one tree of deltas**: each names what was true and why, what is true now and why, and what follows, with the mechanism and decisions under the delta they belong to.
+Where Situation is cut, What changes opens with the model in a sentence instead.
 Name what would surprise someone familiar with the subsystem, and don't assume the reader holds the model you built while implementing.
 
 - **A new algorithm or process gets a worked example, aimed at the path that isn't obvious.**
@@ -148,7 +147,7 @@ It reads the description cold, as the reviewer, attempts the reviewer's job from
 
 ## Opening it
 
-**The PR opens only after the description is weeded**, until `weed-pr` has no question left.
+**The PR opens only after the description is weeded**, until `weed-pr` has no `high` or `medium` question left.
 Every commit message on the branch was weeded when it was written (`chalk:commit`), so this skill weeds none.
 
 **Delegate to the chalk github agent**, once the branch is pushed.

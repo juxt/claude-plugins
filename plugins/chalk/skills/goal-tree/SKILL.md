@@ -43,7 +43,7 @@ So it is an annotation on the node, not a child of it, and so is an assumption t
   Prose asks someone not to revert a constraint; a test refuses to let them, and only a test has a decay alarm.
   Annotations carry the ones no test can hold.
 
-- **A constraint this work creates is not an annotation** — it is inherited, and lives in the PR's Consequences.
+- **A constraint this work creates is not an annotation** — it is inherited, and lives in the PR's What changes, under the delta that creates it.
 
 ## Marks on the tree
 

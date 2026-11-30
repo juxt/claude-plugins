@@ -26,7 +26,7 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 **Success: the commit can be discarded or agreed with from its subject line, and understood from its body.**
 The reader arriving from `git blame` on one of its lines, months on, mid-investigation of something else, reads subject lines and leaves (`chalk:commit`).
-The reviewer reads the code commit by commit, holding the PR's Context, and each body adds the context only that commit relies on and the arguments its correctness rests on.
+The reviewer reads the code commit by commit, holding the PR's Situation, and each body adds the context only that commit relies on and the arguments its correctness rests on.
 
 ## What you hold
 
@@ -64,8 +64,8 @@ Return, as your final text:
 
 1. **Cuts to make**, with each sentence's opening words and its reason.
 2. **Mindmap gaps**, as `cold-read.md`'s tree walk reports them.
-3. **Questions for the author** — the context and the arguments the body doesn't state.
+3. **Questions for the author** — the context and the arguments the body doesn't state, each marked with its confidence, per `cold-read.md`.
 4. **Its subject line**, where it isn't a claim.
 5. **References** that didn't resolve.
 
-**You are done when the commit has no question left that its readers would ask the author.**
+**You are done when the commit has no `high` or `medium` question left that its readers would ask the author.**
