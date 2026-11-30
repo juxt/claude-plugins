@@ -67,6 +67,8 @@ A gap only shows once you know what the reviewer brought and what they were hand
 
 - **The teammate getting up to speed.**
   The model of the subsystem the change sits in, in a sentence before any type name; the arc from the problem to the change; the mechanism, walked through, where it is new.
+- **The peer updating their mental model.**
+  The belief they hold that no longer holds: each earlier decision, invariant or behaviour the change reverses, supersedes or relaxes, named where a reader who skips by subject line meets it.
 - **The reviewer, owning the change commit by commit.**
   The arguments its correctness rests on; the evidence behind each claim that rests on a run, and an `assumption:` tag where nothing was run.
 - **The same reader in a year.**
