@@ -43,6 +43,22 @@ It surfaces in four places, and MUST be carried in each.
 - **A rejection whose premise could expire MUST be dated.**
   "Rejected on 2026-05-23 because the driver had no batch API" tells the next reader what to re-check; an undated one asks them to take it on trust forever.
 
+## Link the earlier decisions that still bind
+
+**A PR's Context, an issue's context and a commit's body link each earlier decision whose constraint still binds this work, and each one this work changes** — on an issue, in the tl;dr mindmap's context branch.
+The prior art is Nygard's ADRs, where a decision links the one it supersedes with the new reasons; we depart in linking the record where it already lives — a PR, an issue, a commit, an ADR — rather than keeping a decision log of our own.
+
+- **A constraint is named at its link**: "writes stay single-threaded (#4120, for the log's ordering)" lets the reader follow it back to where it was set, and re-check whether its premise still holds.
+
+- **A decision this work changes MUST be named as changed, with what it was and the new reasons.**
+  Unmarked, the next reader re-litigates it, or reverts to it from its own record.
+  It is the dated rejection's other half: that one tells the reader what to re-check before reopening a road, this one says the road was reopened and what had changed.
+
+- **A commit's body links a decision the commit changes even where its PR already does, and a constraint that binds that commit alone**; one that binds the whole change stays in the PR's Context.
+  The reader arriving from `git blame` holds only the commit, and the decision it reverses is most likely an earlier commit they read next.
+
+- **An earlier decision with no live constraint on this work stays out**, however much of the model it shaped — history the reader doesn't need is the before restated.
+
 ## The sections
 
 - **tl;dr** — **compulsory on every path.**
@@ -72,6 +88,8 @@ It surfaces in four places, and MUST be carried in each.
     - **Where the unblocking is a graph edge, wire the edge.**
       GitHub renders blocked-by with nobody maintaining it, so name the downstream in a clause rather than re-listing what the graph already shows.
 
+    - **On an issue, the earlier decisions that still bind the work, and any it changes, are context too**, linked per *Link the earlier decisions that still bind*.
+
   - **On a PR resolving an issue the abstract names the thing that changes, and what changes in it**; the context half is the issue link and the why-now only, since the model is Context's.
     Where the change adds a capability, name the capability — "you can now query across blocks without a full scan" — never its significance.
 
@@ -85,6 +103,8 @@ It surfaces in four places, and MUST be carried in each.
     Current state is an issue's before, as states and events; Problem is the gap; Context is what the reader must hold for either to make sense.
 
   - **It states the before only as far as it places the reader**; What changes names the fact that changed.
+
+  - **It links the earlier decisions whose constraints still bind the change, and any it changes**, per *Link the earlier decisions that still bind*.
 
 - **Problem**
   **What someone can't do today, and what it costs them.**

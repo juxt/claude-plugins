@@ -71,6 +71,7 @@ A gap only shows once you know what the reviewer brought and what they were hand
   The arguments its correctness rests on; the evidence behind each claim that rests on a run, and an `assumption:` tag where nothing was run.
 - **The same reader in a year.**
   The decisions the change settled and what forced each, and the roads not taken, so neither gets reopened.
+  The earlier decisions whose constraints still bind it, each linked with its constraint named, and any it changes, linked and named as changed with what it was and the new reasons, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*; a changed decision with no link, or no new reasons, is a gap.
 
 **Report what is absent as a question to the author** — "What does the rest of the engine call this subsystem for?", "Which invariant does the picker rely on to write groups in order?".
 

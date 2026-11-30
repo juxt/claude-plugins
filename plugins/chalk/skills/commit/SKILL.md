@@ -72,7 +72,8 @@ You MUST load these skills first:
    **The body runs: this commit's own context, if any, then what changed, naming the fact that was true and no longer is, then the decisions, each a bullet of a mindmap, per `chalk:voice`.**
    - **Its context is only what this commit relies on that the PR's Context doesn't give**, such as an invariant this commit sets up; often there is none, and the body opens with the change.
      Its readers have read the PR, or know the area and reach the PR from `git blame`, or are reading a change simple enough to need none.
-   - **A commit that lands without a PR carries the model a PR's Context would**, since it is the only artefact.
+   - **It links an earlier decision this commit changes, and one whose constraint binds this commit alone**, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*.
+   - **A commit that lands without a PR carries what a PR's Context would** — the model, and the earlier decisions it links per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind* — since it is the only artefact.
    Your reader arrived from `git blame` on one of these lines months on, mid-investigation of something else, so they are the most impatient reader any chalk artefact has: they will read subject lines and leave. Each one MUST be discardable against that investigation, or agreeable without the body.
 
    - **No headings.**

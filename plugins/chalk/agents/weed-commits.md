@@ -51,6 +51,7 @@ The reviewer reads the code commit by commit, holding the PR's Context, and each
 - **Test the subject line as a claim the diff makes true**, not an imperative or a topic.
 - **A body that relies on context neither it nor its PR gives is a gap against that commit.**
 - **A commit that lands without a PR and lacks the model the change sits in is a gap against that commit**, unless the change is trivial.
+- **A commit that changes an earlier decision without linking it, or without what it was and the new reasons, is a gap against that commit**, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*; so is a commit missing a decision whose constraint binds it alone, or, landing without a PR, any whose constraint still binds it.
 - **A commit whose correctness rests on an argument its body doesn't state is a gap against that commit.**
   For each load-bearing claim, find its argument in the body and what change would break it; one you can only support by rebuilding it from the diff is a gap.
 - **A commit typed as a refactoring or tidy changes no behaviour**: one whose diff or body shows a behaviour change, error paths included, is a gap against that commit.

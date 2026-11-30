@@ -53,9 +53,10 @@ The one arriving after it closed can tell why it mattered and what became of it.
 
 **Take each of `chalk:issue`'s readers in turn, and ask what they need and whether the body has it.**
 
-- **The one picking it up**: the problem as a deficiency, not a mechanism; the *why now*, where there is one; the constraints, marked essential or accidental; on the feature path, what a good solution has to satisfy and the direction, as a goal tree; what is out of scope that they'd otherwise assume is in.
+- **The one picking it up**: the problem as a deficiency, not a mechanism; the *why now*, where there is one; the constraints, marked essential or accidental, and the earlier decisions they were set by, linked where they still bind; on the feature path, what a good solution has to satisfy and the direction, as a goal tree; what is out of scope that they'd otherwise assume is in.
 - **The one matching a symptom**: an abstract in the terms they arrive with; on the bug path, the literal error text, version and triggering condition.
 - **The one arriving after it closed**: why it mattered, and no question left open that reads as unfinished work.
+- **Every reader**: an earlier decision the issue changes, linked and named as changed, with what it was and the new reasons, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*; one with no link, or no new reasons, is a gap.
 
 **Report what is absent as a question to the filer** — "What does a user see when this fails?", "What made the lock approach unworkable?".
 
