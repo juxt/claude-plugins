@@ -14,12 +14,12 @@ Where two entries below overlap, put the material in one of them and don't split
 - **issue + PR** — the issue carries the problem, the prior art, the constraints and the direction.
   The PR opens `Resolves #N` and carries the theory as built: the model the change sits in, the mechanism, the decisions inside it.
   **It MUST NOT restate the problem**: assume the reader has read the issue.
-  Its Context MAY restate the model where the issue's Potential approach already sketches it — the issue holds a direction, the PR the model as it landed, and each has to stand for its own reader.
+  Its Context MAY restate the model the issue's Potential approach sketched: the issue holds a direction, the PR the model as it landed.
 
 - **standalone PR** — it carries the problem too, so the problem sections are inserted between Context and What changes: **Symptoms → Root cause** for a bug fix, **Problem** for a feature.
   Context comes first so that the gap is stated against a model the reader already holds.
   **Those only.** Properties of a good solution, Prior art and Potential approach are design-space or forward-looking material, and a PR is retrospective — evaluation criteria written after the choice read as justification for it.
-  Current state is dropped too: Context states the before only as far as it places the reader, What changes names what was true and no longer is, and a further account of the before splits it.
+  Current state is dropped too: Context holds what still holds, and What changes what no longer does.
 
 **The issue is a living document; the PR freezes at merge.**
 That is why an issue MAY hold marked speculation — it has a mechanism for resolving it — and a PR mostly may not.
@@ -45,7 +45,8 @@ It surfaces in four places, and MUST be carried in each.
 
 ## Link the earlier decisions that still bind
 
-**A PR's Context, an issue's context and a commit's body link each earlier decision whose constraint still binds this work, and each one this work changes** — on an issue, in the tl;dr mindmap's context branch.
+**A PR, an issue and a commit's body link each earlier decision whose constraint still binds this work, and each one this work changes.**
+On a PR a binding one goes in Context and a changed one in What changes, at the delta it was the before of; on an issue both go in the tl;dr mindmap's context branch.
 The prior art is Nygard's ADRs, where a decision links the one it supersedes with the new reasons; we depart in linking the record where it already lives — a PR, an issue, a commit, an ADR — rather than keeping a decision log of our own.
 
 - **A constraint is named at its link**: "writes stay single-threaded (#4120, for the log's ordering)" lets the reader follow it back to where it was set, and re-check whether its premise still holds.
@@ -93,18 +94,16 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
   - **On a PR resolving an issue the abstract names the thing that changes, and what changes in it**; the context half is the issue link and the why-now only, since the model is Context's.
     Where the change adds a capability, name the capability — "you can now query across blocks without a full scan" — never its significance.
 
-- **Context** — **PR only, right after the tl;dr on every path; cut only where a senior engineer on the project already holds the model.**
-  **The model of the subsystem the change sits in, one level above the change**, for a reader who doesn't hold that model — Google design docs' "Context and scope".
-  It places the model and never restates the problem, which on the issue + PR path stays the issue's.
+- **Context** — **PR only, right after the tl;dr on every path; cut only where a senior engineer on the project already holds it.**
+  **What the reader must hold for What changes to read as the answer** — Minto's *Situation*, the statements a reader accepts before the change is put to them, and Google design docs' "Context and scope".
+  It never restates the problem, which on the issue + PR path stays the issue's.
 
-  - **It opens with the model in a sentence, before any type name**, then descends: who calls the subsystem, what shape it has, an analogue the reader already knows, and what the old state cost.
+  - **It is a short succession of what still holds**: the subsystem's model in a sentence before any type name, then each fact the change turns on — who calls it, its shape, an analogue the reader already knows, the constraints that still bind — each a subject the reader can agree with unread.
 
-  - **It is neither Current state nor Problem.**
-    Current state is an issue's before, as states and events; Problem is the gap; Context is what the reader must hold for either to make sense.
+  - **It states nothing the change alters.**
+    What was true and is no longer is What changes', at its delta; a Context subject that tells that history hides the reversal from a reader who skips by subject line.
 
-  - **It states the before only as far as it places the reader**; What changes names the fact that changed.
-
-  - **It links the earlier decisions whose constraints still bind the change, and any it changes**, per *Link the earlier decisions that still bind*.
+  - **It links the earlier decisions whose constraints still bind the change**, per *Link the earlier decisions that still bind*.
 
 - **Problem**
   **What someone can't do today, and what it costs them.**
@@ -180,17 +179,27 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
   Where the issue has a Current state, the future state is written in its vocabulary — the same states and events — so the reader sees the difference rather than reconstructing it.
 
   A child MAY be a link to the issue that owns that part, and under `chalk:issue`'s one-piece-or-children rule the tree doubles as the sub-issue skeleton — which is why it is compulsory on a parent issue.
-  **It dies on the PR side**: a PR is retrospective, and what landed is What changes and Consequences.
+  **It dies on the PR side**: a PR is retrospective, and what landed is What changes.
 
 - **What changes** — **compulsory.**
   Written to PEP's **"How to Teach This"** test: how would you explain this to someone who already knows the old system?
 
-  **It opens with the delta, in a sentence, against the model Context set up**, then descends: the mechanism — walked through, where it is new — then the specifics.
-  **Where Context is cut, it opens with the model in a sentence instead.**
+  **It is one tree of deltas, and each top-level bullet is one**: what was true and why, what is true now and why, and what follows from it.
+  It opens with the change in a sentence; where Context is cut, with the model first.
   Where the change introduces an algorithm or a process, it carries a worked example aimed at the path that isn't obvious.
 
-  **It MUST name the fact that was true and is no longer**, per `chalk:voice`.
-  **Where the old fact is just the negation of the new one, the new one names it**: "group-by now spills" says what was true before, and a second sentence saying so is surplus.
+  - **Each delta MUST name the fact that was true and is no longer**, per `chalk:voice`.
+    **Where the old fact is just the negation of the new one, the new one names it**: "group-by now spills" says what was true before, and a second sentence saying so is surplus.
+
+  - **A delta that reverses an earlier decision links it**, named as changed with the new reasons, per *Link the earlier decisions that still bind*.
+
+  - **What follows sits under the delta it follows from** — Nygard's ADR *Consequences*, kept with its cause so the reader can tell which change brought it.
+    One that follows from the change as a whole is a top-level bullet of its own.
+    - **Risks and constraints**: what we now need to be careful of, and what the work now imposes.
+    - **Breaking changes**: users with problem A will need to B.
+    - **Operational**: what is different for whoever is on call — a new failure mode, a metric that now means something else.
+    - **Gotchas**, as Chesterton's fence: **we do it like X because Y**; "be careful of Z" with no reason is an unlabelled fence.
+    - **Measurements** recorded nowhere else — "p99 340ms → 40ms on the 10M-row fixture" — once, here, or in a section named for what it shows, such as "Performance", where it is the change's point; the tl;dr may quote its headline.
 
   - **For an equivalence change: "Behaviour is unchanged."**
     Three words.
@@ -220,21 +229,6 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
   - **What wasn't run is tagged `assumption:` at the claim it bears on**, per *State the confidence*.
 
   - **A test-plan checklist belongs nowhere in the description**, since CI renders it.
-
-- **Consequences**
-  Nygard's ADR field: what is different as a result, and now inherited.
-
-  - **Risks / constraints** — what we now need to be careful of.
-
-  - **Breaking changes** — users with problem A will need to B.
-
-  - **Operational** — what is different for whoever is on call: a new failure mode, a metric that now means something else, a thing that fails differently.
-
-  - **Gotchas** — Chesterton's fence: **we do it like X because Y**.
-    "Be careful of Z" with no reason is an unlabelled fence.
-
-  - **Measurements** — what the change did to performance or footprint, where it is recorded nowhere else: "p99 340ms → 40ms on the 10M-row fixture".
-    A benchmark belongs here once, or in a section of its own named for what it shows, such as "Performance", where it is the change's point; the tl;dr may quote its headline.
 
 - **Out of scope**
   **Only the counter-intuitive exclusions**: what would a reasonable reader think is in scope here, and isn't?
