@@ -112,12 +112,12 @@ Ask instead whether a reviewer holding only the diff and the issue would arrive 
 
 Return, as your final text:
 
-1. **Questions before approving** — each marked by which task raised it.
+1. **Questions before approving** — each marked with its confidence, per `cold-read.md`, and by which task raised it, `high` first.
 2. **Reversals** — each from task 5's list, with the subject line that carries it, or the subject line it's missing from.
 3. **Rebuilds** — where you had to reconstruct something from the diff, and what one sentence would have spared the reviewer.
 4. **Mindmap gaps**, as `cold-read.md`'s tree walk reports them — claims not safe to agree with unread among them.
 5. **Cuts made**, with each sentence's opening words and its reason, and **references** that didn't resolve.
 6. **Facts not checked** — the load-bearing claims you took on trust, and which of them the reviewer can't reach either.
 
-**You are done when you have no question left that you would ask the author before approving.**
+**You are done when you have no `high` or `medium` question left that you would ask the author before approving.**
 "Nothing to cut" is not that.

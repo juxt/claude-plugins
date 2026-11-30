@@ -147,7 +147,7 @@ It reads the description cold, as the reviewer, attempts the reviewer's job from
 
 ## Opening it
 
-**The PR opens only after the description is weeded**, until `weed-pr` has no question left.
+**The PR opens only after the description is weeded**, until `weed-pr` has no `high` or `medium` question left.
 Every commit message on the branch was weeded when it was written (`chalk:commit`), so this skill weeds none.
 
 **Delegate to the chalk github agent**, once the branch is pushed.

@@ -64,8 +64,8 @@ Return, as your final text:
 
 1. **Cuts to make**, with each sentence's opening words and its reason.
 2. **Mindmap gaps**, as `cold-read.md`'s tree walk reports them.
-3. **Questions for the author** — the context and the arguments the body doesn't state.
+3. **Questions for the author** — the context and the arguments the body doesn't state, each marked with its confidence, per `cold-read.md`.
 4. **Its subject line**, where it isn't a claim.
 5. **References** that didn't resolve.
 
-**You are done when the commit has no question left that its readers would ask the author.**
+**You are done when the commit has no `high` or `medium` question left that its readers would ask the author.**

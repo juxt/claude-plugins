@@ -84,9 +84,9 @@ The one arriving after it closed can tell why it mattered and what became of it.
 
 Return, as your final text:
 
-1. **Questions for the filer** — each marked by which reader raised it. **A missing *why* is marked blocking**: there is no diff to recover it from later.
+1. **Questions for the filer** — each marked with its confidence, per `cold-read.md`, and by which reader raised it. **A missing *why* is `high`**: there is no diff to recover it from later.
 2. **Mindmap gaps**, as `cold-read.md`'s tree walk reports them — claims not safe to agree with unread among them.
 3. **Cuts made**, with each sentence's opening words and its reason, and **references** that didn't resolve.
 
-**You are done when no reader has a question left they would ask the filer.**
+**You are done when no reader has a `high` or `medium` question left they would ask the filer.**
 "Nothing to cut" is not that.

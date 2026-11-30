@@ -23,7 +23,8 @@ The author can't see what the draft leaves out, because the author holds what it
   - **Where only the user can answer, relay the question as written.**
     Where the user can't be asked now, record it, and carry it into the artefact as an open question marked for them.
 
-- **The loop ends when the agent has no question left**, or when only questions marked for the user remain.
+- **The loop ends when the agent has no `high` or `medium` question left**, or when only questions marked for the user remain.
+  A `low` one you MAY leave, saying so.
 
 - **A redraft keeps every answer earlier rounds settled.**
   Restructuring a node to close one gap is where an earlier answer gets dropped.
@@ -105,7 +106,14 @@ Report what fails; do not repair it.
 
 ### Report questions, never answers
 
-**Each gap goes back as a question, worded to be relayed to the author verbatim.**
+**Each gap goes back as a question, worded to be relayed to the author verbatim, and marked with your confidence that a reader holding only the draft gets stuck or misled there.**
+
+- **`high`** — you met it doing the reader's job: you couldn't go on, or went on believing something false.
+- **`medium`** — they would, unless they bring something you can't confirm they hold.
+- **`low`** — a doubt, or a reader's preference.
+
+Report `high` first: the caller reads down until the confidence stops mattering to them.
+
 Only the author holds what the draft was meant to carry, so a gap filled from the codebase or the diff is a guess about it; you MUST NOT invent an answer.
 
 ### Re-reading a redraft

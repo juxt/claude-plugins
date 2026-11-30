@@ -85,7 +85,7 @@ You MUST load these skills first:
 3. **Weed the message.**
 
    **Delegate to the `weed-commits` agent** over the drafted message, in a file, beside the diff it describes — the staged diff, or for a reword the commit's — passing the base branch, the commit's PR or whether it lands without one, and nothing of the session's reasoning.
-   Apply its findings to the draft, and send it back until it has no question left.
+   Apply its findings to the draft, and send it back until it has no `high` or `medium` question left.
 
 4. **Commit, or for a reword hand the message back.**
 
