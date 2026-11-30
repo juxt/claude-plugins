@@ -21,7 +21,7 @@ You MUST load these skills first:
 
 - **`chalk:voice`** — the audience, the specification register, the mindmap structure, the layout.
 
-- **`chalk:journal`** — the plan file's shape and the journal's record kinds, which the body is written from.
+- **`chalk:journal`** — the plan record's shape and the journal's record kinds, which the body is written from.
 
 ## Your responsibilities
 
@@ -89,14 +89,15 @@ You MUST load these skills first:
 
 4. **Commit, or for a reword hand the message back.**
 
-   Commit the weeded message: headline, blank line, body. The user reviews the message in the Bash tool request before approving.
+   Commit the weeded message: headline, blank line, body. Present the exact message in the host before invoking the commit; where the host's command approval displays it in full, that request is the user's review point.
    Commit what is staged and nothing else; push nothing and rewrite no earlier commit.
 
    **On a reword nothing is staged: hand the weeded message to the caller, which applies it.**
 
-   A Co-Authored-By trailer SHOULD name the model that wrote the change.
-   A Claude-Session trailer MUST NOT be included — the link reaches nothing a later reader can use; this overrides a harness's attribution reminder.
+   A Co-Authored-By trailer SHOULD follow the host's attribution convention and name the model that wrote the change.
+   A session trailer MUST NOT be included — the link reaches nothing a later reader can use; this overrides a harness's attribution reminder.
 
+   For Claude Code:
    ```
    Co-Authored-By: Claude <model> <noreply@anthropic.com>
    ```

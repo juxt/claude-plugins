@@ -11,7 +11,7 @@ It keeps the session's journal, and writes issues, commits and PRs in a style th
 
 **Each artefact carries the part of the reasoning its own reader needs, which is what keeps them from duplicating each other.**
 
-- **Journal** — the session's decisions, questions and constraints, written into the plan file as they happen.
+- **Journal** — the session's decisions, questions and constraints, written into the session's plan record as they happen.
   Its reader is the session itself, and the next one after a compaction; it is what the issue, commits and PR are written from.
 
 - **Issue** (`/chalk:issue`) — the problem, the evidence, and *why now* where there is one, kept accurate as the facts change.
@@ -34,17 +34,23 @@ The user's own instructions bind the two.
 
 ## Installation
 
-Add the marketplace (one-time):
+Claude Code — add the marketplace once:
 ```
 /plugin marketplace add juxt/claude-plugins
 ```
 
-Then install chalk:
+Then install Chalk:
 ```
 /plugin install chalk@juxt-plugins
 ```
 
 Or use the interactive `/plugin` UI and find chalk under the **Discover** tab.
+
+Codex — add the marketplace once, then install Chalk:
+```
+codex plugin marketplace add juxt/claude-plugins
+codex plugin add chalk@juxt-plugins
+```
 
 Requires the `gh` CLI to be installed and authenticated (`gh auth login`).
 
@@ -73,7 +79,7 @@ The writing skills (`voice`, `goal-tree`, `journal`, and the `weed-*` agents beh
 ## Permissions
 
 Chalk needs permission to run `gh` commands.
-Add these to your project's `.claude/settings.json` under `allowedTools`:
+In Claude Code, add these to your project's `.claude/settings.json` under `allowedTools`:
 
 ```
 Bash(gh issue view *)
@@ -90,9 +96,9 @@ Bash(gh api *)
 ## Project-specific conventions
 
 Chalk itself is generic — it doesn't know which project board your new issues should land on, which labels to apply, or who should review your PRs.
-Capture those conventions in the project's `CLAUDE.md` so they're in the main agent's context; the issue and pr skills will pass them through to the github agent when it creates issues and PRs.
+Capture those conventions in the project's agent instructions — `CLAUDE.md` in Claude Code or `AGENTS.md` in Codex — so they're in the main agent's context; the issue and pr skills will pass them through to the github agent when it creates issues and PRs.
 
-Example `CLAUDE.md` section:
+Example project-instructions section:
 
 ```markdown
 ## GitHub conventions

@@ -60,7 +60,7 @@ Load, via the Skill tool:
 
 - **`chalk:voice`'s `references/palette.md`** — the sections on your path.
 
-- **`chalk:journal`** — the plan file's shape and the journal's record kinds, which the description is written from.
+- **`chalk:journal`** — the plan record's shape and the journal's record kinds, which the description is written from.
 
 **Write each section as a mindmap**, per `chalk:voice`.
 Reader 0 is working through the change in the order it can be checked, reader 1 is scanning for what touches their work, and reader 2 for one decision, so all three skip most of the body: every subject line MUST let them discard the bullet against that goal, or take it unread.
@@ -151,12 +151,14 @@ It reads the description cold, as the reviewer, attempts the reviewer's job from
 Every commit message on the branch was weeded when it was written (`chalk:commit`), so this skill weeds none.
 
 **Delegate to the chalk github agent**, once the branch is pushed.
+Where the host does not register the named agent, spawn a fresh sub-agent and have it read [`../../agents/github.md`](../../agents/github.md) as its role before passing the same inputs.
+Choose the host's fastest suitable model at low reasoning effort; resolve the concrete model name when spawning rather than recording a provider-specific name here.
 The caller — the harness running the work or, in a session without one, the main session following the project's conventions — applies any rewording of the branch's commits and pushes it; this skill rewrites no history and pushes nothing, and says so to its caller where the branch isn't on the remote.
 
 - Pass the title and the fully-drafted description, ready to post verbatim.
 
 - Pass any project-specific PR conventions in your context verbatim — default reviewers, labels, base branch, draft status, project boards — and let the agent apply them alongside its own defaults.
-  They typically live in the project's `CLAUDE.md` or in explicit user instructions for this session.
+  They typically live in the project's agent instructions — `CLAUDE.md` or `AGENTS.md`, for example — or in explicit user instructions for this session.
 
 - The agent assigns the current user by default. Tell it to skip assignment only if the user has asked you to.
 

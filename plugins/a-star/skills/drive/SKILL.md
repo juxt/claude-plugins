@@ -17,4 +17,5 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 Load `a-star:a-star` first.
 **You, the orchestrator, hold the stack; the `drive` agent commits each frame.**
+Where the host does not register [`../../agents/drive.md`](../../agents/drive.md) as a named agent, spawn a fresh sub-agent with no conversation history and tell it to read that file as its role before giving it the same brief.
 The steps from recording the frame to handing over are the `TakeDrive` rule's guidance in `spec/orchestrator.allium`, as are the `Interrupt`, `PreEmpt` and `Fail` rules; the frame, slicing and branch rules you rewrite commits by are in `spec/drive.allium`.

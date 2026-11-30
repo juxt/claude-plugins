@@ -9,6 +9,10 @@ The author can't see what the draft leaves out, because the author holds what it
 
 - **Write the draft to a file and delegate**, passing its path and the inputs the agent names.
 
+- **Where the host does not register the named weed agent, spawn a fresh sub-agent with no conversation history and have it read the corresponding file in the plugin's `agents/` directory as its role.**
+  Give it only the same inputs the named agent accepts; resuming that sub-agent preserves the cold-read loop without exposing the writing session.
+  Choose the host's lower-cost balanced model at medium reasoning effort; resolve the concrete model name when spawning rather than recording a provider-specific name here.
+
 - **Pass a linked or parent issue as a file holding its body verbatim** — no comments, no summary, no annotation — fetched by the chalk github agent.
   A body you have described rather than copied tells the agent what you think it says, which is the session leaking in through the one input that was meant to keep it out.
 

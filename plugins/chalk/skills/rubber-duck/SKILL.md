@@ -97,7 +97,7 @@ The conversation is the input; the record is the state.
 ## 6. The user chooses the output
 
 **When the user is done, offer what the record could become, and let them pick.**
-A Claude Docs doc or an artifact, cards through `chalk:issue`, or nothing beyond the scratch file.
+A document or artifact, cards through `chalk:issue`, or nothing beyond the scratch file.
 
 - **You MUST NOT choose for them** or publish before they've chosen.
 

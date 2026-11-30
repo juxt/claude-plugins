@@ -92,10 +92,20 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `orchestrator`, `d
 - `/a-star:dart` — reach the goal end-to-end, and break the card into sub-goals
 - `/a-star:drive <sub-goal>` — commit one sub-goal to the project's standards: a tidy, an advance, or an amend of an earlier commit, interrupting the work in hand if need be
 
+A⭐ starts its work in Plan mode.
+Where the user controls that mode, A⭐ asks them to enter it before planning and to leave it to approve the ready plan; in Codex, `/plan` toggles the mode.
+
 ## Setup
 
+Claude Code:
 ```
 /plugin install a-star@juxt-plugins
+```
+
+Codex:
+```
+codex plugin marketplace add juxt/claude-plugins
+codex plugin add a-star@juxt-plugins
 ```
 
 ## What A⭐ needs from its surroundings

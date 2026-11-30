@@ -32,7 +32,7 @@ rule DartAsks {
         changes_goal: changes_goal, changes_target: changes_target, triaged: false)
 
     @guidance
-        -- You only report. `SendMessage` to `main` an increment that could be committed now — a tidy, or an atomic change of value to the user that no later increment will redo — and carry on.
+        -- You only report. `SendMessage`, or the host's equivalent, to `main` an increment that could be committed now — a tidy, or an atomic change of value to the user that no later increment will redo — and carry on.
         -- End your turn with anything that invalidates the card's plan — the contract costing far more than it looked, a decision that can't hold, an invariant the route must break — however you'd work round it; or when stuck, or with a question whose answer would change your route, saying what you'd do if told to carry on regardless.
 }
 

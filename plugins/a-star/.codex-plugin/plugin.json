@@ -1,0 +1,38 @@
+{
+  "name": "a-star",
+  "version": "0.29.0",
+  "description": "Agentic coding harness for complex domains: find the route end-to-end, then land it as small reviewable changes",
+  "author": {
+    "name": "JUXT",
+    "url": "https://juxt.pro"
+  },
+  "homepage": "https://github.com/juxt/claude-plugins/tree/master/plugins/a-star",
+  "repository": "https://github.com/juxt/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "agentic-coding",
+    "planning",
+    "tidy-first",
+    "sub-agents"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "A-star",
+    "shortDescription": "Find the route, then land reviewable changes",
+    "longDescription": "Explore a card end-to-end with a disposable dart, then drive each discovered sub-goal into a small, compliant commit.",
+    "developerName": "JUXT",
+    "category": "Coding",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "websiteURL": "https://github.com/juxt/claude-plugins/tree/master/plugins/a-star",
+    "defaultPrompt": [
+      "Plan and carry this card through with A-star.",
+      "Throw a dart at this card's goal.",
+      "Drive the next ready sub-goal."
+    ],
+    "screenshots": []
+  }
+}
