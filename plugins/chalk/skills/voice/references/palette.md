@@ -64,6 +64,7 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
 
 - **tl;dr** — **compulsory on every path.**
   It fills the two slots `chalk:voice` gives a tl;dr: the opening summary sentence, then the mindmap.
+  **They are the artefact's higher-level conclusions**: a reader who reads only the tl;dr can skip the rest, so no conclusion further down — a reversal, a consequence that changes what they do, a decision — is missing from it.
 
   - **It is the one section with no heading**, per `chalk:voice` — its name here is its place in the ordering, not text that appears on the page.
     The body opens with the summary sentence and the mindmap, and the first `##` in the artefact is the section after it.

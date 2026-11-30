@@ -65,7 +65,11 @@ The first finds what is structurally absent; the second finds missing content. M
 
 ### Walk the tree as the reader takes it
 
-**Test each node for the three decisions `chalk:voice` gives the reader, by making them**: for each reader, decide from the subject alone whether to skip, agree or descend, then read the body and check the decision held.
+**Start at the root: decide from the tl;dr alone — a commit's subject line — whether each reader can skip the rest, and write the decision down before reading on; check it last, once the walk has read every node.**
+Deciding after the body is in hand lets the body fill in what the tl;dr left out, and checking before the walk misses what only a deep node reaches.
+The tl;dr is the artefact's higher-level conclusions, so a conclusion further down that it doesn't reach — a reversal, a consequence that changes what a reader does, a decision — is a skip it got wrong, whatever the nodes below make of it.
+
+**Then test each node for the three decisions `chalk:voice` gives the reader, by making them**: for each reader, decide from the subject alone whether to skip, agree or descend, then read the body and check the decision held.
 A subject that led a reader to skip what their goal needed, or to agree and keep a belief the body overturns, fails that decision, however well-formed its claim; the bullets below say what a subject that survives looks like.
 The drafter built the tree holding what they knew, so a node can look sound to them and still leave the reader nowhere to go.
 
