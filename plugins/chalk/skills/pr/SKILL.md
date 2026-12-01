@@ -60,7 +60,7 @@ Load, via the Skill tool:
 
 - **`chalk:voice`'s `references/palette.md`** — the sections on your path.
 
-- **`chalk:journal`** — the plan record's shape and the journal's record kinds, which the description is written from.
+- **`chalk:journal`** — the journal file's shape and its record kinds, which the description is written from.
 
 **Write each section as a mindmap**, per `chalk:voice`.
 Reader 0 is working through the change in the order it can be checked, reader 1 is scanning for what touches their work, and reader 2 for one decision, so all three skip most of the body: every subject line MUST let them discard the bullet against that goal, or take it unread.
@@ -82,11 +82,11 @@ The first `##` in the body is the section after it.
 
 - Review the commits on this branch — all of them, not just the latest — bar those that land first.
 
-- Read the session's plan journal, all of it, where `chalk:journal` started one.
+- Read the session's journal, all of it, and the plan it names, where `chalk:journal` started one.
   It's material, not a draft: what reaches the description is what *Your readers* and the palette call for — a decision because it matters to them, whoever made it.
   Its `review:` entries say what was verified, which Evidence draws on; what wasn't is tagged `assumption:` at the claim it bears on.
 
-- Review the conversation history for context that isn't in the commits or the plan.
+- Review the conversation history for context that isn't in the commits, the journal or the plan.
 
 - Where there is a linked issue, have the github agent fetch its description and comments.
 

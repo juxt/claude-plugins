@@ -5,7 +5,7 @@
 -- Reads: the dart agent common and dart; the drive agent common and drive; the orchestrator all four. Where a skill and these specs disagree, the specs govern, and the disagreement is the user's.
 -- common: the types every reader acts on. Agents only report: `SendMessage`, or the host's equivalent, to `main` what doesn't stop you and carry on; end your turn with what does. Every decision about what happens next, and every update to the plan, journal and task list, is the orchestrator's.
 
--- The plan: the goal the user agrees and says go on, and the route the session keeps beneath it. Nothing is built before the go. It lives in the session's plan record (orchestrator.allium's Record and conduct).
+-- The plan: the goal the user agrees and says go on, and the route the session keeps beneath it. Nothing is built before the go. It is `.astar/plan.md` in the session's worktree (orchestrator.allium's Record and conduct).
 -- A session's output is an issue, or the implementation; implementation predicts its finish.
 entity Plan {
     status: shaping | agreed

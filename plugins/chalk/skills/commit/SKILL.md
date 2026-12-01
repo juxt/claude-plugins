@@ -21,7 +21,7 @@ You MUST load these skills first:
 
 - **`chalk:voice`** — the audience, the specification register, the mindmap structure, the layout.
 
-- **`chalk:journal`** — the plan record's shape and the journal's record kinds, which the body is written from.
+- **`chalk:journal`** — the journal file's shape and its record kinds, which the body is written from.
 
 ## Your responsibilities
 

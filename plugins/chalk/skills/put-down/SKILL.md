@@ -22,7 +22,7 @@ It writes the issue up; it neither pushes a branch nor rewrites one.
 
 - **Unfiled work is filed first**, through `chalk:issue`, and the steps below record on that issue; its filing is step 1.
 
-- **Load `chalk:journal`, and read the session's plan, where it started one.**
+- **Load `chalk:journal`, and read the session's journal and the plan it names, where it started one.**
   What the issue's next reader needs from it — open questions, and decisions that bear on the problem — reaches the issue through `chalk:issue`'s own path below.
 
 - **Where a step below would ask the user and they can't be asked now, decide and record.**

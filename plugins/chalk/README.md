@@ -11,7 +11,7 @@ It keeps the session's journal, and writes issues, commits and PRs in a style th
 
 **Each artefact carries the part of the reasoning its own reader needs, which is what keeps them from duplicating each other.**
 
-- **Journal** — the session's decisions, questions and constraints, written into the session's plan record as they happen.
+- **Journal** — the session's decisions, questions and constraints, written into `.chalk/journal.md` in the session's worktree as they happen.
   Its reader is the session itself, and the next one after a compaction; it is what the issue, commits and PR are written from.
 
 - **Issue** (`/chalk:issue`) — the problem, the evidence, and *why now* where there is one, kept accurate as the facts change.

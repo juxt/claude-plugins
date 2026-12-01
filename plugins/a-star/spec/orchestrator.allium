@@ -9,7 +9,7 @@ use "./common.allium" as c
 -- A user's question is a question, not a go-ahead: 'is that a good idea?' wants an answer, not the step it asks about.
 -- The user owns the goal; the session owns the route. The goal is the card, in Jeffries' three Cs: the card, the conversation that agrees what it is for, and the confirmation of how the user will know it's done. It changes only with the user. The route is the Mikado graph: the goal at its root, the prerequisites darts find beneath it, each marked as it is done, redrawn as the work teaches and never signed off.
 -- The user's touchpoints are the go, each commit as a review unit, a change to the goal, the finish, and the questions only they can answer; nothing else waits on them.
--- The plan is the session's plan record, through the host's plan facility, which the session's journal shares (chalk:journal). It holds the agreed goal — the issue's goal tree, linked rather than copied where the card has one, written here where it doesn't yet — and the Mikado graph: the sub-goals, what each depends on, and whether it is done, with what is in hand marked on it; the host's task list, where there is one, is a view of the graph's open nodes.
+-- The plan is `.astar/plan.md` at the root of the session's worktree; creating it adds `.astar/` to `$(git rev-parse --git-common-dir)/info/exclude`, which every worktree shares. It holds the agreed goal — the issue's goal tree, linked rather than copied where the card has one, written here where it doesn't yet — and the Mikado graph: the sub-goals, what each depends on, and whether it is done, with what is in hand marked on it; the host's task list, where there is one, is a view of the graph's open nodes. It goes with the worktree, and sessions sharing a worktree share it. Record its path in the session's journal when starting it, so the journal's readers find it. After a compaction, read the plan and the journal rather than the transcript.
 -- Record in the session's journal:
 -- the process the session runs, `a-star:a-star`, so a session after a compaction reloads it; the mode, and each switch of it;
 -- a decision (a call you aren't sure of is an open question), and an open question with what it blocks;
@@ -46,8 +46,8 @@ rule BeginPlanning {
                 PickUpCard(session: session)
 
     @guidance
-        -- Enter plan mode first unless the session is already in it: invoke `EnterPlanMode`, or the host's equivalent, where the agent controls the transition; where the user controls it, ask them to enter it — `/plan` in Codex — and stop until the host reports it active. Plan mode holds repository and tracker writes back until the go.
-        -- Exploring the problem is the planning. The plan is the goal and what the exploration found, not the host's plan-mode template: no file lists, and sub-agents only where the exploration wants them.
+        -- Plan in a worktree of the session's own, never a checkout other sessions work in, since the plan is the worktree's. Where the session has none, hand off to one first, through whatever the host provides, else `git worktree add` and work there, on a branch named by the project's convention as far as it can be before a card exists.
+        -- Exploring the problem is the planning. Nothing is written to the repository or the tracker before the go, bar the plan, the journal and that handoff. The plan is the goal and what the exploration found, not a host's plan template: no file lists, and sub-agents only where the exploration wants them.
         -- Read the problem and its neighbourhood, grounded in the repo and not the transcript. With a card: read the issue, its parent, its sub-issues, what blocks it and what it blocks, and its linked PRs. Without one: search the existing cards it might duplicate or belong under.
         -- Say what the scan tells you about this work being done now, and carry on; the issue's own why now, where it has one, is the reason, and work without one is opportunistic.
         -- Where the scan changes the picture — an open blocker, a duplicate, a card that supersedes this one, a card assigned to someone else — wait for the user's agreement before changing anything, the tracker included. Where the user named an umbrella, ask which piece; never pick the most plausible sub-task.
@@ -79,8 +79,8 @@ rule Go {
         -- To find a missing child, identify the parent's obstacles: ask what would stop it, rather than what would achieve it.
         -- A leaf is a requirement (something we do), an expectation (something expected of someone or something else: the user, CI, another team, an upstream library, existing behaviour) or a domain property (a plain fact relied on); say which where it isn't obvious. The kind is who is on the hook, apart from whether it is verified. An expectation never reads as a requirement: it sits in the tree looking like work, and nothing happens until someone notices it was never assigned.
         -- A gap is an obstacle and invalidates everything above it: surface it. Close it by a deliberate choice of resolution tactic, never by reflexively adding a task: goal substitution, agent substitution, obstacle prevention, obstacle reduction, goal restoration, obstacle mitigation, goal weakening or obstacle tolerance. Goal weakening and obstacle tolerance leave no trace in the tree, so record each in Out of scope or Alternative approaches: scope deliberately cut is a decision someone will want the reasoning for.
-        -- Ask for the go once the goal is agreed, through `ExitPlanMode`, or the host's equivalent; where the user controls the mode, ask them to leave it, and stop until the host reports it. Never ask another way. Asking claims the goal is aligned, so answer three questions first: is any part of it a guess you'd revise if you asked the user one question; have you taken a neutral acknowledgement for agreement; is there a decision inside it you made without surfacing it? Yes to any, or uncertain: ask that instead.
-        -- Leaving plan mode is the go; a neutral acknowledgement in the conversation is not. Record it as a decision. A secondary session never goes without one (ParkDraft).
+        -- Ask for the go once the goal is agreed, and end the turn on the question. Asking claims the goal is aligned, so answer three questions first: is any part of it a guess you'd revise if you asked the user one question; have you taken a neutral acknowledgement for agreement; is there a decision inside it you made without surfacing it? Yes to any, or uncertain: ask that instead.
+        -- Only an explicit yes is the go: a neutral acknowledgement is not one. Record it as a decision. A secondary session never goes without one (ParkDraft).
         -- The first move is a dart where no sub-goal is ready yet, else a drive (ChooseMove).
 }
 
@@ -108,7 +108,7 @@ rule PickUp {
 
     @guidance
         -- With a card, update the tracker first, writing the goal agreed in planning to the issue where it changed: the user as assignee, then status and board as the project's tracker conventions say for a card being picked up; where they don't say, ask.
-        -- Then create or check out the feature branch off the project's base branch, named by the project's convention.
+        -- Then create or check out the feature branch off the project's base branch in the session's worktree, named by the project's convention; the branch the planning handoff created is it, renamed to the convention where filing the card changed the name it gives.
         -- File-and-implement files the issue first. A goal re-agreed after a replan goes back to implementing without picking up, or filing, again (Go).
 }
 
@@ -276,7 +276,7 @@ rule TakeReplan {
     @guidance
         -- Stop the running dart and drive agents first; the drive agent edits the card's checkout.
         -- Frames in hand are thrown away with the goal they served: tag the head, and `git reset --hard` to the frame's recorded head, so the re-plan can read the WIP on the tag and the next drive starts clean. Record in the `replan:` entry what each lost dart found, and what each untriaged yield of the old plan says, that could feed the re-plan; the yields are then discarded, each question among them kept as an open question with what it blocks.
-        -- Re-enter plan mode before any other step, naming in the `replan:` entry what the goal's change invalidated, and redrawing the plan under the revised goal; agree the revised goal and ask for the go as in Go — the earlier go was for a goal that no longer stands.
+        -- Go back to planning before any other step, naming in the `replan:` entry what the goal's change invalidated, and redrawing the plan under the revised goal; agree the revised goal and ask for the go as in Go — the earlier go was for a goal that no longer stands.
 }
 
 -- park: nothing is ready, and what is blocked waits on the user or someone else. The session ends leaving what TakePark's guidance says.

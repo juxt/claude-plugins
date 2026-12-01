@@ -1,7 +1,7 @@
 ---
 name: journal
 description: >
-  The session's journal, and the plan record it lives in: start or read the session's plan through the host's plan facility, and record in its journal a decision, open question, requirement, assumption, constraint, risk, dead end, sub-goal, commit's review entry, replan, what is in hand, or an agent in flight.
+  The session's journal, `.chalk/journal.md`: start or read it, find the session's plan from it, and record in it a decision, open question, requirement, assumption, constraint, risk, dead end, sub-goal, commit's review entry, replan, what is in hand, or an agent in flight.
   Load it before recording anything, before reading the record to write a commit, PR, issue update or sitrep, and when a compaction has left the session to rebuild what it knew.
   The record kinds are open vocabulary: a caller fills them in and MAY add its own.
 user-invocable: false
@@ -14,20 +14,24 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 **The journal is where a session's reasoning is written as it happens, so that every commit, PR and issue update drafted from it finds the reasoning already there.**
 Load `chalk:voice`: each entry is one claim in its register.
 
-## The plan record
+## The journal file
 
-**The journal lives in the session's plan through the host's plan facility, unless the project names another place.**
+**The journal is `.chalk/journal.md` at the root of the session's worktree, unless the project names another place.**
+It is what happened and why, so a session after a compaction rebuilds what it knew by reading it rather than the transcript.
 Only the main session writes it.
-A sub-agent reports entries to the main session; where the plan is a readable file, it MAY instead be given its path and told not to write it — never a `weed-*` agent, which works because it arrives without the reasoning.
+A sub-agent reports entries to the main session, or MAY be given the journal's path and told not to write it — never a `weed-*` agent, which works because it arrives without the reasoning.
 
-- **Its textual form opens with one line: `Journalled per chalk:journal — commits via chalk:commit — <issue link, or "unfiled">`**, so a session after a compaction knows which skill to reload, and a sub-agent pointed at the plan knows how its commits are written.
+- **Creating it adds `.chalk/` to `$(git rev-parse --git-common-dir)/info/exclude`**, so it never reaches a commit.
+  That exclude file is shared by every worktree of the repository; in a linked worktree `.git` is a file, which is why the path goes through the common directory.
 
-- **It holds the plan and journal as distinct regions.**
+- **It goes with the worktree, and sessions sharing a worktree share it.**
 
-- **It outlives plan mode.**
-  The go exits plan mode, and the session goes on journalling into the same plan record.
+- **It opens with one line: `Journalled per chalk:journal — commits via chalk:commit — <issue link, or "unfiled"> — plan: <path, or "none">`**, so a session after a compaction knows which skill to reload and where the plan is, and a sub-agent pointed at the journal knows how its commits are written.
+  The plan is the caller's: where the work stands and is heading. A reader of the journal reads the plan it names alongside it.
 
 - **What's in hand sits at the top**: the work being done.
+
+- **What the plan holds, the journal doesn't repeat** — sub-goals, what's in hand, what's done, where the caller's plan keeps them.
 
 - **It links an issue rather than copying it.**
 

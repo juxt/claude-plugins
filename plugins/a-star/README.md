@@ -98,9 +98,10 @@ The route is a Mikado graph (Ellnestam & Brolund): the prerequisites darts find 
 
 - **Your touchpoints are the go, each commit as a review unit, a change to the goal, the finish, and questions only you can answer.**
   Nothing else waits on you.
-- **The plan holds the agreed goal and the graph as it stands**, with what's in hand marked on it, in the host's plan record beside the session's journal.
+- **The plan is `.astar/plan.md`**: the agreed goal and the graph as it stands, with what's in hand marked on it.
+- **The journal is wherever the binding for "record in the session's journal" keeps it**: what happened, and why.
 
-A⭐ agrees the goal in plan mode, and you leaving plan mode is the go; where you control that mode, A⭐ asks you to enter and leave it — `/plan` in Codex.
+The plan sits at the root of a worktree of A⭐'s own, kept out of git by the repository's `info/exclude`, and goes with the worktree.
 
 ## Setup
 
