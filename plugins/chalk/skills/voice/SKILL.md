@@ -266,7 +266,7 @@ Asked for by name, it takes this form, not a table or a run of prose.
   - **An ID MUST NOT collide with a name the artefact's domain already uses** — TPC-H's Q1–Q22, a ticket scheme, a version.
     Lengthen the prefix where it would: **OQ1** for an open question beside query names.
 
-  - **Plan files and conversation output are covered as well as published artefacts** — a plan is discussed before it is approved, and a reply is discussed in the next turn.
+  - **Plan files and conversation output are covered as well as published artefacts** — a plan is discussed before the go, and a reply is discussed in the next turn.
 
   - **A reply with nothing discussable carries none** — a plain answer, a confirmation, a report of what ran.
 

@@ -5,18 +5,16 @@
 -- Reads: the dart agent common and dart; the drive agent common and drive; the orchestrator all four. Where a skill and these specs disagree, the specs govern, and the disagreement is the user's.
 -- common: the types every reader acts on. Agents only report: `SendMessage`, or the host's equivalent, to `main` what doesn't stop you and carry on; end your turn with what does. Every decision about what happens next, and every update to the plan, journal and task list, is the orchestrator's.
 
--- The plan: the goal and the route the user approves in plan mode, and nothing is built before they do.
--- A session's output is an issue, or the implementation; an implementing plan predicts its finish.
+-- The plan: the goal the user agrees and says go on, and the route the session keeps beneath it. Nothing is built before the go. It lives in the session's plan record (orchestrator.allium's Record and conduct).
+-- A session's output is an issue, or the implementation; implementation predicts its finish.
 entity Plan {
-    status: drafting | approved
+    status: shaping | agreed
     output: issue | implementation
-    ready: Boolean
-    route: List<Move>
     finish: Finish when output = implementation
 
     @guidance
         -- A card is ready once its goal, constraints and out-of-scope are agreed with the user and no open question bears on it.
-        -- Its goal is what it is for, and changes only with the user; its target is what its branch is to contain, and changes as darts and drives teach.
+        -- Its goal is what it is for, and changes only with the user; its target is what its branch is to contain, and changes as darts and drives teach, without asking.
 }
 
 -- A commit on the card's feature branch.
@@ -47,9 +45,9 @@ enum YieldKind {
     unwalked_route        -- a stretch of the goal nobody has darted
     earlier_commit        -- an unlanded commit superseded, or needing completion
     constraint            -- a constraint, assumption or risk, recorded on the node it bounds
-    route_question        -- answered, or put to the user, then the agent resumes
+    route_question        -- answered, or put to the user, then the agent resumes; a tidy's first, later or never is one
     invalidating_finding  -- changes the card's target or its goal
-    user_decision         -- a tidy's first, later or never; scope
+    user_decision         -- scope, or anything else only the user can settle
 }
 
 enum FrameKind { tidy | advance | amend }
@@ -65,7 +63,7 @@ enum Placement {
 entity Session {
     plan: Plan
     mode: Mode
-    -- The tracker updated and the feature branch checked out: the approved plan's first step, done once per card.
+    -- The tracker updated and the feature branch checked out: the go's first step, done once per card.
     picked_up: Boolean
     -- The unlanded commits read as review units, by the slicing rules in drive.allium.
     in_review_units: Boolean
@@ -73,8 +71,7 @@ entity Session {
     code_reviewed: Boolean
     -- A revert taken and not yet replayed, so a session stopped mid-revert resumes it.
     revert_in_hand: Boolean
-    status: planning | choosing | offered | reverting | finishing | parked | exited
-    offered_move: Move? when status = offered
+    status: planning | choosing | reverting | finishing | parked | exited
     exit: filed | done when status = exited
 
     sub_goals: SubGoal with session = this
@@ -84,10 +81,9 @@ entity Session {
     untriaged: yields where not triaged
 
     ready_sub_goals: sub_goals where status = ready and is_ready
-    drivable_sub_goals: ready_sub_goals where is_drivable
-    -- The frame being worked; the rest of the stack is interrupted or pre-empted under it.
+    -- The frame being worked.
     in_hand: frames where status = in_hand | writing | verifying
-    open_frames: frames where status = in_hand | writing | verifying | interrupted | pre_empted | parked
+    open_frames: frames where status = in_hand | writing | verifying | parked
 
     transitions status {
         planning -> choosing
@@ -99,14 +95,11 @@ entity Session {
         finishing -> exited
         finishing -> choosing
         finishing -> parked
-        choosing -> offered
-        offered -> choosing
         choosing -> reverting
         reverting -> choosing
         reverting -> parked
         parked -> reverting
         choosing -> parked
-        offered -> parked
         parked -> choosing
         terminal: exited
     }
@@ -118,15 +111,12 @@ entity SubGoal {
     kind: FrameKind
     placement: Placement
     amends: Commit? when kind = amend
-    -- Built and run by a dart, rather than reasoned about.
-    exercised: Boolean
-    -- The orchestrator judged it straightforward enough to drive undarted; recorded as a decision.
-    judged_straightforward: Boolean
     depends_on: Set<SubGoal>
+    -- A prerequisite a reverted drive of this sub-goal turned up (RevertForPrerequisite); the retry waits on it.
+    waits_on: SubGoal?
     blocked_by_question: Boolean
 
-    is_ready: depends_on.all(d => d.status = done) and not blocked_by_question
-    is_drivable: is_ready and (exercised or judged_straightforward)
+    is_ready: depends_on.all(d => d.status = done) and (waits_on = null or waits_on.status = done) and not blocked_by_question
 
     @guidance
         -- An advance is a vertical slice — elephant carpaccio (Cockburn, Kniberg) — cut along SPIDR's Paths, Data and Rules (Cohn); a tidy or an amend is not cut this way.
@@ -150,19 +140,14 @@ entity SubGoal {
 
 entity Dart {
     session: Session
-    status: briefed | running | waiting | reported | evidence | cleared | lost
-    -- Something a remaining sub-goal still needs from its code.
-    still_needed: Boolean
+    status: briefed | running | waiting | cleared | lost
 
     transitions status {
         briefed -> running
         running -> waiting
         waiting -> running
-        running -> reported
-        waiting -> reported
-        reported -> evidence
-        reported -> cleared
-        evidence -> cleared
+        running -> cleared
+        waiting -> cleared
         running -> lost
         waiting -> lost
         terminal: cleared, lost
@@ -174,9 +159,7 @@ entity Frame {
     sub_goal: SubGoal
     kind: FrameKind
     placement: Placement
-    status: in_hand | writing | verifying | interrupted | pre_empted | parked | committed | failed
-    -- The frame this one interrupted, set aside as a WIP commit.
-    interrupts: Frame?
+    status: in_hand | writing | verifying | parked | committed | failed
     -- The project's CI has passed on the pushed branch whose head is this frame's commit; read only for a main-bound frame.
     ci_passed: Boolean
 
@@ -191,13 +174,7 @@ entity Frame {
         in_hand -> failed
         writing -> failed
         verifying -> failed
-        interrupted -> failed
-        pre_empted -> failed
         parked -> failed
-        writing -> interrupted
-        interrupted -> writing
-        writing -> pre_empted
-        pre_empted -> writing
         in_hand -> parked
         writing -> parked
         verifying -> parked
@@ -218,14 +195,12 @@ entity Yield {
     placement: Placement when kind = sub_goal | increment
     commit: Commit when kind = earlier_commit
     -- Whether the frame can't be committed correctly on that commit as it stands.
-    blocks_frame: Boolean when kind = earlier_commit
+    blocks_frame: Boolean when kind = earlier_commit | sub_goal | increment
     -- Commits anywhere in the branch whose approach the reported change replaces.
     supersedes: Set<Commit> when kind = sub_goal | increment
     unlanded_superseded: supersedes where not landed
     -- An unlanded commit whose subject line still holds with the reported scope inside it: the scope completes it.
     completes: Commit? when kind = sub_goal | increment
-    -- Whether a dart built and ran the reported scope, rather than only reporting it; never so for a drive's yield or a code-review finding.
-    exercised: Boolean
     -- The sub-goals a question or finding blocks until it is settled.
     bears_on: Set<SubGoal>
     triaged: Boolean
@@ -251,9 +226,4 @@ invariant YieldPlacementFitsKind {
         (y.placement = inside_commit implies y.frame_kind = amend)
             and (y.frame_kind = amend implies y.placement = inside_commit)
             and ((y.placement = tidy_branch or y.placement = under_advance) implies y.frame_kind = tidy)
-}
-
-invariant ExercisedOnlyByDart {
-    for y in Yields:
-        y.exercised implies y.from_dart != null
 }

@@ -17,7 +17,7 @@ rule DartRuns {
         -- Each slice says which others it depends on.
         -- The card is the whole spec; where it is silent, note a question rather than look elsewhere. Before changing anything your worktree must contain the brief's head: `git merge-base --is-ancestor <head> HEAD`, else `git reset --hard <head>`. Where the brief points at the record, read it and never write it.
         -- You are exempt from the project's usual rules where keeping them would slow the route; a nil check, flag or special case past an obstacle is fine — say so, since it marks where a tidy belongs. Your data structures must still match the problem domain and make illegal states unrepresentable.
-        -- Never weaken a test or assertion to get past it; report a broken invariant. Work on your own branch in few commits, so a tidy committed under you is cheap to rebase onto. Never push it, and write nothing shared.
+        -- Never weaken a test or assertion to get past it; report a broken invariant. Work on your own branch; never push it, and write nothing shared. Your code is thrown away once harvested, so report what it taught.
 }
 
 -- The dart is waiting before its question or finding is triaged, so the answer always finds it waiting.

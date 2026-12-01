@@ -65,12 +65,12 @@ A⭐ aims to solve the following problems, and optimises for sustainability — 
 It is stated as state machines in [`spec/`](spec/) (`common`, `orchestrator`, `dart`, `drive`): what each move needs to be true, and what it records.
 
 - **It does:**
-  - plan the goal with you in plan mode, until you approve the goal and the route:
+  - agree the goal with you — what the card is for, and how you'll know it's done — until you say go:
     the goal tree is reasoned as a KAOS goal model (van Lamsweerde) — each node tested for sufficiency, missing children found through obstacles, each leaf's owner named, each gap closed by a chosen tactic;
   - pick the card up: update the tracker, create or check out the branch;
   - dart to the goal with a cheap sub-agent, and turn what the dart found into sub-goals;
-  - drive each sub-goal to a commit through a drive sub-agent, as one tidy, advance or amend: a main-bound tidy on a pushed branch of its own, landing on your base branch ahead of the rest, a tidy that only eases an advance directly under it, an amend inside its commit, and the rest on top;
-  - triage what darts and drives turn up, and choose each move — dart, drive, revert, replan, park or done;
+  - drive each sub-goal to a commit through a drive sub-agent, as one tidy, advance or amend — a drive that turns up a prerequisite reverts, Mikado-style, and is tried again after it: a main-bound tidy on a pushed branch of its own, landing on your base branch ahead of the rest, a tidy that only eases an advance directly under it, an amend inside its commit, and the rest on top;
+  - triage what darts and drives turn up, and take each move — dart, drive, revert, replan, park or done — without asking you, the route being its own — a replan brings the goal back to you;
   - decide the finish with you, a PR or not;
   - park the work so a later session resumes from the issue;
   - adjust all of this to whether you're watching: `/a-star:primary` and `/a-star:secondary`.
@@ -88,12 +88,19 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `orchestrator`, `d
 
 - `/a-star [issue]` — plan the work with you, then pick it up and carry it through; also "pick up #N", "start on #N", "let's plan this"
 - `/a-star:primary`, `/a-star:secondary` — say whether you're watching ("I'm back", "I'm going AFK"); a session starts primary, unless it runs headless or scheduled
-  In secondary the session decides what it can, records every decision for review, and parks what it can't; plan approval and merging stay yours
+  In secondary the session decides what it can, records every decision for review, and parks what it can't; the go and merging stay yours
 - `/a-star:dart` — reach the goal end-to-end, and break the card into sub-goals
-- `/a-star:drive <sub-goal>` — commit one sub-goal to the project's standards: a tidy, an advance, or an amend of an earlier commit, interrupting the work in hand if need be
+- `/a-star:drive <sub-goal>` — commit one sub-goal to the project's standards: a tidy, an advance, or an amend of an earlier commit, reverting for a prerequisite if need be
 
-A⭐ starts its work in Plan mode.
-Where the user controls that mode, A⭐ asks them to enter it before planning and to leave it to approve the ready plan; in Codex, `/plan` toggles the mode.
+**You own the goal; A⭐ owns the route.**
+The goal is a story card in Ron Jeffries' three Cs — the card, the conversation that agrees it, the confirmation of how you'll know it's done — and only you change it.
+The route is a Mikado graph (Ellnestam & Brolund): the prerequisites darts find beneath the goal, redrawn as the work teaches, never signed off.
+
+- **Your touchpoints are the go, each commit as a review unit, a change to the goal, the finish, and questions only you can answer.**
+  Nothing else waits on you.
+- **The plan holds the agreed goal and the graph as it stands**, with what's in hand marked on it, in the host's plan record beside the session's journal.
+
+A⭐ agrees the goal in plan mode, and you leaving plan mode is the go; where you control that mode, A⭐ asks you to enter and leave it — `/plan` in Codex.
 
 ## Setup
 

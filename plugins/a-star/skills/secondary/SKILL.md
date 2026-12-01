@@ -13,4 +13,4 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 **The user isn't watching, so nobody answers a question until they're back.**
 
 Load `a-star:a-star` first.
-Switching is the `SwitchMode` rule; what secondary means for each move is the `TakeUnoffered` rule's guidance, for plan approval the `ApprovePlan` rule's, and for the finish the `Finish` rule's, in `spec/orchestrator.allium`.
+Switching is the `SwitchMode` rule; what secondary means is the `TakeChosen` rule's guidance, for the go the `Go` and `ParkDraft` rules', and for the finish the `Finish` rule's, in `spec/orchestrator.allium`.

@@ -1,7 +1,7 @@
 ---
 name: journal
 description: >
-  The session's journal, and the plan record it lives in: start or read the session's plan through the host's plan facility, and record in its journal a decision, open question, requirement, assumption, constraint, risk, dead end, sub-goal, commit's review entry, re-split or replan, what is in hand, or an agent in flight.
+  The session's journal, and the plan record it lives in: start or read the session's plan through the host's plan facility, and record in its journal a decision, open question, requirement, assumption, constraint, risk, dead end, sub-goal, commit's review entry, replan, what is in hand, or an agent in flight.
   Load it before recording anything, before reading the record to write a commit, PR, issue update or sitrep, and when a compaction has left the session to rebuild what it knew.
   The record kinds are open vocabulary: a caller fills them in and MAY add its own.
 user-invocable: false
@@ -25,9 +25,9 @@ A sub-agent reports entries to the main session; where the plan is a readable fi
 - **It holds the plan and journal as distinct regions.**
 
 - **It outlives plan mode.**
-  Approving the plan exits plan mode, and the session goes on journalling into the same plan record.
+  The go exits plan mode, and the session goes on journalling into the same plan record.
 
-- **What's in hand sits at the top**: the work being done, and anything that interrupted it, innermost first.
+- **What's in hand sits at the top**: the work being done.
 
 - **It links an issue rather than copying it.**
 
@@ -74,11 +74,9 @@ A caller MAY keep entries of its own besides these.
 - **Sub-goals** — each names what it depends on, and is ready once everything it depends on is done and no open question blocks it.
   When a sub-goal's commit is made, mark it done with the commit's subject, not its SHA, which a rebase rewrites.
 
-- **`re-split:`** — what changed inside an approved plan, and which sub-goals it superseded or reopened; those are marked, not deleted.
-
 - **`replan:`** — what changed, and which sub-goals and decisions it invalidated; those are marked, not deleted.
 
-- **In hand** — the work being done, innermost first, before its first edit.
+- **In hand** — the work being done, before its first edit.
   **An agent in flight** — so a resumed session knows it was lost.
 
 **An entry keyed by a commit's subject follows the subject**: a step that rewrites a subject updates the entries keyed by it.
@@ -89,6 +87,6 @@ A caller MAY keep entries of its own besides these.
 
 ## The task list
 
-**The host's task list — Claude Code's tasks, or the host's equivalent — is a view of the plan's goal tree, never a second source.**
+**The host's task list — Claude Code's tasks, or the host's equivalent — is a view of the plan, never a second source.**
 A task carries a leaf's ID and subject line, and nothing the leaf doesn't; anything worth adding belongs in the plan first.
 Recording a change to a leaf changes its task: added, completed, reopened, marked blocked by another's, or removed.

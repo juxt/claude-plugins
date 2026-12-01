@@ -14,4 +14,4 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 **Success: the session manages the user's context — they see only what their current thread needs, and the session is responsible for raising everything else at the right time.**
 
 Load `a-star:a-star` first.
-Switching is the `SwitchMode` rule; what primary means for each move is the `OfferMove` rule's guidance, and for the user's decisions the `TriageForUser` rule, in `spec/orchestrator.allium`.
+Switching is the `SwitchMode` rule; what primary means is the `TakeChosen` rule's guidance, and for the user's decisions the `TriageForUser` rule, in `spec/orchestrator.allium`.
