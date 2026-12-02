@@ -52,10 +52,10 @@ rule BeginPlanning {
         -- Say what the scan tells you about this work being done now, and carry on; the issue's own why now, where it has one, is the reason, and work without one is opportunistic.
         -- Where the scan changes the picture — an open blocker, a duplicate, a card that supersedes this one, a card assigned to someone else — wait for the user's agreement before changing anything, the tracker included. Where the user named an umbrella, ask which piece; never pick the most plausible sub-task.
         -- A card an earlier session parked is not started afresh: its session is restored from the record its park left and resumed (Resume) — its goal, agreed or not; whether the card was picked up; a revert in hand; the frame in hand from the park's comment, on the WIP head; and the unmerged main-bound tidies' branches the comment names. A comment that doesn't say whether the card was picked up predates the field, and is restored as picked up. Its branch is checked out, not recreated.
-        -- Load the project's answers to the three choices below, from its skills and agent instructions first; only a choice answered nowhere there becomes a question, and an unanswered one is raised, not defaulted — bar branch cleanup (delete local branches and worktrees whose work has fully landed, offer to delete remote ones; never the checkout the session runs in, nor the branch it has checked out, which are whoever made that checkout's to remove).
+        -- Load the project's answers to the three choices below, from its skills and agent instructions first; only a choice answered nowhere there becomes a question, and an unanswered one is raised, not defaulted — bar two defaults. What to verify defaults to drive.allium's commit stage, on either branch, where the branch is pushed and the project's CI runs on it; it is raised where it isn't, as nothing would then run the rest of the pipeline before the finish. Branch cleanup defaults to deleting local branches and worktrees whose work has fully landed and offering to delete remote ones; never the checkout the session runs in, nor the branch it has checked out, which are whoever made that checkout's to remove.
         -- The three: for a main-bound tidy's branch, what to verify; for the feature branch, what to verify, whether to push each commit and when a commit is done, which covers every commit on it, tidies that aren't main-bound included; and branch cleanup.
         -- Where a frame is committed, and that a main-bound tidy's branch is pushed and done once CI passes on it, are drive.allium's Placement paragraph, not the project's choices.
-        -- Everything else follows the project's conventions: the tracker's, the base branch, ship/show/ask, the definition of done, coding standards and how a commit is written. What goes in a commit is a-star's: one atomic unit of change.
+        -- Everything else follows the project's conventions: the tracker's, the base branch, ship/show/ask, the definition of done, coding standards and how a commit is written. The definition of done gates the finish, over the whole branch (CheckDone), never each commit, however the project words it. What goes in a commit is a-star's: one atomic unit of change.
 }
 
 -- The go: the user's explicit yes to the agreed goal starts the work. It agrees what the card is for and how they'll know it's done, never the route, which the session keeps from here.
@@ -174,7 +174,8 @@ rule TakeChosen {
         -- Secondary: the user isn't watching, so nobody answers a question until they're back. Each call is halt, decide or assume: record each decision, and each point you carry on past as an assumption. Halt a line of work only on a show-stopper, or a change that would move the outcome significantly from the goal.
         -- In secondary, work only on a ready card: one that isn't, or a question the card can't answer, gets its questions recorded and the card parked.
         -- A halt is recorded as an open question blocking that sub-goal, and other ready sub-goals go on; with none left, park. Merging stays the user's. An open question blocks a sub-goal only where it is a halt: one whose route goes around it stays ready.
-        -- Push a drive's branch after each frame's gate wherever the project's answers allow, so CI backstops what nobody is watching.
+        -- Push a drive's branch after each frame's gate wherever the project's answers allow, so CI backstops what nobody is watching: it runs the rest of the pipeline that a frame's commit stage left out.
+        -- CI failing on a pushed frame is an `earlier_commit` yield against the commit that broke it — an amend of that commit, never a fix on top — blocking the frame in hand only where that frame can't be committed correctly on it.
 }
 
 -- dart: part of the goal not yet walked, that nothing in flight covers.
@@ -210,7 +211,7 @@ rule TakeDrive {
 
     @guidance
         -- Mark it in hand on the plan before anything is edited.
-        -- Record the branch's head, check out the branch the frame is committed on — a main-bound tidy's own branch for that tidy or an amend of it, else the feature branch — then spawn the drive agent in the background with the frame as its brief and nothing else: sub-goal, kind, placement, branch, head, and where the card's work is recorded. Do not restate what it loads for itself — the project's conventions, how to verify — nor dictate a format the conventions own, such as a commit message's. It works in the card's own checkout, with no worktree; do not touch it until the agent ends. A harness hook reporting uncommitted changes meanwhile is reporting the frame's work in progress.
+        -- Record the branch's head, check out the branch the frame is committed on — a main-bound tidy's own branch for that tidy or an amend of it, else the feature branch — then spawn the drive agent in the background with the frame as its brief and nothing else: sub-goal, kind, placement, branch, head, the project's answer to what to verify on that branch where it has one, and where the card's work is recorded. That answer is a-star's choice, loaded at BeginPlanning from wherever the project keeps it, and the drive agent reads none of the project's skills, so only the brief reaches it with it. Do not restate what it loads for itself — the project's conventions — nor dictate a format the conventions own, such as a commit message's. It works in the card's own checkout, with no worktree; do not touch it until the agent ends. A harness hook reporting uncommitted changes meanwhile is reporting the frame's work in progress.
         -- Triage what it reports without stopping the frame. It spawns the sub-agents the conventions call for itself; where it has no sub-agent tool it asks you, and you spawn each with exactly the inputs it names and resume it. It asks you the questions the commit conventions would put to the user: answer from the record, or put it to the user.
         -- When it ends its turn: spawn what it asked for; put a user's decision to them in primary; revert for a prerequisite — an amend of an earlier commit that can't take this frame, a tidy needed first, a better drive — per RevertForPrerequisite; for a callers-check miss outside the frame's scope, apply the callers check's remedy — an amend of the first caller where it is committed, as a prerequisite, or its sub-goal where it isn't, resuming the agent to drop the additions; a revert where the move can't fix it, which ends the frame; handle a failure per Fail. Otherwise resume it with `SendMessage`, or the host's equivalent.
         -- Gate the frame's diff from the recorded head before taking its commit: check the `review:` entry the drive agent reported says what checking this commit means apart from the unlanded commits' entries; a tidy that shows a behaviour change, error paths included, is split or retyped; the diff is the brief's sub-goal at its placement; every commit an amend landed in has its message written again through write the commit message, against its final diff; the branch still reads in review units; the callers check holds. A miss inside the frame's scope resumes the agent to fix it; anything else is triaged: a callers-check miss gets the callers check's remedy, and one that completes an earlier unlanded commit becomes an amend of it.
@@ -403,6 +404,21 @@ rule ReviewBranch {
         -- Amends reopen both passes: rerun the review-unit pass, and the code review over what the amends changed, until a pass turns up nothing to drive.
 }
 
+-- The project's definition of done runs once, over the whole unlanded branch, after the code review: the finish gate, where each frame ran only its commit stage (drive.allium's `Verify`).
+-- The orchestrator runs it and triages what fails; a drive commits each fix as an amend, so a failure resets done_checked through Committed.
+rule CheckDone {
+    when: DefinitionOfDoneHeld(session)
+    requires: session.status = choosing
+    requires: session.open_frames.count = 0
+    requires: session.code_reviewed
+    ensures: session.done_checked = true
+
+    @guidance
+        -- Run what the project's definition of done says to — its full suite, say — on the feature branch's head, through the sub-agents its conventions name for running and reading tests.
+        -- Each failure is an `earlier_commit` yield against the commit that broke it, found by running the failing tests down the branch where it isn't plain, and driven as an amend of it — never a fix on top, and never fixed by you.
+        -- Amends reopen the review-unit pass, the code review and this check, until this check turns up nothing to drive.
+}
+
 rule TakeDone {
     when: Take(session, move)
     requires: move = done
@@ -411,10 +427,11 @@ rule TakeDone {
     requires: session.sub_goals.all(s => s.status = done or s.status = superseded)
     requires: session.in_review_units
     requires: session.code_reviewed
+    requires: session.done_checked
     ensures: session.status = finishing
 
     @guidance
-        -- Done needs the sub-goals to complete the card, the branch to have had its review-unit pass, and the code review run once over the whole unlanded branch.
+        -- Done needs the sub-goals to complete the card, the branch to have had its review-unit pass, the code review run once over the whole unlanded branch, and the project's definition of done to hold over it.
 }
 
 -- In secondary, a PR the go didn't predict — any PR where it predicted none, or the other kind of PR than the one it predicted — is never opened: the reversal that calls for one is recorded as an open question for the user, and the finish takes no PR.

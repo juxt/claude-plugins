@@ -81,7 +81,8 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `orchestrator`, `d
   - how a commit message, PR description or issue is written, and what the tracker wants.
 
 - **Three choices are A⭐'s own, and your project answers them**: for a main-bound tidy's branch, what to verify; for the feature branch, what to verify, whether to push each commit and when a commit is done, for every commit on it, tidies that aren't main-bound included; and branch cleanup.
-  Where it doesn't answer one, A⭐ asks, bar the default for branch cleanup in `spec/orchestrator.allium`'s `BeginPlanning` guidance.
+  Where it doesn't answer one, A⭐ asks, bar two defaults in `spec/orchestrator.allium`'s `BeginPlanning` guidance: branch cleanup, and verifying each commit with Continuous Delivery's commit stage — its own tests and those of the code it touched — wherever CI runs the rest on the pushed branch.
+  Your definition of done gates the finish, run once over the whole branch, not each commit.
   Where each commit goes is A⭐'s rule, not your project's, and so is that a main-bound tidy's branch is pushed and done once CI passes on it.
 
 ## Usage

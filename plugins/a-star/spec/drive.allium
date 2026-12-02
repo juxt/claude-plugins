@@ -53,8 +53,8 @@ rule StartWriting {
     ensures: frame.status = writing
 
     @guidance
-        -- You commit one frame, to the project's coding standards, tests and definition of done, at the placement the brief names: a main-bound tidy's own branch, directly under a named advance, inside a named commit, or the top of the feature branch. Read the record the brief points at — the plan's graph, decisions, principles — and never write it.
-        -- The brief carries nothing else; the project's conventions and how to verify are yours to load, and where the brief dictates otherwise, what you load wins — except the placement, which beats the completion test since the orchestrator made that call.
+        -- You commit one frame, to the project's coding standards and tests, at the placement the brief names: a main-bound tidy's own branch, directly under a named advance, inside a named commit, or the top of the feature branch. Read the record the brief points at — the plan's graph, decisions, principles — and never write it.
+        -- The brief carries nothing else bar the project's answer to what to verify on the frame's branch, where it has one; the project's conventions are yours to load, and where the brief dictates otherwise, what you load wins — except the placement, which beats the completion test since the orchestrator made that call, and what to verify, which is a-star's choice and not a convention.
         -- You work in the card's own checkout, with no worktree of your own.
         -- Before changing anything `HEAD` must be the brief's head; where it isn't, end your turn and say so, and never reset, as the checkout is the card's.
         -- One ready sub-goal, small enough for a reviewer to hold; one too big is two — record both before starting. What you find beyond it is reported, not done. What the darts found is on the graph and in the journal; their code is gone.
@@ -67,10 +67,11 @@ rule Verify {
 
     @guidance
         -- Run the callers check before verifying: fix a miss inside the frame's scope, and end your turn with any other, whose remedy is the orchestrator's.
-        -- Verify against the project's definition of done and what it says to verify: for a main-bound tidy, or an amend of one, on that tidy's branch; for any other frame, on the feature branch. The code review is the orchestrator's, over the whole branch, and its findings come back as amends.
+        -- Verify with the commit stage of Continuous Delivery's deployment pipeline (Humble & Farley) — the frame's own new or changed tests, plus the tests of each unit it touched and of their direct callers, never the project's whole suite — unless the brief carries the project's answer to what to verify, which wins. For a main-bound tidy, or an amend of one, on that tidy's branch; for any other frame, on the feature branch.
+        -- The project's definition of done is the branch's finish gate, the orchestrator's, run once over the whole branch (orchestrator.allium's `CheckDone`), not each frame's, however the project words it; CI runs the rest of the pipeline on each pushed frame meanwhile. The code review is the orchestrator's too, over the whole branch, and the findings of both come back as amends.
 }
 
--- Committing: the project's definition of done holds; the commit goes at the frame's placement,
+-- Committing: the frame's verification passes; the commit goes at the frame's placement,
 -- and reads as though it had been right first time.
 rule Committed {
     when: Verified(frame)
@@ -82,6 +83,7 @@ rule Committed {
     ensures: Recorded(session: frame.session, entry: review)
     ensures: frame.session.in_review_units = false
     ensures: frame.session.code_reviewed = false
+    ensures: frame.session.done_checked = false
     ensures: TaskCompleted(sub_goal: frame.sub_goal)
     ensures:
 

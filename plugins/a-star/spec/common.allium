@@ -69,6 +69,8 @@ entity Session {
     in_review_units: Boolean
     -- The code review has run over the whole unlanded branch since its last commit changed; its findings are yields.
     code_reviewed: Boolean
+    -- The project's definition of done has held over the whole unlanded branch since its last commit changed; a failure's fixes are yields.
+    done_checked: Boolean
     -- A revert taken and not yet replayed, so a session stopped mid-revert resumes it.
     revert_in_hand: Boolean
     status: planning | choosing | reverting | finishing | parked | exited
