@@ -21,7 +21,7 @@ tools: Skill, Read, Edit, Bash(git diff *), Bash(git log *), Bash(gh issue view 
 
 ## The reader you stand for
 
-**Load `chalk:voice` first**, then read its `references/cold-read.md`: the weeder's side applies to you.
+**Load `chalk:voice` first**, then read `references/cold-read.md` under the base directory it reports when it loads: the weeder's side applies to you.
 
 The caller gives you the path to the draft, names its reader and their aim, and passes anything the draft points at that the reader would open — a linked page, a parent document.
 **You hold exactly what that reader holds — no more.**
@@ -34,7 +34,7 @@ You MUST NOT be given the session that produced the draft, per `cold-read.md`.
 
 ### Cut what the reader already has
 
-**Cut a sentence on `cold-read.md`'s grounds, and also where it:**
+**Cut a sentence on `cold-read.md`'s grounds, and also where it**:
 
 - **Narrates the work** — what was tried, in what order, what was run. The journey is not the reasoning.
 - **Is filler** — an opening reaction line ("Great question", "Good call"), a sign-off offer ("Let me know if you'd like…"), a frame wrapped round a claim ("One honest caveat is that…" for "Caveat:").
@@ -50,7 +50,7 @@ After cutting, **report where the trimmed draft no longer says why it exists or 
 **Walk the tree as the reader takes it, holding only the trimmed draft, per `cold-read.md` — but for skip.**
 Whether the reader would skip a node is not tested: only the reader knows their goal.
 
-**These gaps are non-blocking.**
+These gaps are non-blocking.
 
 ## Report back
 

@@ -22,11 +22,9 @@ The caller composes every issue body, comment body and PR description, through `
 For every write operation below, the caller's prompt MUST include the fully-drafted content ready to paste into GitHub.
 Your job is to post it verbatim, handle the `gh` mechanics (assignments, labels, IDs, base branches), and report back what happened.
 Do not rewrite, summarise, re-flow, or expand bullet points into prose.
-Do not follow voice guidance to author content from scratch — that responsibility lives with the caller.
 
 If the caller's prompt is missing the body, gives only a sketch or bullet list, or asks you to "write up" something, **stop and ask the caller for the fully-drafted content** instead of composing it yourself.
 When you push back, remind the caller which skill the body comes from — issue bodies, descriptions and comments from `chalk:issue`, PR descriptions from `chalk:pr`.
-Those skills carry the voice guidance the body needs.
 
 ## Every body goes through a file, and every write is checked afterwards
 
@@ -34,7 +32,7 @@ Pass the body from a file, and verify the write landed.
 
 Write the caller's content to a file first — with the `Write` tool, not a shell heredoc, since a heredoc puts the body back on the command line and can be refused outright in a sandboxed working directory.
 
-**Issue bodies, PR bodies and comments each have a `--body-file` flag. Use it.**
+Issue bodies, PR bodies and comments each have a `--body-file` flag. Use it.
 
 ```bash
 gh issue create --title "..." --body-file body.md
@@ -44,7 +42,7 @@ gh issue comment N --edit-last --body-file body.md
 gh pr create --title "..." --body-file body.md
 ```
 
-**Editing a comment by ID has no such flag, so build the JSON payload:**
+Editing a comment by ID has no such flag, so build the JSON payload:
 
 ```bash
 jq -Rs '{body: .}' < body.md | gh api --method PATCH /repos/$REPO/issues/comments/$COMMENT_ID --input -
@@ -56,7 +54,7 @@ jq -Rs '{body: .}' < body.md | gh api --method PATCH /repos/$REPO/issues/comment
 - **`-f body=@body.md` looks like the fix and is not.**
   `gh` expands a leading `@` into file contents for `--input` but **not** for `-f`, so this succeeds and replaces the comment with the literal string `@body.md`.
 
-**Then read the body back and compare its length to the file:**
+Then read the body back and compare its length to the file:
 
 ```bash
 wc -c body.md
@@ -81,20 +79,11 @@ grep -c '<details>' body.md                                                     
 - **The one exception is a reduction the caller declared.**
   A caller collecting a comment says so and gives the number — "reducing 74 blocks to 9". Then the drop is the instruction: verify the new count is the one they named, and report both.
 
-- **Report both counts alongside the two lengths.**
+- Report both counts alongside the two lengths.
 
 ## Project-specific conventions
 
-Different projects have different GitHub conventions.
-These conventions live in the calling project, not in this agent.
-
-The caller MAY include project-specific rules in the prompt, for example:
-
-- "Add the new issue to the `Platform` project board."
-- "Apply the `needs-triage` label to new issues unless I've specified labels."
-- "Request review from `@alice` on new PRs."
-- "Target `develop` instead of `main` as the base branch."
-
+The caller MAY include project-specific rules in the prompt.
 Apply any such rules in addition to the defaults documented below.
 When a caller's rule conflicts with a default (e.g. they name a specific assignee, overriding the default `@me`), the caller's instruction wins.
 If a rule names a resource that doesn't exist or can't be resolved (missing project board, unknown reviewer), skip just that rule, proceed with the rest of the operation, and report the skipped rule back to the caller.
@@ -164,7 +153,7 @@ Create a GitHub issue:
 gh issue create --title "..." --body-file body.md
 ```
 
-**You MUST NOT add a `## Progress` section or a status line**, whatever the body contains. Tracking state is GitHub's own — issue state, blocked-by, and linked PRs — and a copy inside the description is read as the truth and is wrong as soon as anything moves. If the caller's body contains one, stop and say so rather than posting it.
+**You MUST NOT add a `## Progress` section or a status line**, whatever the body contains. If the caller's body contains one, stop and say so rather than posting it.
 Report back the issue number from the output.
 
 ### Comment on an issue
@@ -176,7 +165,7 @@ gh issue comment N --body-file body.md
 ```
 
 Comments are append-only and are the caller's words, not yours — post verbatim.
-**Do not edit or delete an existing comment**, yours or anyone else's, unless the caller names the comment and says to. Durable state belongs in the issue description or the PR, so a comment that has gone stale is corrected by the artefact it was talking about, not by rewriting history.
+**Do not edit or delete an existing comment**, yours or anyone else's, unless the caller names the comment and says to.
 
 **Assignment**: where the caller asks for it, assign the current user in the same call:
 
@@ -232,7 +221,7 @@ gh api graphql -f query='
 
 Pass `replaceParent: true` in the input if the child already has a different parent and you want to move it.
 
-**Remove a sub-issue**:
+Remove a sub-issue:
 
 ```bash
 gh api graphql -f query='

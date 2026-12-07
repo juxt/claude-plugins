@@ -1,6 +1,6 @@
 {
   "name": "a-star",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "description": "Agentic coding harness for complex domains: find the route end-to-end, then land it as small reviewable changes",
   "author": {
     "name": "JUXT",

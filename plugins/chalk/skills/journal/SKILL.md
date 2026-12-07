@@ -17,14 +17,12 @@ Load `chalk:voice`: each entry is one claim in its register.
 ## The journal file
 
 **The journal is `.chalk/journal.md` at the root of the session's worktree, unless the project names another place.**
-It is what happened and why, so a session after a compaction rebuilds what it knew by reading it rather than the transcript.
 Only the main session writes it.
 A sub-agent reports entries to the main session, or MAY be given the journal's path and told not to write it — never a `weed-*` agent, which works because it arrives without the reasoning.
 
 - **Creating it adds `.chalk/` to `$(git rev-parse --git-common-dir)/info/exclude`**, so it never reaches a commit.
-  That exclude file is shared by every worktree of the repository; in a linked worktree `.git` is a file, which is why the path goes through the common directory.
 
-- **It goes with the worktree, and sessions sharing a worktree share it.**
+- It goes with the worktree, and sessions sharing a worktree share it.
 
 - **It opens with one line: `Journalled per chalk:journal — commits via chalk:commit — <issue link, or "unfiled"> — plan: <path, or "none">`**, so a session after a compaction knows which skill to reload and where the plan is, and a sub-agent pointed at the journal knows how its commits are written.
   The plan is the caller's: where the work stands and is heading. A reader of the journal reads the plan it names alongside it.
@@ -33,25 +31,26 @@ A sub-agent reports entries to the main session, or MAY be given the journal's p
 
 - **What the plan holds, the journal doesn't repeat** — sub-goals, what's in hand, what's done, where the caller's plan keeps them.
 
-- **It links an issue rather than copying it.**
+- It links an issue rather than copying it.
 
 ## What has landed
 
 **What has landed is the repo's to say, not the transcript's.**
-The branch, `git status`, `git log` and the linked PRs say what happened; the transcript records only what was attempted.
 
 ## The record kinds
 
 **Write each entry when it happens, not at the end and not from memory.**
-Each is one claim, terse; an entry that would mean nothing to a commit, a PR, the issue or the caller that keeps it doesn't belong.
+Each is one claim on one line, terse; an entry that would mean nothing to a commit, a PR, the issue or the caller that keeps it doesn't belong.
 A caller MAY keep entries of its own besides these.
 
-- **`D<n>` decision** — the claim, and its grounds.
+- **`D<n>` decision** — the claim, and its grounds; a decision of the user's quotes their words.
   A call you aren't sure of is a question, not a decision.
   An alternative rejected is its child, with why.
   A revised decision stays, marked `superseded by D<m>`.
 
 - **`Q<n>` question** — what it blocks, and what would settle it.
+
+- **`I<n>` idea and `F<n>` fork** — one raised for the user's reply, under the ID they saw, until it is taken up, settled as a decision or dropped.
 
 - **`R<n>` requirement** — what the goal needs to be true, as the user or the card states it.
 
@@ -68,7 +67,7 @@ A caller MAY keep entries of its own besides these.
 
 - **`dead-end:`** — a road that closed, and what closed it, where that constrains what comes next.
 
-- **`inbox:`** — an arrival held for the user until their current thread closes.
+- **`inbox:`** — an arrival held for the user until their current thread closes, naming its source: the user, a named thread, or relayed.
   It is cleared once raised.
 
 - **`review:`** — the journal's entry for a commit, by its subject: what checking it means, and what was verified and what wasn't.
@@ -92,5 +91,5 @@ A caller MAY keep entries of its own besides these.
 ## The task list
 
 **The host's task list — Claude Code's tasks, or the host's equivalent — is a view of the plan, never a second source.**
-A task carries a leaf's ID and subject line, and nothing the leaf doesn't; anything worth adding belongs in the plan first.
+A task carries a leaf's ID and subject line, and nothing the leaf doesn't.
 Recording a change to a leaf changes its task: added, completed, reopened, marked blocked by another's, or removed.

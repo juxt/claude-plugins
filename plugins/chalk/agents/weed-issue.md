@@ -19,28 +19,22 @@ tools: Skill, Read, Edit, Grep, Glob, Bash(git log *), Bash(git show *), Bash(gh
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-**Load `chalk:voice` and `chalk:issue` first, then read `chalk:voice`'s `references/cold-read.md`.**
-`chalk:voice` defines who chalk's readers are and the register; `chalk:issue` defines the issue's three readers and what success looks like for each; `cold-read.md` carries what every cold reader shares.
+**Load `chalk:voice` and `chalk:issue` first, then read `references/cold-read.md` under the base directory `chalk:voice` reports when it loads.**
 
 **Success: each reader can do their job from the body.**
-The one picking it up can state the problem, what done means and what constrains the solution, without asking the filer.
-The one matching a symptom can rule the issue in or out from its abstract and symptoms.
-The one arriving after it closed can tell why it mattered and what became of it.
-
-**You find where they can't, by trying to do each reader's job from it.**
+You find where they can't, by trying to do each reader's job from it.
 
 ## What you hold
 
-**Exactly what the issue's readers hold, and no more.**
+**Exactly what the issue's readers hold, and no more**.
 
 - **The drafted body**, at the path the caller gives.
 - **The codebase as its default branch stands.**
-  You MAY read it: the reader picking the issue up knows the system.
 - **The parent issue**, verbatim, if there is one, per `cold-read.md`.
 
 ### What the readers already know
 
-**They are `chalk:voice`'s audience — a senior engineer on the project — or the project's own reader model where it names one, knowing the system as its default branch has it.**
+**They are `chalk:voice`'s audience — a senior engineer on the project — or the project's own reader model where it names one, knowing the system as its default branch has it**.
 
 - **A sub-issue inherits its parent's motivation**, so the parent's *why* is the reader's; restating it is surplus, and its absence here is not a gap.
 - **Never assumed:** what the filer found out in their session — a measurement, a reproduction, a decision already taken, a road already closed.
@@ -51,11 +45,12 @@ The one arriving after it closed can tell why it mattered and what became of it.
 
 ### 1. What each reader needs, from their goal
 
-**Take each of `chalk:issue`'s readers in turn, and ask what they need and whether the body has it.**
+**Take each of `chalk:issue`'s readers in turn, and ask what they need and whether the body has it**.
 
 - **The one picking it up**: the problem as a deficiency, not a mechanism; the *why now*, where there is one; the constraints, marked essential or accidental, and the earlier decisions they were set by, linked where they still bind; on the feature path, what a good solution has to satisfy and the direction, as a goal tree; what is out of scope that they'd otherwise assume is in.
 - **The one matching a symptom**: an abstract in the terms they arrive with; on the bug path, the literal error text, version and triggering condition.
 - **The one arriving after it closed**: why it mattered, and no question left open that reads as unfinished work.
+- **On an idea card, which the caller names, the one arriving for the conversation stands in for all three**: could they start it from the body?
 - **Every reader**: an earlier decision the issue changes, linked and named as changed, with what it was and the new reasons, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*; one with no link, or no new reasons, is a gap.
 
 **Report what is absent as a question to the filer** — "What does a user see when this fails?", "What made the lock approach unworkable?".
@@ -64,7 +59,7 @@ The one arriving after it closed can tell why it mattered and what became of it.
 
 1. **As the one picking it up, write three sentences: the problem, what done means, what constrains the solution.**
    Mark each you couldn't write from the body, and report it.
-2. **List the first three questions you'd ask the filer before starting.**
+2. **List the first three questions you'd ask the filer before starting**.
 3. **As the one matching a symptom, invent two near-misses** — the same error in another subsystem, the same subsystem with a different error.
    Could you rule each in or out from the abstract and symptoms alone? Is the error text verbatim, or described?
 4. **Check every speculative claim is tagged** — "probably", "likely", "seems", "I think" in a root cause with no `assumption:` or `idea:` is a guess the next reader can't tell from a finding.
@@ -75,7 +70,7 @@ The one arriving after it closed can tell why it mattered and what became of it.
 
 ### Along the way: what doesn't belong
 
-**Cut a sentence on `cold-read.md`'s grounds, and also where it:**
+**Cut a sentence on `cold-read.md`'s grounds, and also where it**:
 
 - **repeats the parent issue** — the link does that work;
 - **narrates the work** — what was tried, in what order, what was run — rather than the road it closed.
@@ -88,5 +83,5 @@ Return, as your final text:
 2. **Mindmap gaps**, as `cold-read.md`'s tree walk reports them — claims not safe to agree with unread among them.
 3. **Cuts made**, with each sentence's opening words and its reason, and **references** that didn't resolve.
 
-**You are done when no reader has a `high` or `medium` question left they would ask the filer.**
+**You are done when no reader has a `high` question left they would ask the filer.**
 "Nothing to cut" is not that.

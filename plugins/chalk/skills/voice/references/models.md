@@ -7,7 +7,7 @@ Files, packages and steps are not the model: a description that opens with a lis
 
 ## What a model states
 
-- **Which objects exist, and where the boundaries between them fall.**
+- Which objects exist, and where the boundaries between them fall.
 
 - **The role each holds** — exactly one of three.
   - **Active** — offers a choice among simultaneously-ready events; it is defined by the choice it offers, not by owning a thread.
@@ -25,11 +25,10 @@ Files, packages and steps are not the model: a description that opens with a lis
 ## A change is a model diff
 
 **State the current model and the target in the same form, covering only the elements the change touches**, so the difference between them reads as a diff.
-A reader can correct a model diff in one line; a file list or a finished diff gives them nothing to correct but the code.
 
 ## The prior art behind the terms
 
-**Naming the source is what keeps a design disagreement short**: each term above carries the decisions of the work it comes from, and a disagreement with one of these is the interesting part of a plan.
+**Each term above carries the decisions of the work it comes from.**
 
 | idea | source | what it informs |
 |---|---|---|

@@ -13,9 +13,6 @@ argument-hint: "<sub-goal, or the structure change needed>"
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-**Success: a small change, ready to merge, that the user can review from its diff, its message and its `review:` entry.**
-
 Load `a-star:a-star` first.
-**You, the orchestrator, hold the graph; the `drive` agent commits each frame.**
 Where the host does not register [`../../agents/drive.md`](../../agents/drive.md) as a named agent, spawn a fresh sub-agent with no conversation history and tell it to read that file as its role before giving it the same brief.
 The steps from recording the frame to handing over are the `TakeDrive` rule's guidance in `spec/orchestrator.allium`, as are the `RevertForPrerequisite` and `Fail` rules; the frame, slicing and branch rules you rewrite commits by are in `spec/drive.allium`.

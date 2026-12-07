@@ -9,19 +9,15 @@ It keeps the session's journal, and writes issues, commits and PRs in a style th
 
 ## The intent stack
 
-**Each artefact carries the part of the reasoning its own reader needs, which is what keeps them from duplicating each other.**
+**Each artefact carries the part of the reasoning its own reader needs, which is what keeps them from duplicating each other**.
 
 - **Journal** — the session's decisions, questions and constraints, written into `.chalk/journal.md` in the session's worktree as they happen.
-  Its reader is the session itself, and the next one after a compaction; it is what the issue, commits and PR are written from.
 
 - **Issue** (`/chalk:issue`) — the problem, the evidence, and *why now* where there is one, kept accurate as the facts change.
-  Its reader has decided to pick the work up, or is checking whether it is what they are hitting.
 
 - **Pull request** (`/chalk:pr`) — the approach, key decisions and scope boundaries, taken across the whole branch.
-  Its reader is a peer updating their mental model now, or the same person in a year asking why.
 
 - **Commit** (`/chalk:commit`) — why this change exists, and why it was done this way.
-  Its reader arrived from `git blame` on one line, mid-investigation of something else.
 
 ## The boundary
 
@@ -43,8 +39,6 @@ Then install Chalk:
 ```
 /plugin install chalk@juxt-plugins
 ```
-
-Or use the interactive `/plugin` UI and find chalk under the **Discover** tab.
 
 Codex — add the marketplace once, then install Chalk:
 ```
@@ -108,5 +102,3 @@ Example project-instructions section:
 - Request review from `@alice` on every new PR.
 - PRs target `develop`, not `main`.
 ```
-
-Anything the main agent can see, the issue and pr skills can pass through — there's no separate config file to maintain.

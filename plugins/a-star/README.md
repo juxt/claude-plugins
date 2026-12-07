@@ -16,6 +16,7 @@ Hopefully you're closer! If not, you adapt your path — you might even backtrac
 
 1. **Dart** to an end-to-end as quickly as possible.
    A cheap sub-agent reaches the goal ignoring the project's usual rules, the way the dart ignores the walls; its code never lands.
+   A dart is a throwaway Reference Implementation, in PEP's sense, that informs the spec before the drives build it.
 2. **Drive**: use what the dart found to commit atomic, comprehensible, correct, compliant changes.
    A drive obeys the walls — the project's coding standards, tests and review — and each change it commits is a real step along the route.
 3. **Go to 1** from wherever the work has got to.
@@ -57,7 +58,6 @@ A⭐ aims to solve the following problems, and optimises for sustainability — 
 
 - **Darting is now cheap.**
   A dart agent on a cheaper model reaches an end-to-end in minutes, for a fraction of what the main session costs, so throwing a dart away and throwing another is affordable in a way it never was when a person wrote it.
-  The sub-goals are what the dart found, rather than what was guessed before it.
 
 ## What A⭐ does, and what it doesn't
 
@@ -65,11 +65,10 @@ A⭐ aims to solve the following problems, and optimises for sustainability — 
 It is stated as state machines in [`spec/`](spec/) (`common`, `orchestrator`, `dart`, `drive`): what each move needs to be true, and what it records.
 
 - **It does:**
-  - agree the goal with you — what the card is for, and how you'll know it's done — until you say go:
-    the goal tree is reasoned as a KAOS goal model (van Lamsweerde) — each node tested for sufficiency, missing children found through obstacles, each leaf's owner named, each gap closed by a chosen tactic;
+  - agree the goal with you — what the card is for, and how you'll know it's done, reasoned as a KAOS goal model (van Lamsweerde) — until you say go;
   - pick the card up: update the tracker, create or check out the branch;
   - dart to the goal with a cheap sub-agent, and turn what the dart found into sub-goals;
-  - drive each sub-goal to a commit through a drive sub-agent, as one tidy, advance or amend — a drive that turns up a prerequisite reverts, Mikado-style, and is tried again after it: a main-bound tidy on a pushed branch of its own, landing on your base branch ahead of the rest, a tidy that only eases an advance directly under it, an amend inside its commit, and the rest on top;
+  - drive each sub-goal to a commit through a drive sub-agent, as one tidy, advance or amend — a drive that turns up a prerequisite reverts, Mikado-style, and is tried again after it;
   - triage what darts and drives turn up, and take each move — dart, drive, revert, replan, park or done — without asking you, the route being its own — a replan brings the goal back to you;
   - decide the finish with you, a PR or not;
   - park the work so a later session resumes from the issue;
@@ -82,7 +81,7 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `orchestrator`, `d
 
 - **Three choices are A⭐'s own, and your project answers them**: for a main-bound tidy's branch, what to verify; for the feature branch, what to verify, whether to push each commit and when a commit is done, for every commit on it, tidies that aren't main-bound included; and branch cleanup.
   Where it doesn't answer one, A⭐ asks, bar two defaults in `spec/orchestrator.allium`'s `BeginPlanning` guidance: branch cleanup, and verifying each commit with Continuous Delivery's commit stage — its own tests and those of the code it touched — wherever CI runs the rest on the pushed branch.
-  Your definition of done gates the finish, run once over the whole branch, not each commit.
+  Your definition of done gates what reaches you for review, each commit and the finish, not a drive's own verification.
   Where each commit goes is A⭐'s rule, not your project's, and so is that a main-bound tidy's branch is pushed and done once CI passes on it.
 
 ## Usage
@@ -98,11 +97,8 @@ The goal is a story card in Ron Jeffries' three Cs — the card, the conversatio
 The route is a Mikado graph (Ellnestam & Brolund): the prerequisites darts find beneath the goal, redrawn as the work teaches, never signed off.
 
 - **Your touchpoints are the go, each commit as a review unit, a change to the goal, the finish, and questions only you can answer.**
-  Nothing else waits on you.
 - **The plan is `.astar/plan.md`**: the agreed goal and the graph as it stands, with what's in hand marked on it.
 - **The journal is wherever the binding for "record in the session's journal" keeps it**: what happened, and why.
-
-The plan sits at the root of a worktree of A⭐'s own, kept out of git by the repository's `info/exclude`, and goes with the worktree.
 
 ## Setup
 
@@ -121,4 +117,3 @@ codex plugin add a-star@juxt-plugins
 
 **A⭐ follows ports and adapters (Cockburn's hexagonal architecture): the specs name each need as a plain verb, and your project binds each verb to whatever provides it.**
 The needs: read the issue and its neighbourhood, search existing cards, update the tracker, file an issue, update the issue's description, comment on the issue, put a dependency onto another card, record in the session's journal, write the commit message (rewording included), weed the comments, raise a PR, write the work up on its issue, report where the session has got to, and write the goal as a goal tree.
-A⭐ doesn't know who provides them; your user-level or project instructions and installed skills say which does.
