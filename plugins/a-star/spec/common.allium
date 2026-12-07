@@ -5,7 +5,7 @@
 -- Reads: the dart agent common and dart; the drive agent common and drive; the orchestrator all four. Where a skill and these specs disagree, the specs govern, and the disagreement is the user's.
 -- common: the types every reader acts on. Agents only report: `SendMessage`, or the host's equivalent, to `main` what doesn't stop you and carry on; end your turn with what does. Every decision about what happens next, and every update to the plan, journal and task list, is the orchestrator's.
 
--- The plan: the goal the user agrees and says go on, and the route the session keeps beneath it. Nothing is built before the go. It is `.astar/plan.md` in the session's worktree (orchestrator.allium's Record and conduct).
+-- The plan: the goal the user agrees and says go on, and the route the session keeps beneath it. Nothing is built before the go, bar a spike (orchestrator.allium's `BeginPlanning`). It is `.astar/plan.md` in the session's worktree (orchestrator.allium's Record and conduct).
 -- A session's output is an issue, or the implementation; implementation predicts its finish.
 entity Plan {
     status: shaping | agreed
@@ -27,7 +27,7 @@ external entity Commit {
 
     @guidance
         -- A branch the session owns may be rewritten and pushed with `--force-with-lease`; the project's base branch never is.
-        -- The session owns a branch it created for the card, one the user handed it, or one an earlier session created for the same card.
+        -- The session owns a branch it created for the card, one the user handed it, one an earlier session created for the same card, or the unmerged PR's branch of a card this one supersedes.
         -- Pushing the feature branch, or opening a PR on it, lands nothing.
 }
 
@@ -73,7 +73,7 @@ entity Session {
     done_checked: Boolean
     -- A revert taken and not yet replayed, so a session stopped mid-revert resumes it.
     revert_in_hand: Boolean
-    status: planning | choosing | reverting | finishing | parked | exited
+    status: planning | choosing | reverting | finishing | awaiting_merge | parked | exited
     exit: filed | done when status = exited
 
     sub_goals: SubGoal with session = this
@@ -95,6 +95,9 @@ entity Session {
         planning -> exited
         choosing -> finishing
         finishing -> exited
+        finishing -> awaiting_merge
+        awaiting_merge -> exited
+        awaiting_merge -> choosing
         finishing -> choosing
         finishing -> parked
         choosing -> reverting

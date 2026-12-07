@@ -40,10 +40,10 @@ A sub-agent reports entries to the main session, or MAY be given the journal's p
 ## The record kinds
 
 **Write each entry when it happens, not at the end and not from memory.**
-Each is one claim, terse; an entry that would mean nothing to a commit, a PR, the issue or the caller that keeps it doesn't belong.
+Each is one claim on one line, terse; an entry that would mean nothing to a commit, a PR, the issue or the caller that keeps it doesn't belong.
 A caller MAY keep entries of its own besides these.
 
-- **`D<n>` decision** — the claim, and its grounds.
+- **`D<n>` decision** — the claim, and its grounds; a decision of the user's quotes their words.
   A call you aren't sure of is a question, not a decision.
   An alternative rejected is its child, with why.
   A revised decision stays, marked `superseded by D<m>`.
@@ -65,7 +65,7 @@ A caller MAY keep entries of its own besides these.
 
 - **`dead-end:`** — a road that closed, and what closed it, where that constrains what comes next.
 
-- **`inbox:`** — an arrival held for the user until their current thread closes.
+- **`inbox:`** — an arrival held for the user until their current thread closes, naming its source: the user, a named thread, or relayed.
   It is cleared once raised.
 
 - **`review:`** — the journal's entry for a commit, by its subject: what checking it means, and what was verified and what wasn't.

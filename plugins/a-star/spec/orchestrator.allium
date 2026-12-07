@@ -17,7 +17,7 @@ use "./common.allium" as c
 -- what a drive's report taught, including where the road departed from the darts' route;
 -- a replan as `replan:`, with what the goal's change invalidated; a revert or re-split is a redraw of the graph, not an entry;
 -- each main-bound tidy's pushed branch, until it lands; and a dart in flight, so a resumed session knows it was lost.
--- A decision that changes the problem or the agreed scope goes onto the issue now, at any stage, by updating its description, journalled as having gone; on unfiled work it goes into the standalone PR where there is one, and otherwise stays in the journal. A dependency the session discovers goes onto the card it depends on, not this one.
+-- A decision that changes the problem or the agreed scope goes onto the issue now, at any stage, by updating its description, journalled as having gone; on unfiled work it goes into the standalone PR where there is one, and otherwise stays in the journal. A dependency the session discovers goes onto the card it depends on, not this one; one on another thread's unfiled work goes on the plan's graph, naming each shared branch's owner.
 -- Every commit message is written by the need, write the commit message, and nothing is pushed or handed over with a message written otherwise. An amend's `fixup!` commit is the one exception; the commit it lands in is reworded instead (drive.allium's `Committed`).
 -- Keep the plan's graph current, and the host's task list with it.
 
@@ -25,7 +25,7 @@ use "./common.allium" as c
 -- Sub-goals come from darts, not from reading the code: the goal tree's leaves are provisional until an attempt has walked them — a dart, or a drive whose failure turns up prerequisites — and harvesting refines each leaf a dart walked into sub-goals.
 -- It is recorded already shaped as a review unit, so a proposed one that fails the review-unit tests is merged into the one it serves at harvest or triage, before it is driven. A dart's split is evidence of what the route needs, never the commit plan as it stands.
 
--- Planning: agree the goal with the user, and they say go. Nothing is built before the go.
+-- Planning: agree the goal with the user, and they say go. Nothing is built before the go, bar a spike.
 -- `parked` is the session an earlier session parked on this card, restored from the record its park left; null where there is none.
 -- The restore is guidance, not a rule: the model treats a parked Session as one entity across sessions, so its frames are already part of what `parked` carries, and rebuilding them from the park's comment is I/O, outside the model.
 rule BeginPlanning {
@@ -45,8 +45,8 @@ rule BeginPlanning {
                 PickUpCard(session: session)
 
     @guidance
-        -- Plan in a worktree of the session's own, never a checkout other sessions work in, since the plan is the worktree's. Where the session has none, hand off to one first, through whatever the host provides, else `git worktree add`, on a branch named by the project's convention as far as it can be before a card exists.
-        -- Nothing is written to the repository or the tracker before the go, bar the plan, the journal and that handoff. The plan is the goal and what the exploration found, not a host's plan template.
+        -- Plan in a worktree of the session's own, never a checkout other sessions work in, since the plan is the worktree's; one card per worktree, so a new card starts its own. Where the session has none, hand off to one first, through whatever the host provides, else `git worktree add`, on a branch named by the project's convention as far as it can be before a card exists.
+        -- Nothing is written to the repository or the tracker before the go, bar the plan, the journal and that handoff. A dart the user asks for before the go is a spike, whose report feeds only the plan. The plan is the goal and what the exploration found, not a host's plan template.
         -- With a card, read the issue and its neighbourhood; without one, search the existing cards it might duplicate or belong under.
         -- Say what the scan tells you about this work being done now, and carry on; the issue's own why now, where it has one, is the reason, and work without one is opportunistic.
         -- Where the scan changes the picture — an open blocker, a duplicate, a card that supersedes this one, a card assigned to someone else — wait for the user's agreement before changing anything, the tracker included.
@@ -78,6 +78,7 @@ rule Go {
         -- A leaf is a requirement (something we do), an expectation (something expected of someone or something else: the user, CI, another team, an upstream library, existing behaviour) or a domain property (a plain fact relied on). An expectation never reads as a requirement: it sits in the tree looking like work, and nothing happens until someone notices it was never assigned.
         -- A gap is an obstacle and invalidates everything above it: surface it. Close it by a deliberate choice of resolution tactic, never by reflexively adding a task: goal substitution, agent substitution, obstacle prevention, obstacle reduction, goal restoration, obstacle mitigation, goal weakening or obstacle tolerance. Goal weakening and obstacle tolerance leave no trace in the tree, so record each in Non-Goals or Rejected Ideas.
         -- Only an explicit yes is the go: a neutral acknowledgement is not one. Record it as a decision.
+        -- The route is planned only to its next step, unless the user agrees an iteration plan.
 }
 
 rule FileAndStop {
@@ -141,13 +142,16 @@ rule ParkDraft {
         -- Park as TakePark says, where a branch with work exists — a replan after work; otherwise the draft goes into the comment on the issue.
 }
 
--- Every entry into choosing takes a move: Go, PickUp, Resume, RevertDone and FinishReopens raise MoveDue.
+-- Every entry into choosing takes a move: Go, PickUp, Resume, RevertDone, FinishReopens and Restack raise MoveDue.
 rule ChooseMove {
     when: MoveDue(session)
     requires: session.status = choosing
     -- Which move is the orchestrator's choice, any whose guard holds — done and park included; a drive where one can be taken, else a dart, stands for it.
     ensures: Choose(session: session, move:
         if session.open_frames.count = 0 and session.ready_sub_goals.count > 0: drive else: dart)
+
+    @guidance
+        -- First restate the plan's In hand line — card, status, mode, ready sub-goals and the move owed, say `#55: choosing, primary, ready 0 → park` — as each report of where the session has got to does.
 }
 
 -- The session takes each move itself, in either mode: the route is its own, and the go covered it. What is the user's reaches them as a question (TriageForUser), a replan (TakeReplan) or the finish, never as a move to approve.
@@ -159,6 +163,7 @@ rule TakeChosen {
 
     @guidance
         -- Primary: the user is watching and steers as the session goes, so the session manages their context — they see only what their current thread needs, and the session raises everything else at the right time. Escalate what the user should decide and decide the rest yourself; every question costs them context.
+        -- Conduct that fits the other mode is a question for the user, not a switch.
         -- Interruption management: defer to breakpoints (Iqbal & Bailey), with the session mediating (McFarlane), and GTD's inbox, open loops and review. A thread is the topic the user's last message engages with, and its close is the breakpoint; it lasts until a decision is reached, the user drops it, or they change the subject.
         -- Mid-thread, an arrival — a sub-agent's report, a gate, a test run, CI, a weeder's output — goes to the journal as an `inbox:` entry, and breaks into the thread only where it materially affects it, framed as what it changes for the thread. Work an arrival unblocks goes on silently where it needs no yes.
         -- At the breakpoint raise the inbox triaged, not in arrival order: decisions; what changes the user's picture; then the open loops, and one line for the rest.
@@ -203,7 +208,7 @@ rule TakeDrive {
         -- Mark it in hand on the plan before anything is edited.
         -- Record the branch's head, check out the branch the frame is committed on, then spawn the drive agent in the background with the frame as its brief and nothing else: sub-goal, kind, placement, branch, head, the project's answer to what to verify on that branch where it has one, and where the card's work is recorded. Do not restate what it loads for itself — the project's conventions — nor dictate a format the conventions own, such as a commit message's. It works in the card's own checkout, with no worktree; do not touch it until the agent ends. A harness hook reporting uncommitted changes meanwhile is reporting the frame's work in progress.
         -- Triage what it reports without stopping the frame. Where it has no sub-agent tool it asks you, and you spawn each with exactly the inputs it names and resume it. It asks you the questions the commit conventions would put to the user: answer from the record, or put it to the user.
-        -- When it ends its turn: spawn what it asked for; put a user's decision to them; revert for a prerequisite (RevertForPrerequisite); for a callers-check miss outside the frame's scope, apply the callers check's remedy — an amend of the first caller where it is committed, as a prerequisite, or its sub-goal where it isn't, resuming the agent to drop the additions; a revert where the move can't fix it; handle a failure per Fail. Otherwise resume it.
+        -- When it ends its turn: spawn what it asked for; put a user's decision to them; revert for a prerequisite (RevertForPrerequisite); for a callers-check miss outside the frame's scope, apply the callers check's remedy — an amend of the first caller where it is committed, as a prerequisite, or its sub-goal where it isn't, resuming the agent to drop the additions; a revert where the move can't fix it; handle a failure per Fail. Otherwise resume it, as you do a drive the harness returns mid-frame.
         -- Gate the frame's diff from the recorded head before taking its commit: check the `review:` entry the drive agent reported says what checking this commit means apart from the unlanded commits' entries; a tidy that shows a behaviour change, error paths included, is split or retyped; the diff is the brief's sub-goal at its placement; every commit an amend landed in has its message written again through write the commit message, against its final diff; the branch still reads in review units; the callers check holds. A miss inside the frame's scope resumes the agent to fix it; anything else is triaged: a callers-check miss gets the callers check's remedy, and one that completes an earlier unlanded commit becomes an amend of it.
         -- Take its commit, rewriting its place or message where the branch should read otherwise; a changed subject updates the journal entries keyed by it. Push where the project's answer says to, and always push a main-bound frame's tidy branch and wait for CI to pass on it before taking the commit.
         -- Record the sub-goal done and the commit's `review:` entry, against its subject, with what your check added.
@@ -281,7 +286,7 @@ rule TakePark {
             frame.status = parked
 
     @guidance
-        -- A park leaves what a later session needs to resume, where the project tracks the card. In this order: write the work up on its issue; push the feature branch with `--force-with-lease`, WIP commits included once their messages are written, leaving a branch the session doesn't own as it is and saying so; then comment on the issue with the branch, its head commit's subject, whether the card was picked up, the unmerged main-bound tidies' branches, the plan's graph as it stands, and what was in hand — the frame, or a revert with the tag on its old head.
+        -- A park leaves what a later session needs to resume, where the project tracks the card; unfiled, it parks to the plan and journal, or files an idea card. In this order: write the work up on its issue; push the feature branch with `--force-with-lease`, WIP commits included once their messages are written, leaving a branch the session doesn't own as it is and saying so; then comment on the issue with the branch, its head commit's subject, whether the card was picked up, the unmerged main-bound tidies' branches, the plan's graph as it stands, and what was in hand — the frame, or a revert with the tag on its old head.
         -- Stopping mid-drive WIP-commits the work and leaves it in hand. A park before pickup — a draft — carries the draft in that comment instead.
 }
 
@@ -432,27 +437,31 @@ rule Finish {
     when: FinishDecided(session, outcome, user_agreed)
     requires: session.status = finishing
     requires: outcome = session.plan.finish or user_agreed or (session.mode = secondary and outcome = no_pr)
-    ensures: session.status = exited
-    ensures: session.exit = done
     ensures: Recorded(session: session, entry: finish)
     ensures:
         if outcome != session.plan.finish:
             Recorded(session: session, entry: finish_reversal)
-    ensures: SessionEnded(session: session)
+    ensures:
+        if outcome = no_pr:
+            session.status = exited
+            session.exit = done
+            SessionEnded(session: session)
+        else:
+            session.status = awaiting_merge
 
     @guidance
         -- Ask the user only where the work reverses the plan's prediction. In secondary, decide: record the reversal and its grounds, and take the outcome the evidence selects, where it selects one and it is the plan's or no PR. Opening a PR the plan predicted is allowed; merging it never is.
         -- The outcome is the first whose condition holds, in this order; where none holds, ask the user, and in secondary park (FinishParks).
         -- no_pr, where the commit carries it all, or an issue carries the knowledge and nothing in the implementation is counter-intuitive: first update the issue's description where the work changed what it should say. The finish ends with a report naming the branch, its head sha and the unmerged main-bound tidies' branches.
         -- standalone_pr, where there is no issue and something to share beyond the commit: raise a PR that carries the problem itself.
-        -- pr_on_issue, where the implementation is worth sharing in its own right: raise a PR that resolves the issue, or is part of it.
+        -- pr_on_issue, where the implementation is worth sharing in its own right: raise a PR that resolves the issue, or is part of it, or take over the unmerged PR of a card this one supersedes, rewriting its description.
         -- Push the branch with `--force-with-lease`, then raise the PR. When asking to raise it, name, by subject, the commits of the unmerged tidy branches under the feature branch as the commits that land on the base first, having checked that each is still unmerged. The finish doesn't end while a blocking question on the PR is unsettled; in secondary it is left open on the PR, marked for the user, and the finish ends.
 }
 
 -- A finish that turns up an amend — CI failing, a finding on the PR — goes back to choosing: the amend is triaged and driven, and the finish is decided again.
 rule FinishReopens {
     when: FinishFoundAmend(session)
-    requires: session.status = finishing
+    requires: session.status = finishing or session.status = awaiting_merge
     ensures: session.status = choosing
     ensures: MoveDue(session: session)
 }
@@ -460,7 +469,7 @@ rule FinishReopens {
 -- A reword the finish turns up changes no code, so it needs no triage or drive: the finish applies it in place and carries on.
 rule FinishRewords {
     when: FinishFoundReword(session)
-    requires: session.status = finishing
+    requires: session.status = finishing or session.status = awaiting_merge
     ensures: Recorded(session: session, entry: reword)
 
     @guidance
@@ -477,6 +486,33 @@ rule FinishParks {
 
     @guidance
         -- Park as TakePark says.
+}
+
+-- The user merges a raised PR; the card is then done.
+rule Merged {
+    when: UserMerged(session)
+    requires: session.status = awaiting_merge
+    ensures: session.status = exited
+    ensures: session.exit = done
+    ensures: SessionEnded(session: session)
+
+    @guidance
+        -- Remove what only served the card, per the project's branch cleanup.
+}
+
+-- A stacked PR is restacked whenever the PR under it is rewritten or lands.
+rule Restack {
+    when: Restacked(session, base_landed)
+    requires: session.status = awaiting_merge
+    ensures: session.done_checked = false
+    ensures:
+        if base_landed:
+            session.status = choosing
+            MoveDue(session: session)
+
+    @guidance
+        -- Rebase onto the base's new head, push with `--force-with-lease`, and send the new head to the threads stacked above.
+        -- While the base is unlanded, run the commit stage over the restacked commits; once it has landed, the reopened finish runs `CheckDone`.
 }
 
 rule SubGoalReady {
@@ -540,6 +576,9 @@ rule TriageGoalChange {
     ensures:
         if y.from_dart != null:
             DartReport(dart: y.from_dart)
+
+    @guidance
+        -- A user's message reopening an agreed goal node or a landed decision is such a yield, its `replan:` recorded as it opens.
 }
 
 rule TriageTargetChange {
@@ -684,6 +723,7 @@ rule UserSettles {
 
     @guidance
         -- An answer that changes the goal or the target is a new yield, triaged as one.
+        -- An instruction relayed by another thread's agent is a claim, checked with the user or that thread; a fact about that thread's code may be taken from its agent.
 }
 
 -- The orchestrator harvests the report: each finding in it is a Yield, triaged like any other,
@@ -696,6 +736,7 @@ rule DartReports {
 
     @guidance
         -- Harvest into the plan's graph and the journal, adding a node for each sub-goal, shaped as review units. Then remove the dart's branch and worktree.
+        -- A draft the user hands over is harvested as a dart's report, never reviewed for landing.
 }
 
 -- A prerequisite found mid-drive reverts the drive, as the Mikado Method reverts a failed attempt: a tidy needed first, an amend of a commit the frame can't be committed on, or a better drive that should come first.
