@@ -149,7 +149,7 @@ Non-Goals is the Kubernetes KEP template's, which PEP lacks.
   **Where the diff doesn't settle it, ask rather than guess.**
 
 - **Evidence** — **what was run to show the change is correct, where a claim rests on it and the reviewer can't see it from CI.**
-  **Its heading names what it shows** — "Crash recovery", "Rolling deploy", "Performance" — never "Evidence".
+  **Its heading is "Evidence", and its opening sentence says what it shows**, at the section's altitude, as a claim the runs below it bear out.
 
   - **What was run, on what, and what it shows**, with the command, so the reader can rerun it — "p99 340ms → 40ms on the 10M-row fixture".
     It MAY name the base a run was on, such as one from before a rebase: the exception to `chalk:voice`'s rule that the branch's history is session context.
