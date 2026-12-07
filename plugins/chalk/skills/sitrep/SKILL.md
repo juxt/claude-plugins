@@ -2,7 +2,7 @@
 name: sitrep
 description: >
   Report where the current session has got to as a mindmap — what has landed, what is still open as ID'd ideas, forks and questions, and a tl;dr.
-  Use when the user says "/sitrep", "where are we", "where were we", "recap the session", "what's still open", or is picking a session back up after a break, a compaction or a handover.
+  Use when the user says "/sitrep", "where are we", "where were we", "recap the session", "what's still open", "I need the bigger picture", or is picking a session back up after a break, a compaction or a handover.
 user-invocable: true
 argument-hint: "[optional focus, e.g. a subsystem, or \"just the open questions\"]"
 ---
@@ -11,7 +11,8 @@ argument-hint: "[optional focus, e.g. a subsystem, or \"just the open questions\
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-A sitrep is written for whoever picks the session up next — the user after a break, a future agent after a compaction, or the user's colleague reading over their shoulder.
+A sitrep zooms out one level from the thread in hand, rather than re-entering at the same one: the user runs it when the turn's context isn't enough and they need the bigger picture.
+It opens at the goals the session serves, with the thread in hand placed under one of them, and groups Done and Open by goal.
 It is not a log of the session. 
 It is the state the session has reached, and what still needs a decision.
 
