@@ -31,9 +31,6 @@ external entity Commit {
         -- Pushing the feature branch, or opening a PR on it, lands nothing.
 }
 
--- Whether the user is watching: the session's mode. A session starts primary, unless it runs headless or scheduled, when it starts secondary.
-enum Mode { primary | secondary }
-
 -- How a finish ends: no PR; a PR carrying the problem itself, where there is no issue; a PR on the issue.
 enum Finish { no_pr | standalone_pr | pr_on_issue }
 
@@ -62,7 +59,8 @@ enum Placement {
 
 entity Session {
     plan: Plan
-    mode: Mode
+    -- Autopilot: on while the user isn't watching, so the session flies within their intent and disengages at its edge. It starts off, unless the session runs headless or scheduled.
+    autopilot: Boolean
     -- The tracker updated and the feature branch checked out: the go's first step, done once per card.
     picked_up: Boolean
     -- The unlanded commits read as review units, by the slicing rules in drive.allium.

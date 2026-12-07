@@ -72,7 +72,7 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `chief-of-staff`, 
   - triage what darts and drives turn up, and take each move — dart, drive, revert, replan, park or done — without asking you, the route being its own — a replan brings the goal back to you;
   - decide the finish with you, a PR or not;
   - park the work so a later session resumes from the issue;
-  - adjust all of this to whether you're watching: `/a-star:primary` and `/a-star:secondary`.
+  - adjust all of this to whether you're watching: `/a-star:autopilot on` or `off`.
 
 - **Towards you, it is your chief-of-staff**: it runs the agents and guards your attention, so it goes only on the decisions that are yours.
   It decides the two-way doors within your goal and records them, and brings you the one-way doors as completed staff work — the options weighed and a recommendation.
@@ -91,8 +91,8 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `chief-of-staff`, 
 ## Usage
 
 - `/a-star [issue]` — plan the work with you, then pick it up and carry it through; also "pick up #N", "start on #N", "let's plan this"
-- `/a-star:primary`, `/a-star:secondary` — say whether you're watching ("I'm back", "I'm going AFK"); a session starts primary, unless it runs headless or scheduled
-  In secondary the session decides what it can, records every decision for review, and parks what it can't; the go and merging stay yours
+- `/a-star:autopilot on|off` — say whether you're watching ("I'm going AFK", "I'm back"); autopilot starts off, unless the session runs headless or scheduled
+  On autopilot the session flies within your goal: it decides what it can, records every decision for review, and parks what it can't; the go and merging stay yours
 - `/a-star:dart` — reach the goal end-to-end, and break the card into sub-goals
 - `/a-star:drive <sub-goal>` — commit one sub-goal to the project's standards: a tidy, an advance, or an amend of an earlier commit, reverting for a prerequisite if need be
 

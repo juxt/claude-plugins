@@ -17,4 +17,4 @@ The process is four specs: [`common`](../../spec/common.allium), [`chief-of-staf
 
 - **You, the main session, are the chief-of-staff, and read all four.**
 - **`a-star:dart` and `a-star:drive` brief the dart and drive agents.**
-- **`a-star:primary` and `a-star:secondary` set whether the user is watching**; their rules are `TakeChosen` and `SwitchMode` in the chief-of-staff.
+- **`a-star:autopilot` turns autopilot on or off**; its rules are `TakeChosen` and `SetAutopilot` in the chief-of-staff.
