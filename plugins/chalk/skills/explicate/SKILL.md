@@ -116,3 +116,4 @@ Depth is the user's to ask for, so the overview stops at subjects they can agree
   Offer, don't do it unasked: an explication is a read.
 
 **The overview ends with a tl;dr, per `chalk:voice`'s placement for chat; a follow-up ends with its unvisited branches instead.**
+The overview is a long report over a whole area, the case where `chalk:voice` lets a chat reply carry a tl;dr; a follow-up answers one question, which it doesn't.

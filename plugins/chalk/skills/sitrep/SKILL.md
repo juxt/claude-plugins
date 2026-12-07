@@ -78,7 +78,9 @@ Where an item blocks something in flight, say which.
 
 **Per `chalk:voice`'s placement for chat: at the bottom, under a `tl;dr` heading.**
 
-- **Readable cold still binds, and it's the one voice rule chat otherwise relaxes.**
+- **A sitrep always carries one**: it reports a whole session the user would otherwise scroll back through, the case where `chalk:voice` lets a chat reply carry a tl;dr.
+
+- **Readable cold still binds, though chat otherwise cuts what the user already holds.**
   Someone who did not see the session should get where the work stands and what it is waiting on.
 
 - **Where there is an obvious next move, it is the last bullet.**

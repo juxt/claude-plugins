@@ -1,6 +1,6 @@
 ---
 name: voice
-description: Shared Chalk writing voice — the audience for Chalk artefacts, the specification register, the mindmap structure that two propositions in a relation MUST take (Minto's pyramid, with argument diagramming's linked, convergent and conductive grounds), the layout rules, and the model taxonomy a design, or a model diff, is stated in. The chalk:issue, chalk:commit, chalk:pr and chalk:sitrep skills load this before drafting any prose, and the weed-pr, weed-commits, weed-issue and weed-prose agents load it to review one.
+description: Shared Chalk writing voice — the audience for Chalk artefacts, the specification register, the mindmap structure that two propositions in a relation MUST take (Minto's pyramid, with argument diagramming's linked, convergent and conductive grounds), the layout rules, the chat reply register, and the model taxonomy a design, or a model diff, is stated in. The chalk:issue, chalk:commit, chalk:pr and chalk:sitrep skills load this before drafting any prose, and the weed-pr, weed-commits, weed-issue and weed-prose agents load it to review one.
 ---
 
 # Chalk Voice — Writing Principles
@@ -160,7 +160,8 @@ Every node they read is context they hold while reading the next, their capacity
 
   - **An elaboration MUST NOT carry a proposition its subject does not reach.**
     That is decision 2 turned into a trap: the reader takes the subject, skips the body as invited, and never learns what was under it.
-    Prose that is *not* a separate proposition may stay, and may run — the subject has already let them skip it, so length below a subject costs far less than a proposition they never saw.
+    Prose that is *not* a separate proposition may stay, and may run, in an artefact — the subject has already let them skip it, so length below a subject costs far less than a proposition they never saw.
+    **In chat that licence lapses**, per *Chat replies* below.
     **What sits there**: the mechanism, an example, a measurement, a contrast, the same claim in other terms, the context the subject assumes, and what is at stake in it.
     **The stake is a consequence the reader bears, and is not a clause saying the subject matters** — that one is banned above, and survives its own deletion.
 
@@ -268,6 +269,8 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
   - **Plan files and conversation output are covered as well as published artefacts** — a plan is discussed before the go, and a reply is discussed in the next turn.
 
+  - **In chat, a subject whose elaboration was cut is discussable**: its ID is the handle the user asks for depth by, per *Chat replies* below.
+
   - **A reply with nothing discussable carries none** — a plain answer, a confirmation, a report of what ran.
 
   - **A published ID MUST be stable.**
@@ -304,6 +307,21 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
   - **On a paragraph-per-line destination the break after the subject is the one exception to the line format.**
     Each paragraph of the elaboration stays on one line, however long it runs.
+
+## Chat replies
+
+**A chat reply is subjects-first, and the user asks for depth by reference.**
+It is the *bottom line up front* of military writing, applied to every node, with depth left to *progressive disclosure*, from interaction design: shown on request, not in advance.
+The reader holds the session, so most of what an elaboration gives a cold reader is already theirs; the tree and its rules are unchanged.
+
+- **Each subject is skippable or agreeable without an elaboration**, so the reply is complete as its subject lines alone.
+
+- **An elaboration in chat is the exception**: it goes only under a subject that can't be decided without it.
+  It is cut to what the user doesn't already hold — what they said, what the session established and what the subject restates all go.
+
+- **A subject whose elaboration was cut carries a typed ID**, so the user can ask "say more on D2" and get the depth where they want it.
+
+- **A reply of one fact needs no tree**; where two propositions stand in a relation, the mindmap rule holds however short the reply.
 
 ## The hourglass
 
@@ -343,6 +361,9 @@ Asked for by name, it takes this form, not a table or a run of prose.
 - **It summarises the artefact for its reader, not the session for its author**, and MUST be readable by someone who did not see the session, the branch or the prior state.
   Provenance goes down into the body, where whoever wants it will find it.
 
+- **A chat reply carries one only where it saves a read** — a reply to an investigation, a long walkthrough or the like, whose subjects the user would otherwise scroll back through.
+  A reply to a single question carries none: it is short enough to be its own summary, and a tl;dr repeating it is a second read.
+
 - **It opens the artefact by default, and takes no heading there.**
   The body starts with the summary sentence, then the mindmap, then the first real section.
 
@@ -352,7 +373,7 @@ Asked for by name, it takes this form, not a table or a run of prose.
     - **Chat displaces it to the bottom, and it is not repeated at the top.**
       A terminal scrolls upward, so the last thing written is the first thing read.
 
-- **A destination MAY override the placement, and whether one appears at all, by saying so itself.**
+- **A destination MAY override the placement by saying so itself; whether an artefact has a tl;dr is its own skill's to say.**
   Neither the takeaway-grain rule nor the readable-cold rule is overridable.
 
 ## References
