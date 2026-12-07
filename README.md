@@ -14,13 +14,20 @@ Then install individual plugins:
 /plugin install allium
 ```
 
+To pick up new versions, refresh the catalogue, then update each installed plugin — refreshing the catalogue alone doesn't update installs:
+
+```
+claude plugin marketplace update juxt-plugins
+claude plugin update <plugin>@juxt-plugins
+```
+
 ## Available plugins
 
 Once the marketplace is added, you can install any of the following:
 
 - **[A⭐](plugins/a-star/)** (a-star): agentic coding harness for complex domains — a cheap agent finds the route to the goal end-to-end, then each change lands small and simple enough for a human to review and put down.
 - **[Allium](https://juxt.github.io/allium/)**: an LLM-native behavioural specification language.
-- **[Chalk](plugins/chalk/)**: How to write issues and PRs to accurately and efficiently convey changes to other humans.
+- **[Chalk](plugins/chalk/)**: the session's journal, and the writing — issues, commits, PRs and chat replies — each giving its reader what they need and no more.
 - **[Chill](plugins/chill/)**: a circuit-breaker skill that interrupts forward momentum when Claude is spinning, scope-creeping, or pushing through errors.
 - **[Clojure-lsp](plugins/clojure-lsp/)**: Clojure / ClojureScript language server (clojure-lsp + clj-kondo) for code intelligence, refactoring, and analysis.
 - **[Code-map](plugins/code-map/)**: build and query a code-only LSP-based symbol and call-graph map of the current project. A navigation accelerator for multi-file code reasoning.

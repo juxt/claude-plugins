@@ -31,6 +31,7 @@ A **drive** makes either one, in commits that are each one atomic unit of change
 A⭐ aims to solve the following problems, and optimises for sustainability — what the human has to hold in their head, and how many decisions they make per hour — not throughput.
 
 - **The human's context is now the scarce resource.**
+  It is the constraint, in the sense of Goldratt's Theory of Constraints, and A⭐ is built around it: everything else is subordinated to what the human can review and decide.
   Writing the code was never the hard part; most of an engineer's work is now the thinking — the analysis, the judgement — and working alongside AI makes that thinking more taxing, not less, especially in naturally complex domains.
 
   - **Agentic coding has made reviewing exhausting.**
@@ -105,6 +106,18 @@ The route is a Mikado graph (Ellnestam & Brolund): the prerequisites darts find 
 - **The plan is `.astar/plan.md`**: the agreed goal and the graph as it stands, with what's in hand marked on it.
 - **The journal is wherever the binding for "record in the session's journal" keeps it**: what happened, and why.
 
+## Making the most of it
+
+- **Agree the goal properly before you say go.**
+  The session decides within your intent, so the more of it the card and the planning conversation carry — what done looks like, what's out of scope — the more it can decide without you.
+- **Write your design criteria down where the session reads them**: your project's or your own agent instructions.
+  Planning raises its questions with a recommended answer, and offers to write the answers in, so the next session doesn't ask again.
+- **Turn autopilot on when you step away** (`/a-star:autopilot on`, or "I'm going AFK"), and come back to something ready: a reviewed branch, the decisions it took for you to check, and its asks drafted with a recommendation.
+  `/chalk:sitrep` gives you the bigger picture when you return.
+- **Answer by ID.**
+  Each ask carries one, so you can answer `Q3` and leave the rest; an ask you leave unanswered isn't repeated, and the session raises fewer new ones until it settles.
+- **Review commit by commit, or the branch whole**: each commit is a review unit, and its message carries the argument its correctness rests on.
+
 ## Setup
 
 Claude Code:
@@ -122,3 +135,11 @@ codex plugin add a-star@juxt-plugins
 
 **A⭐ follows ports and adapters (Cockburn's hexagonal architecture): the specs name each need as a plain verb, and your project binds each verb to whatever provides it.**
 The needs: read the issue and its neighbourhood, search existing cards, update the tracker, file an issue, update the issue's description, comment on the issue, put a dependency onto another card, record in the session's journal, write the commit message (rewording included), weed the comments, raise a PR, write the work up on its issue, report where the session has got to, and write the goal as a goal tree.
+
+Chalk claims all of these. With both installed, bind them in your agent instructions (`CLAUDE.md` or `AGENTS.md`):
+
+```markdown
+- Work goes through a-star, from planning to the finish.
+- chalk writes everything that reaches GitHub, and the session's journal.
+- Each need a-star names as a plain verb goes to the chalk skill or agent that claims it.
+```
