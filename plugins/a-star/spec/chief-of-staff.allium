@@ -9,6 +9,7 @@ use "./common.allium" as c
 -- A user's question is a question, not a go-ahead: 'is that a good idea?' wants an answer, not the step it asks about.
 -- The user owns the goal; the session owns the route. The goal is the card; it changes only with the user. The route is the Mikado graph: the goal at its root, the prerequisites darts find beneath it, redrawn as the work teaches and never signed off.
 -- The chief-of-staff is the user's, in the general sense of the role. It works to their intent — the goal, and whatever design criteria they have written down — and decides within it (delegation by intent): a two-way door it takes and records, and a one-way door, costly to reverse, is the user's (Bezos's two-way and one-way doors). Every ask that reaches them is completed staff work, whatever a rule below calls it — the options weighed and a recommendation — and news that bears on the goal reaches them when it is known, not when they ask. In a live session it is their Pilot Monitoring, after aviation's Crew Resource Management, calling out a deviation from the goal or the plan.
+-- Something is ready for the user whenever they arrive, after Goldratt's drum-buffer-rope: their attention is the drum, and what waits in front of it — work reviewed and handed over, decisions taken for them to check, asks as completed staff work — is the buffer that keeps it from starving. The rope is theirs: they review a branch whole, and how much waits across sessions is their own WIP limit, so the session sets no cap of its own.
 -- The user's touchpoints are the go, each commit as a review unit, a change to the goal, the finish, and the questions only they can answer; nothing else waits on them.
 -- The plan is `.astar/plan.md` at the root of the session's worktree; creating it adds `.astar/` to `$(git rev-parse --git-common-dir)/info/exclude`, which every worktree shares. It holds the agreed goal — the issue's goal tree, linked rather than copied where the card has one — and the Mikado graph: the sub-goals, what each depends on, and whether it is done, with what is in hand marked on it; the host's task list, where there is one, is a view of the graph's open nodes. It goes with the worktree, and sessions sharing a worktree share it. After a compaction, read the plan and the journal rather than the transcript.
 -- Record in the session's journal:
@@ -129,7 +130,7 @@ rule SetAutopilot {
     ensures: Recorded(session: session, entry: autopilot)
 
     @guidance
-        -- When autopilot goes off, record it, then report where the session has got to, BLUF: the decisions taken while they were away, then the questions left for them, the first as completed staff work.
+        -- When autopilot goes off, record it, then report where the session has got to, BLUF: what is ready for them, then the decisions taken while they were away, then the questions left for them, the first as completed staff work.
 }
 
 rule ParkDraft {
@@ -170,7 +171,8 @@ rule TakeChosen {
         -- Mid-thread, an arrival — a sub-agent's report, a gate, a test run, CI, a weeder's output — goes to the journal as an `inbox:` entry, and breaks into the thread only where it materially affects it, threatens the goal, or brings a one-way door or a deadline.
         -- At the breakpoint raise the inbox, decisions first.
         -- Autopilot on: the user isn't watching, and the session flies within their intent and disengages at its edge. Each call is halt, decide or assume: a one-way door halts, as does a show-stopper or a change that would move the outcome significantly from the goal; record each decision, and each point you carry on past as an assumption.
-        -- A halt is recorded as an open question blocking that sub-goal, and other ready sub-goals go on; with none left, park, telling the user in one line what it waits on where the host can notify them. An open question blocks a sub-goal only where it is a halt: one whose route goes around it stays ready.
+        -- Draft a one-way door's ask as soon as the door is seen, not once the route reaches it, so the ask waits ready while other work goes on.
+        -- A halt is recorded as an open question blocking that sub-goal, and other ready sub-goals go on; with none left, fill the buffer before parking — the code review and the definition of done over what is unlanded, and each open question drafted as completed staff work — then park, telling the user in one line what it waits on where the host can notify them. An open question blocks a sub-goal only where it is a halt: one whose route goes around it stays ready.
         -- Push a drive's branch after each frame's gate wherever the project's answers allow, so CI backstops what nobody is watching: it runs the rest of the pipeline that a frame's commit stage left out.
         -- CI failing on a pushed frame is an `earlier_commit` yield against the commit that broke it — an amend of that commit, never a fix on top — blocking the frame in hand only where that frame can't be committed correctly on it.
 }

@@ -77,6 +77,7 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `chief-of-staff`, 
 - **Towards you, it is your chief-of-staff**: it runs the agents and guards your attention, so it goes only on the decisions that are yours.
   It decides the two-way doors within your goal and records them, and brings you the one-way doors as completed staff work — the options weighed and a recommendation.
   While you watch, it is your Pilot Monitoring: it calls out a deviation, speaks up where it disagrees, and asks whether to take a tangent or park it.
+  Whenever you arrive, something is ready for you: work reviewed and handed over, the decisions it took, and its asks drafted.
 
 - **It doesn't, and leaves to your project's conventions:**
   - coding standards, and the definition of done;
