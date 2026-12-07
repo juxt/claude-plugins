@@ -238,18 +238,19 @@ Asked for by name, it takes this form, not a table or a run of prose.
 - **You SHOULD tag a bullet where the tag sharpens it**, prefixing the subject line — 'goal:', 'pro:', 'con:', 'idea:', 'assumption:', 'check:'.
   A tag is a claim, not decoration: 'assumption:' says you have not verified it, which stops the next reader building on it as though you had.
 
-- **Every node a reader might want to discuss MUST have a typed ID**, prefixing the subject line.
-  **D1** for a decision, **Q1** for a question, **I1** for an idea, **C1** for a constraint, **A1** for an assumption, **F1** for a fork still open, **D2.1** for its first child.
+- **A node up for reply — a decision, an open question, an idea, a fork — MUST carry a typed ID**, prefixing the subject line, so the reader can answer it by reference.
+  **D1** for a decision, **Q1** for a question, **I1** for an idea, **F1** for a fork still open, **D2.1** for D2's first child; **C1** for a constraint and **A1** for an assumption, where a skill IDs them.
 
   - **An ID MUST NOT collide with a name the artefact's domain already uses** — TPC-H's Q1–Q22, a ticket scheme, a version.
     Lengthen the prefix where it would: **OQ1** for an open question beside query names.
 
   - **Plan files and conversation output are covered as well as published artefacts** — a plan is discussed before the go, and a reply is discussed in the next turn.
 
-  - **A reply with nothing discussable carries none** — a plain answer, a confirmation, a report of what ran.
+  - **A reply holding nothing up for reply carries none** — a plain answer, a confirmation, a report of what ran.
 
-  - **A published ID MUST be stable.**
-    Reuse it rather than minting a second one for the same node.
+  - **A commit body carries none**: nobody replies to one.
+
+  - **An ID MUST be stable.**
 
     - **In chat, its scope is the session, not the reply.**
 
@@ -282,8 +283,6 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
 **A chat reply is subjects-first, and the user asks for depth by reference.**
 It is the *bottom line up front* of military writing, applied to every node, with depth left to *progressive disclosure*, from interaction design: shown on request, not in advance.
-
-- **A subject whose elaboration was cut carries a typed ID**, so the user can ask "say more on D2" and get the depth where they want it.
 
 ## The hourglass
 

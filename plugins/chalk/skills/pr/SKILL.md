@@ -71,6 +71,7 @@ Load, via the Skill tool:
 
 - The title and description MUST cover only the commits after them.
 - They MUST NOT name or review the commits that land first.
+  Where they are another PR's, one sentence says so: "This diff includes #N's commits, which land first."
 - Where a commit that lands first establishes something this PR relies on, the description MAY state that fact as context.
 - Pass `weed-pr` the same list.
 

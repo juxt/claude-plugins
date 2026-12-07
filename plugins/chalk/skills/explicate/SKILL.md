@@ -70,7 +70,7 @@ The reader can't tell it from a recorded one, and will act on it.
 
 **A narrow follow-up is a step down one branch, and the user will want to step back up and take another**.
 
-- **Every node of the overview carries a typed ID**, per `chalk:voice`: `M` the model, `D` a decision, `C` a consequence, and `S` a change since.
+- **Every node of the overview carries an ID in explicate's own scheme**: `M` the model, `D` a decision, `E` a consequence (an effect elsewhere), and `S` a change since.
   A node opened by a follow-up takes children under its own ID — `D2.1` — numbered from the next free one.
 
 - **Each answer opens with its path from the overview**, citing every step per `chalk:voice`.

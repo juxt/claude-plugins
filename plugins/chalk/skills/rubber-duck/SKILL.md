@@ -70,7 +70,7 @@ Success: at the end, every decision, constraint, question and idea the conversat
 
 - **Every entry has a typed ID**, prefixed by its kind, per `chalk:voice`.
 
-- **A superseded decision keeps its ID**, marked `superseded by D<n>`, per `chalk:voice`'s rule that a published ID is stable.
+- **A superseded decision keeps its ID**, marked `superseded by D<n>`, per `chalk:voice`'s rule that an ID is stable.
 
 - **The record is organised by area, not by when things were said.**
 

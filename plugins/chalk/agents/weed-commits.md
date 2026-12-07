@@ -14,7 +14,7 @@ description: >
   Reached from `chalk:commit`, over each message it writes before the message is final.
 model: sonnet
 color: green
-tools: Skill, Read, Grep, Glob, Bash(git diff *), Bash(git log *), Bash(git show *), Bash(gh issue view *), Bash(git cat-file *), Bash(test *)
+tools: Skill, Read, Grep, Glob, Bash(git diff *), Bash(git log *), Bash(git show *), Bash(gh issue view *), Bash(gh pr view *), Bash(git cat-file *), Bash(test *)
 ---
 
 # Weed Commits

@@ -152,6 +152,7 @@ Non-Goals is the Kubernetes KEP template's, which PEP lacks.
   **Its heading names what it shows** — "Crash recovery", "Rolling deploy", "Performance" — never "Evidence".
 
   - **What was run, on what, and what it shows**, with the command, so the reader can rerun it — "p99 340ms → 40ms on the 10M-row fixture".
+    It MAY name the base a run was on, such as one from before a rebase: the exception to `chalk:voice`'s rule that the branch's history is session context.
 
   - **A test-plan checklist belongs nowhere in the description**, since CI renders it.
 

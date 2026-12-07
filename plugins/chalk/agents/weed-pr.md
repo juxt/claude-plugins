@@ -88,6 +88,7 @@ You read a diff far faster than a person does, so much that looks derivable to y
    A claim you can only find support for in the diff is a rebuild.
    - **You read for readability, not to verify facts.**
      A measurement, a CI result or a run you can't check from the diff and the description is listed as unchecked, not chased; where it rests on evidence the reviewer can't reach either — an unpublished harness, a local run — say so.
+   - **What was run sits under a heading naming what it shows**, per the palette's Evidence, never one called "Evidence".
 5. **List every reversal, then skim for each by subject lines alone**.
    - **First list every earlier decision, invariant or behaviour the change reverses, supersedes or relaxes**, from the diff, the commit bodies and the commits and issues the description links - not only the one the description leads with.
      A linked commit whose mechanism the diff removes or replaces is one; so is a term whose meaning changes.

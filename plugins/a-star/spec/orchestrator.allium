@@ -513,6 +513,7 @@ rule Restack {
     @guidance
         -- Rebase onto the base's new head, push with `--force-with-lease`, and send the new head to the threads stacked above.
         -- While the base is unlanded, run the commit stage over the restacked commits; once it has landed, the reopened finish runs `CheckDone`.
+        -- A restack onto unrelated changes may keep the branch's earlier test result, and one onto changes that could affect what the branch relies on reruns: you judge which, and the PR says which you did.
 }
 
 rule SubGoalReady {

@@ -12,7 +12,7 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
   Give it only the same inputs the named agent accepts.
   Choose the host's lower-cost balanced model at medium reasoning effort; resolve the concrete model name when spawning rather than recording a provider-specific name here.
 
-- **Pass a linked or parent issue as a file holding its body verbatim** — no comments, no summary, no annotation — fetched by the chalk github agent.
+- **Pass a linked or parent issue as a file holding its body verbatim** — no comments, no summary, no annotation — fetched by the chalk github agent, or directly with `gh issue view <n> --json body`.
 
 - You MUST NOT give it the session or the plan.
 
@@ -20,12 +20,13 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
   - **A question MUST be closed by adding what answers it.**
     You MUST NOT close one by deciding it doesn't apply.
+    The exception is a question the user has already settled: you MAY dismiss it, and the draft needn't answer it.
     A node it couldn't decide on is closed by restructuring that node.
 
   - **Where only the user can answer, relay the question as written.**
     Where the user can't be asked now, record it, and carry it into the artefact as an open question marked for them.
 
-- **The loop ends when the agent has no `high` question left**, or when only questions marked for the user remain.
+- **The loop ends when the agent has no `high` question left**, or when only questions marked for the user, or dismissed, remain.
 
 - **A redraft keeps every answer earlier rounds settled.**
 
