@@ -163,6 +163,12 @@ An issue that is neither leaves whoever picks it up to redo the decomposition fr
 
 The description is the source of truth, so it MUST be corrected as the facts change — a new failure mode, revised scope, a root cause that turned out to be something else.
 
+- **Correct an open issue at the earliest convenience, without asking.**
+  A correction states what is already settled, so it isn't the user's decision; asking only leaves the description wrong for longer.
+
+- **A correction goes up once `weed-issue` has no `high` question left; a `medium` one doesn't hold it back.**
+  A stale description misleads its readers more than an untidy one, and the weed can keep raising new `medium` questions on a body it has already passed.
+
 - **Current state is the exception: it stays as the *before*** once the work lands — see the palette.
 
 - **Update facts; preserve framing.**
@@ -187,7 +193,7 @@ It reads the body cold, as each of the issue's readers, attempts each one's job 
 
 ### Filing it
 
-**No body is filed before it is weeded** — a new card the session raises, from put-down or the plan, included — until `weed-issue` has no `high` or `medium` question left.
+**No body is filed before it is weeded** — a new card the session raises, from put-down or the plan, included — until `weed-issue` has no `high` or `medium` question left. A correction has its own bar, under *Correcting the description*.
 
 **All GitHub interaction MUST go through the chalk github agent**; the main context MUST NOT call `gh issue` directly.
 Where the host does not register the named agent, spawn a fresh sub-agent and have it read [`../../agents/github.md`](../../agents/github.md) as its role before passing the same inputs.

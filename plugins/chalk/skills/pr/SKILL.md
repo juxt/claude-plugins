@@ -147,7 +147,7 @@ It reads the description cold, as the reviewer, attempts the reviewer's job from
 
 ## Opening it
 
-**The PR opens only after the description is weeded**, until `weed-pr` has no `high` or `medium` question left.
+**The PR opens only after the description is weeded**, until `weed-pr` has no `high` or `medium` question left. A correction has its own bar, under *Correcting the description*.
 Every commit message on the branch was weeded when it was written (`chalk:commit`), so this skill weeds none.
 
 **Delegate to the chalk github agent**, once the branch is pushed.
@@ -164,3 +164,12 @@ The caller — the harness running the work or, in a session without one, the ma
 
 **A blocking question on the PR is put to the user where they can be asked, and settled before it opens.**
 Where they can't be asked now, it goes into Open questions, marked for them.
+
+## Correcting the description
+
+**An open PR's description MUST be corrected at the earliest convenience, without asking, once the branch moves past it** — a commit added, dropped or reworded, a scope that changed, a question the work has since answered.
+A reviewer reads the description against the diff, and a stale one has them reviewing a change that no longer exists.
+
+- **Update facts; preserve framing**, and read the current body first, as `chalk:issue`'s *Correcting the description* sets out.
+
+- **A correction goes up once `weed-pr` has no `high` question left; a `medium` one doesn't hold it back**, on the same grounds as an issue's correction.

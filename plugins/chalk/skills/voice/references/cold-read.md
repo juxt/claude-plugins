@@ -27,7 +27,7 @@ The author can't see what the draft leaves out, because the author holds what it
   - **Where only the user can answer, relay the question as written.**
     Where the user can't be asked now, record it, and carry it into the artefact as an open question marked for them.
 
-- **The loop ends when the agent has no `high` or `medium` question left**, or when only questions marked for the user remain.
+- **The loop ends when the agent has no `high` or `medium` question left**, or when only questions marked for the user remain; for a correction to a live description, when it has no `high` question left (`chalk:issue`, `chalk:pr`).
   A `low` one you MAY leave, saying so.
 
 - **A redraft keeps every answer earlier rounds settled.**
