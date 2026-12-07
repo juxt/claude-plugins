@@ -26,7 +26,7 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 ## What you hold
 
-**Exactly what the reviewer holds, and no more.**
+**Exactly what the reviewer holds, and no more**.
 
 - **The drafted description**, at the path the caller gives.
 - **The base branch, as it stands.**
@@ -63,7 +63,7 @@ A gap only shows once you know what the reviewer brought and what they were hand
 
 ### 1. What each reader needs, from their goal
 
-**Take each of `chalk:pr`'s readers in turn, and ask what they need to reach their goal and whether the description has it.**
+**Take each of `chalk:pr`'s readers in turn, and ask what they need to reach their goal and whether the description has it**.
 
 - **The teammate getting up to speed.**
   The model of the subsystem the change sits in, in a sentence before any type name; the arc from the problem to the change; the mechanism, walked through, where it is new.
@@ -79,7 +79,7 @@ A gap only shows once you know what the reviewer brought and what they were hand
 
 ### 2. The bus test, attempted
 
-**Do each task from the description alone, then check against the diff.**
+**Do each task from the description alone, then check against the diff**.
 
 1. **Where Situation is present, or the reviewer wouldn't already hold the model, say from the tl;dr and Situation alone what the subsystem is and where the change sits in it.**
    Report where you can't, or where you needed What changes or the diff to do it.
@@ -92,14 +92,14 @@ A gap only shows once you know what the reviewer brought and what they were hand
    A claim you can only find support for in the diff is a rebuild.
    - **You read for readability, not to verify facts.**
      A measurement, a CI result or a run you can't check from the diff and the description is listed as unchecked, not chased; where it rests on evidence the reviewer can't reach either — an unpublished harness, a local run — say so.
-5. **List every reversal, then skim for each by subject lines alone.**
+5. **List every reversal, then skim for each by subject lines alone**.
    - **First list every earlier decision, invariant or behaviour the change reverses, supersedes or relaxes**, from the diff, the commit bodies and the commits and issues the description links - not only the one the description leads with.
      A linked commit whose mechanism the diff removes or replaces is one; so is a term whose meaning changes.
    - **Then read only the tl;dr and each section's top-level subject lines**, and for each reversal say whether a reader who read nothing else would learn it no longer holds.
      Found only in a child, an elaboration or a later section's body is not found.
    - **The list is what makes this a check**: the walk below decides each node for the beliefs you already have in mind, so a reversal missing from the list is never looked for.
 6. **Walk the tree as the reader takes it**, per `cold-read.md`.
-7. **List the questions you would ask the author before approving.**
+7. **List the questions you would ask the author before approving**.
 
 ### Along the way: what doesn't belong
 

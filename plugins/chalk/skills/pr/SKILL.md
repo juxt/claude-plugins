@@ -40,7 +40,7 @@ Where the author worked in a session nobody watched — a background agent, a lo
 - **Resolves an issue** — the palette's `issue + PR` mode.
   Reference it at the top: `Resolves #N` where merging it finishes the issue, `Part of #N` where the issue stays open afterwards. What this adds is the theory as built: the model the change sits in, how the problem shaped it, the decisions, the trade-offs, the dead ends.
 
-  **tl;dr → Situation → What changes → Usage / migration → Evidence → Out of scope → Alternative approaches → Open questions**
+  tl;dr → Situation → What changes → Usage / migration → Evidence → Out of scope → Alternative approaches → Open questions
 
 - **Standalone** — the palette's `standalone PR` mode: there is no issue, so this description carries the problem itself.
   **The first line MUST state what and why** — the line that would have been a reference has to do the issue's opening job instead.
@@ -71,18 +71,18 @@ The first `##` in the body is the section after it.
 
 ## Commits that land first
 
-**The caller MAY name, by subject line, commits on the branch that will land on the base before this PR merges.**
+**The caller MAY name, by subject line, commits on the branch that will land on the base before this PR merges**.
 
-- **The title and description MUST cover only the commits after them.**
-- **They MUST NOT name or review the commits that land first.**
-- **Where a commit that lands first establishes something this PR relies on, the description MAY state that fact as context.**
-- **Pass `weed-pr` the same list.**
+- The title and description MUST cover only the commits after them.
+- They MUST NOT name or review the commits that land first.
+- Where a commit that lands first establishes something this PR relies on, the description MAY state that fact as context.
+- Pass `weed-pr` the same list.
 
 ## Gather the context
 
 - Review the commits on this branch — all of them, not just the latest — bar those that land first.
 
-- Read the session's journal, all of it, and the plan it names, where `chalk:journal` started one.
+- **Read the session's journal, all of it, and the plan it names, where `chalk:journal` started one.**
   It's material, not a draft: what reaches the description is what *Your readers* and the palette call for — a decision because it matters to them, whoever made it.
   Its `review:` entries say what was verified, which Evidence draws on; what wasn't is tagged `assumption:` at the claim it bears on.
 
@@ -157,7 +157,7 @@ The caller — the harness running the work or, in a session without one, the ma
 
 - Pass the title and the fully-drafted description, ready to post verbatim.
 
-- Pass any project-specific PR conventions in your context verbatim — default reviewers, labels, base branch, draft status, project boards — and let the agent apply them alongside its own defaults.
+- **Pass any project-specific PR conventions in your context verbatim — default reviewers, labels, base branch, draft status, project boards — and let the agent apply them alongside its own defaults.**
   They typically live in the project's agent instructions — `CLAUDE.md` or `AGENTS.md`, for example — or in explicit user instructions for this session.
 
 - The agent assigns the current user by default. Tell it to skip assignment only if the user has asked you to.

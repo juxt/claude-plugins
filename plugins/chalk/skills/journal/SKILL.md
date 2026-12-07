@@ -24,7 +24,7 @@ A sub-agent reports entries to the main session, or MAY be given the journal's p
 - **Creating it adds `.chalk/` to `$(git rev-parse --git-common-dir)/info/exclude`**, so it never reaches a commit.
   That exclude file is shared by every worktree of the repository; in a linked worktree `.git` is a file, which is why the path goes through the common directory.
 
-- **It goes with the worktree, and sessions sharing a worktree share it.**
+- It goes with the worktree, and sessions sharing a worktree share it.
 
 - **It opens with one line: `Journalled per chalk:journal — commits via chalk:commit — <issue link, or "unfiled"> — plan: <path, or "none">`**, so a session after a compaction knows which skill to reload and where the plan is, and a sub-agent pointed at the journal knows how its commits are written.
   The plan is the caller's: where the work stands and is heading. A reader of the journal reads the plan it names alongside it.
@@ -33,7 +33,7 @@ A sub-agent reports entries to the main session, or MAY be given the journal's p
 
 - **What the plan holds, the journal doesn't repeat** — sub-goals, what's in hand, what's done, where the caller's plan keeps them.
 
-- **It links an issue rather than copying it.**
+- It links an issue rather than copying it.
 
 ## What has landed
 

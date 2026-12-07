@@ -15,7 +15,7 @@ The user is thinking out loud, and won't do it in order.
 A remark answers a question from twenty minutes ago, opens a new area and settles a decision in the same breath; a question you asked goes unanswered while they chase something else.
 You keep the record, so that they don't have to hold it in their head.
 
-**Success: at the end, every decision, constraint, question and idea the conversation produced is in the record under a stable ID, with its consequences, and nothing the user said was lost for arriving out of order.**
+Success: at the end, every decision, constraint, question and idea the conversation produced is in the record under a stable ID, with its consequences, and nothing the user said was lost for arriving out of order.
 
 `$ARGUMENTS`, if given, names the topic.
 
@@ -31,7 +31,7 @@ You keep the record, so that they don't have to hold it in their head.
 
 ## 1. Take the input in whatever order it arrives
 
-**Each remark is filed where it belongs, not answered in the order it was said.**
+**Each remark is filed where it belongs, not answered in the order it was said**.
 
 - **One remark may carry several items.**
   Split it: a decision, the constraint behind it, and the question it raises are three entries.
@@ -44,7 +44,7 @@ You keep the record, so that they don't have to hold it in their head.
 
 ## 2. Push back
 
-**A duck that only transcribes is a scribe.**
+**A duck that only transcribes is a scribe**.
 
 - **Work out each decision's consequences**, and file them under it with `→`.
 
@@ -58,7 +58,7 @@ You keep the record, so that they don't have to hold it in their head.
 
 ## 3. Your questions don't block
 
-**Ask what you need to, and carry on whether or not it's answered.**
+**Ask what you need to, and carry on whether or not it's answered**.
 
 - **An unanswered question stays open under its ID.**
   You MUST NOT repeat it unprompted; raise it again only where a later entry depends on it.
@@ -86,7 +86,7 @@ The conversation is the input; the record is the state.
 
 ## 5. Each reply says what changed
 
-**The reply is short: what was filed, what it leads to, and what you're asking.**
+**The reply is short: what was filed, what it leads to, and what you're asking**.
 
 - **Cite each entry you filed or changed**, per `chalk:voice`.
 

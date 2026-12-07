@@ -180,7 +180,7 @@ The description is the source of truth, so it MUST be corrected as the facts cha
 - **Transitions MUST NOT appear in the description.**
   "We originally thought X" MAY belong in a comment, which is timestamped and append-only.
 
-- **Where a PR is coming or open, `chalk:pr`'s *Correct the issue* corrects it before the PR description is drafted.**
+- Where a PR is coming or open, `chalk:pr`'s *Correct the issue* corrects it before the PR description is drafted.
 
 ### Weed the draft
 
@@ -189,7 +189,7 @@ It reads the body cold, as each of the issue's readers, attempts each one's job 
 
 - **Passing the parent is what lets it treat the inherited motivation as the reader's**, and cut a restatement of it.
 
-- **Where the user can't be asked now, a question only they can answer goes into Open questions, marked for them.**
+- Where the user can't be asked now, a question only they can answer goes into Open questions, marked for them.
 
 ### Filing it
 

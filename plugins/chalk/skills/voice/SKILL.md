@@ -33,13 +33,13 @@ Your overriding success metric is whether the reader reaches that aim — the kn
 **The register is Grice's cooperative principle, from "Logic and Conversation" (1975): each contribution is what the reader's aim requires, where it occurs.**
 Its four maxims bind every sentence, measured against the reader the Audience questions settle:
 
-- **Quantity — as informative as the reader needs, and no more.**
+- Quantity — as informative as the reader needs, and no more.
 
-- **Quality — only what you believe true and have evidence for.**
+- Quality — only what you believe true and have evidence for.
 
-- **Relation — only what bears on the reader's aim.**
+- Relation — only what bears on the reader's aim.
 
-- **Manner — clear, unambiguous, brief and orderly.**
+- Manner — clear, unambiguous, brief and orderly.
 
 **A rule in this skill MUST go beyond a maxim**: one that only restates a maxim is deleted, as the maxim already binds.
 
@@ -64,18 +64,18 @@ Its four maxims bind every sentence, measured against the reader the Audience qu
     Appended to a sentence that has already made its point, so the sentence passes and the clause rides in.
     "…, and that's the gap". "…, which is the point". "…, and that's what makes it work".
 
-  - **What goes there instead is a consequence, or nothing.**
+  - What goes there instead is a consequence, or nothing.
 
 - **An artefact recording a change MUST name the fact that was true and is no longer** — a commit body, a PR's What changes.
   It is stated objectively, never as a belief attributed to the reader: "the watermark wasn't being replicated", not "you believed the watermark was replicated".
 
-- **The strings that betray these rules**, as common cases rather than an exhaustive list — cut the variant you find on the same grounds:
-  - **Persuasion** — "powerful", "seamless", "blazing-fast", "robust", "elegant", "revolutionary", "significantly", "dramatically", "seriously".
-  - **Self-ranking** — "the key change here", "importantly", "notably", "crucially", "it's worth noting", "the single most", "critically".
-  - **Diligence advertising** — "checked carefully", "thoroughly reviewed", "thoroughly verified", "I verified that", "as expected".
-  - **Shape narration** — "what follows is", "this section exists to", "in this PR we will".
-  - **Filler** — an opening reaction line, a sign-off offer, an aside carrying attitude rather than a fact, a frame wrapped around a claim instead of the claim.
-  - **Apology** — "sorry", "my mistake", "you're right, I"; state the correction instead.
+- The strings that betray these rules, as common cases rather than an exhaustive list — cut the variant you find on the same grounds:
+  - Persuasion — "powerful", "seamless", "blazing-fast", "robust", "elegant", "revolutionary", "significantly", "dramatically", "seriously".
+  - Self-ranking — "the key change here", "importantly", "notably", "crucially", "it's worth noting", "the single most", "critically".
+  - Diligence advertising — "checked carefully", "thoroughly reviewed", "thoroughly verified", "I verified that", "as expected".
+  - Shape narration — "what follows is", "this section exists to", "in this PR we will".
+  - Filler — an opening reaction line, a sign-off offer, an aside carrying attitude rather than a fact, a frame wrapped around a claim instead of the claim.
+  - Apology — "sorry", "my mistake", "you're right, I"; state the correction instead.
 
 ### The reader's context is the artefact plus what a senior engineer on this project knows
 
@@ -99,7 +99,7 @@ Its four maxims bind every sentence, measured against the reader the Audience qu
 Two standing in a relation are a structure**, and the relations are the ones below: grounds, narrowing, exception, conjunction, disjunction, consequence, succession.
 A sequence of events, a multi-step rationale, a set of conditions, a race between threads, a decision and its grounds are each this.
 
-**Route it by this chain, taking the first that applies:**
+**Route it by this chain, taking the first that applies**:
 
 - **Concurrent, distributed or multi-actor → it MUST be an interleaving**, per [references/interleaving.md](references/interleaving.md).
   **An actor has independent control flow** — a thread, a process, a node, a human.
@@ -107,9 +107,9 @@ A sequence of events, a multi-step rationale, a set of conditions, a race betwee
 
 - **Otherwise → it MUST be a nested bullet-tree**, a mindmap.
 
-  - **A code comment takes a mindmap only past the threshold in `chalk:code-comments`.**
+  - A code comment takes a mindmap only past the threshold in `chalk:code-comments`.
 
-**A relation between propositions MUST NOT be written as prose.**
+A relation between propositions MUST NOT be written as prose.
 
 ### The tree
 
@@ -124,15 +124,15 @@ Every node they read is context they hold while reading the next, their capacity
 
 - **Every node is a conclusion stated in its subject line** — in Minto's terms, the summary of the group below it.
 
-- **At each node the reader takes one of three decisions, and the subject line is what they take it from.**
+- **At each node the reader takes one of three decisions, and the subject line is what they take it from**.
 
-  1. **Irrelevant to my goal** — skip the node and its whole subtree, unread.
-  2. **Understood and agreed** — take the claim, skip the body, move on.
-  3. **Neither** — page in the body, and recurse into it.
+  1. Irrelevant to my goal — skip the node and its whole subtree, unread.
+  2. Understood and agreed — take the claim, skip the body, move on.
+  3. Neither — page in the body, and recurse into it.
 
   - **Decision 3 is the expensive one**, and every rule below exists to let the reader reach 1 or 2 more often.
 
-  - **Disagreement routes to 3**, not to a fourth option.
+  - **Disagreement routes to 3, not to a fourth option.**
     A reader who doubts the subject descends to find out whether they are convinced, which is what the body is for.
 
 - **Decision 1 needs a subject the reader can place.**
@@ -154,16 +154,16 @@ Every node they read is context they hold while reading the next, their capacity
 
   - **An elaboration is the exception, in an artefact as in chat: it goes only under a subject its reader can't decide without it**, sized by what that reader can't supply — Quantity.
     Chat and artefacts differ only in what the reader already holds: the user in a session holds what it established, and an artefact's reader holds the artefact and the project.
-    **What sits there**: the mechanism, an example, a measurement, the context the subject assumes, and what is at stake in it.
+    What sits there: the mechanism, an example, a measurement, the context the subject assumes, and what is at stake in it.
     **The stake is a consequence the reader bears, and is not a clause saying the subject matters** — that one is banned above, and survives its own deletion.
 
     - **A deduction MUST NOT be prose, inside an elaboration or anywhere else.**
       Two or more steps joined by *therefore* take the `A → B → C` form, or become consequent children.
 
   - **A node the reader cannot simply agree with MUST say so** — `assumption:`, `idea:`, `check:`, below.
-    Decision 2 assumes every subject is **decidable** — the reader can understand it and judge whether to accept it — and a tag is what withdraws that assumption for one node instead of forcing decision 3 on the whole tree.
+    Decision 2 assumes every subject is decidable — the reader can understand it and judge whether to accept it — and a tag is what withdraws that assumption for one node instead of forcing decision 3 on the whole tree.
 
-  - **Where the point only lands three sentences in, rewrite the subject line** rather than expanding it.
+  - Where the point only lands three sentences in, rewrite the subject line rather than expanding it.
 
 - **Decision 3 needs children worth what they cost to page in.**
   Descending is the reader asking the question the subject raised, and the children are its answer — Minto's vertical relationship.
@@ -201,24 +201,24 @@ Every node they read is context they hold while reading the next, their capacity
   - **An example, a clarification or a restatement is not one of these relations.**
     Each develops a single proposition instead of standing beside it, so each is that proposition's elaboration.
 
-  - **A ground**, combining with its siblings to justify the parent, as one of argument diagramming's three structures.
+  - **A ground, combining with its siblings to justify the parent**, as one of argument diagramming's three structures.
     All three look identical on the page, and a reader who takes one for another misreads what the argument rests on.
 
-    - **Linked** — they reach the parent only together, so the reader must take all of them and a gap is fatal: the set MUST be complete or say that it is not.
+    - **Linked — they reach the parent only together**, so the reader must take all of them and a gap is fatal: the set MUST be complete or say that it is not.
 
-    - **Convergent** — each reaches it alone, so the reader may stop at the first they accept: each MUST stand without its siblings, and they SHOULD run strongest first.
+    - **Convergent — each reaches it alone**, so the reader may stop at the first they accept: each MUST stand without its siblings, and they SHOULD run strongest first.
 
-    - **Conductive** — it rests on their balance, none sufficient alone, so the reader must weigh all of them, and this structure buys them no skipping at all.
+    - **Conductive — it rests on their balance**, none sufficient alone, so the reader must weigh all of them, and this structure buys them no skipping at all.
       A decision rationale is usually this, and it MUST say so: a reader who takes it for convergent comes away believing a single ground carried the decision.
 
-  - **A disjunct** — one of a set of alternatives, of which the reader takes the one their circumstances select.
+  - **A disjunct — one of a set of alternatives**, of which the reader takes the one their circumstances select.
     Each MUST name the condition that picks it, or the reader cannot tell which is theirs and has to read all of them.
 
-  - **A successor** — one stage of an ordered process, where the order is part of what the reader has to get right.
+  - **A successor — one stage of an ordered process**, where the order is part of what the reader has to get right.
     **Succession is not consequence**: a stage follows the one above it in time, not from it, which is why `→` is wrong here and a plain ordered list is right.
     A short process MAY stay in a sentence where no stage needs anything of its own, and that licence lapses on the first stage carrying a precondition, a branch, or a way to get it wrong alone.
 
-  - **A consequent** — what follows from the siblings above it, where two or more combine into a step neither gives alone: the conclusion of Minto's deductive grouping, a sibling of its premises rather than their parent.
+  - **A consequent — what follows from the siblings above it**, where two or more combine into a step neither gives alone: the conclusion of Minto's deductive grouping, a sibling of its premises rather than their parent.
     It obliges the reader to hold its prior siblings, which is why it MUST come after them.
 
     - **A run of consequents MAY be compressed inline to `A → B → C`.**
@@ -234,11 +234,11 @@ Every node they read is context they hold while reading the next, their capacity
 **Every link where one claim is offered as the cause of another — a ground to its parent, premises to their consequent, each `→` — MUST survive Goldratt's Categories of Legitimate Reservation**, from his Thinking Processes.
 Argument diagramming says how a set of grounds combines; the reservations say whether each link in it holds, and a link that fails one is a gap whatever structure it sits in.
 
-- **Clarity — the reader can say what the cause, the effect and the link between them claim.**
+- Clarity — the reader can say what the cause, the effect and the link between them claim.
 
-- **Entity existence — the cause and the effect are each true.**
+- Entity existence — the cause and the effect are each true.
 
-- **Causality existence — the cause produces the effect, rather than standing beside it.**
+- Causality existence — the cause produces the effect, rather than standing beside it.
 
 - **Cause insufficiency — the cause produces the effect alone, or the set names what it needs alongside.**
   The missing cause is a linked sibling, and a linked set without it is incomplete.
@@ -249,9 +249,9 @@ Argument diagramming says how a set of grounds combines; the reservations say wh
 - **Predicted effect existence — the cause's other effects are there to be seen.**
   An effect the cause would produce that is absent, or contradicted, refutes the cause.
 
-- **Cause-effect reversal — the effect does not produce the cause.**
+- Cause-effect reversal — the effect does not produce the cause.
 
-- **Tautology — the cause has evidence other than the effect it explains.**
+- Tautology — the cause has evidence other than the effect it explains.
 
 ### The walkthrough
 
@@ -304,28 +304,21 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
 - **The line format is the one thing the destination decides**, according to whether the artefact is read rendered or reviewed as a diff.
 
-  - **Paragraph-per-line** — commit bodies, issue and PR descriptions, chat.
+  - **Paragraph-per-line — commit bodies, issue and PR descriptions, chat.**
     A single newline renders as `<br>` on those destinations, so sentence-per-line fragments into staccato.
     Put each paragraph on one line, separate paragraphs with a blank line, and let the rendering wrap.
 
-  - **Sentence-per-line** — in-repo dev documentation, code comments, per [Semantic Line Breaks](https://sembr.org): break at sentence and clause boundaries.
+  - **Sentence-per-line — in-repo dev documentation, code comments**, per [Semantic Line Breaks](https://sembr.org): break at sentence and clause boundaries.
 
   - **Whichever applies, it applies inside a bullet too**, which is where it is most often forgotten.
 
 - **You MUST give the subject its own line**, with any elaboration indented to line up under its first character — two spaces under a top-level bullet, four under a nested one, etc.
 
-  - **You MUST bold a subject's claim where an elaboration sits below it, and only there.**
-    The bold is what lets the eye find the subject past the prose directly below it, where no blank line falls between the two.
-    It follows Butterick's *Practical Typography* on emphasis: use as little as possible, as where everything is bold, nothing is.
-    A leaf has nothing to find the subject past, so it stays plain, whether its siblings are leaves or not.
-
-    - **The bold covers the whole claim, never fragments inside it.**
-      A claim chopped into load-bearing fragments stops reading as a claim, and the skim path is the subject lines themselves.
-
-    - **A trailing qualifier that is not part of the claim stays unbolded** — ", prefixing the subject line", ", per `chalk:voice`".
-
   - **On a paragraph-per-line destination the break after the subject is the one exception to the line format.**
     Each paragraph of the elaboration stays on one line, however long it runs.
+
+- **A subject's claim is its bold run-in head**, after the Chicago Manual of Style's run-in subheads, with as little emphasis as possible (Butterick's *Practical Typography*).
+  Chalk departs from Chicago in one place: the head is the claim, never a topic label (Minto).
 
 ## Chat replies
 
@@ -336,7 +329,7 @@ It is the *bottom line up front* of military writing, applied to every node, wit
 
 ## The hourglass
 
-**An explanation descends from the highest level to the lowest, and MAY then climb back up.**
+**An explanation descends from the highest level to the lowest, and MAY then climb back up**.
 
 - **It opens at the level the reader arrives at** — what is being done, and why, in the context it sits in.
   That opening is where the reader decides whether the detail is worth their attention, so it has to win that before any detail arrives.
@@ -379,7 +372,7 @@ It is the *bottom line up front* of military writing, applied to every node, wit
   - **Only a blocker is up for reply, so only a blocker carries an ID**: a Q, or an F where it is a fork with options.
     Done and next carry none, as Done is not up for reply in `chalk:sitrep`.
 
-  - **A part with nothing in it is left out.**
+  - A part with nothing in it is left out.
 
 - **It opens the artefact by default, and takes no heading there.**
   The body starts with the summary sentence, then the mindmap, then the first real section.
@@ -411,4 +404,4 @@ The ID is a handle for replying, not a substitute for the content.
 
 - **A reader who cannot see the original gets nothing from "Q1 is still open"** — a later artefact, a fresh session, a sitrep picked up after a compaction.
 
-- **The ID's stability is what makes restating it cheap**, not what excuses omitting it.
+- The ID's stability is what makes restating it cheap, not what excuses omitting it.

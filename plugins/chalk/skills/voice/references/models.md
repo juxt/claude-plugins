@@ -7,7 +7,7 @@ Files, packages and steps are not the model: a description that opens with a lis
 
 ## What a model states
 
-- **Which objects exist, and where the boundaries between them fall.**
+- Which objects exist, and where the boundaries between them fall.
 
 - **The role each holds** — exactly one of three.
   - **Active** — offers a choice among simultaneously-ready events; it is defined by the choice it offers, not by owning a thread.

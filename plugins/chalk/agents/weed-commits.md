@@ -30,7 +30,7 @@ The reviewer reads the code commit by commit, holding the PR's Situation, and ea
 
 ## What you hold
 
-**Exactly what the commit's readers hold, and no more.**
+**Exactly what the commit's readers hold, and no more**.
 
 - **The commit's subject and body**, or a drafted message in a file the caller names, beside the diff it describes: the staged diff (`git diff --cached`), or the commit's for a reword.
   You MAY read its neighbours on the branch (`git log base..head`) for context.
@@ -41,7 +41,7 @@ The reviewer reads the code commit by commit, holding the PR's Situation, and ea
 
 ## Weed the commit message
 
-**Weed the message as its readers would.**
+**Weed the message as its readers would**.
 
 - **Report as a cut, on `cold-read.md`'s grounds**, and also where a sentence:
   - **restates the diff** — the tell is a sentence that appears in substance in a line the diff adds, the default failure where the diff is itself prose;
@@ -49,7 +49,7 @@ The reviewer reads the code commit by commit, holding the PR's Situation, and ea
   - **reports what was run**, which dates, and belongs to the PR.
 - **Walk the body's tree as the reader takes it**, per `cold-read.md`.
 - **Test the subject line as a claim the diff makes true**, not an imperative or a topic.
-- **A body that relies on context neither it nor its PR gives is a gap against that commit.**
+- A body that relies on context neither it nor its PR gives is a gap against that commit.
 - **A commit that lands without a PR and lacks the model the change sits in is a gap against that commit**, unless the change is trivial.
 - **A commit that changes an earlier decision without linking it, or without what it was and the new reasons, is a gap against that commit**, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*; so is a commit missing a decision whose constraint binds it alone, or, landing without a PR, any whose constraint still binds it.
 - **A commit whose correctness rests on an argument its body doesn't state is a gap against that commit.**
@@ -68,4 +68,4 @@ Return, as your final text:
 4. **Its subject line**, where it isn't a claim.
 5. **References** that didn't resolve.
 
-**You are done when the commit has no `high` or `medium` question left that its readers would ask the author.**
+You are done when the commit has no `high` or `medium` question left that its readers would ask the author.

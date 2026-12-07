@@ -15,7 +15,7 @@ To explicate is to unfold: to make explicit what is implicit.
 An area's decisions and their consequences are folded into its code; the record — commits, PRs, issues — holds some of the why, and the rest has to be inferred.
 The reader is an engineer who has lost touch with the area, or never had it, and whose attention is the scarce resource.
 
-**Success: the user holds a working model of the area as it stands, knows which decisions shaped it and what they cost elsewhere, and can tell which of that is on the record and which is inferred.**
+Success: the user holds a working model of the area as it stands, knows which decisions shaped it and what they cost elsewhere, and can tell which of that is on the record and which is inferred.
 
 `$ARGUMENTS` names the area, and may carry a focus or a since-point.
 A since-point is a commit, tag or date; anything else is a focus.
@@ -28,7 +28,7 @@ A since-point is a commit, tag or date; anything else is a focus.
 
 ## 1. Bound the area
 
-**A path or namespace is the area as given.**
+A path or namespace is the area as given.
 
 **A concept — "how does our disk caching work" — MUST be located and its boundary confirmed before it's explicated.**
 Find its entry points, the namespaces and classes that implement it, and where it meets the rest of the system; propose that boundary, and wait.
@@ -36,7 +36,7 @@ An explication of the wrong boundary spends the attention it exists to save.
 
 ## 2. Ground it in the code and the record
 
-**The code says how the area works now; the record says why.**
+**The code says how the area works now; the record says why**.
 
 - **Now is the checkout's HEAD**, and the overview names it.
 
@@ -55,25 +55,25 @@ An explication of the wrong boundary spends the attention it exists to save.
 **A confident rationale that nobody recorded is the failure this skill is most prone to.**
 The reader can't tell it from a recorded one, and will act on it.
 
-- **A recorded why cites its commit, PR or issue.**
+- A recorded why cites its commit, PR or issue.
 
-- **A why reconstructed from the code alone is tagged `inferred:`.**
+- A why reconstructed from the code alone is tagged `inferred:`.
 
-- **Where the area's history is thin, say so once, at the top, and infer anyway.**
+- Where the area's history is thin, say so once, at the top, and infer anyway.
 
 ## 4. Open with a quick general overview
 
 **The first reply is an overview at the grain of the whole area, unless the invocation names a focus**, which narrows it to that.
 Depth is the user's to ask for, so the overview stops at subjects they can agree with, and gives children only to those they can't.
 
-**It covers, in this order:**
+**It covers, in this order**:
 
 1. **The model** — the objects, their roles and their responsibilities, not a tour of the files.
 2. **The decisions that shaped it**, each with its why.
 3. **Its consequences elsewhere** — outward, what it requires of its callers; inward, what it assumes of the rest of the system.
 4. **What's changed since the since-point**, where there is one.
 
-**Each angle below is answerable on request, and appears in the overview only where it has something the user would want unasked.**
+**Each angle below is answerable on request, and appears in the overview only where it has something the user would want unasked**.
 
 - **Deliberate oddities** — code that looks wrong and is load-bearing, with what explains it.
 
@@ -93,7 +93,7 @@ Depth is the user's to ask for, so the overview stops at subjects they can agree
 
 ## 5. Follow-ups are a depth-first walk, and you keep the map
 
-**A narrow follow-up is a step down one branch, and the user will want to step back up and take another.**
+**A narrow follow-up is a step down one branch, and the user will want to step back up and take another**.
 
 - **Every node of the overview carries a typed ID**, per `chalk:voice`: `M` the model, `D` a decision, `C` a consequence, `S` a change since, `A` an angle.
   A node opened by a follow-up takes children under its own ID — `D2.1` — numbered from the next free one.

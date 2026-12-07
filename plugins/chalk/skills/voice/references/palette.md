@@ -159,7 +159,7 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
 
   - **Raw material MUST be annotated wherever it appears** — a dump with no statement of what the reader is looking at is noise.
 
-  - **Where the bug *is* an ordering, see *Interleavings for sequencing bugs* below.**
+  - Where the bug *is* an ordering, see *Interleavings for sequencing bugs* below.
 
 - **Properties of a good solution** — **contested changes only, and never on a bug**: a bug has a correct answer, not a design space.
   The criteria any answer will be judged against.
@@ -225,7 +225,7 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
 
   - **What was run, on what, and what it shows**, with the command, so the reader can rerun it.
 
-  - **Which properties the tests do and don't exercise, where a claim leans on them.**
+  - Which properties the tests do and don't exercise, where a claim leans on them.
 
   - **What wasn't run is tagged `assumption:` at the claim it bears on**, per *State the confidence*.
 

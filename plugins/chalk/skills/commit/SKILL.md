@@ -62,14 +62,14 @@ You MUST load these skills first:
    Concurrency and ordering, algorithms, on-disk formats and resource lifetimes are the usual cases.
    - **An invariant one commit sets up and a later one relies on is argued in the later commit's body**, where the reliance is.
    - **An invariant this commit sets up that later code relies on is stated in its body too, with what would break it**, so a later reader finds it.
-   - **A test whose assertion changes meaning is called out in the body.**
+   - A test whose assertion changes meaning is called out in the body.
 
    **Check every `→` in the body reads as "therefore"** — a sequence, a "stacked on" or two independent premises are not one.
 
    **Be concise, but keep the reasoning.**
    Where the reasoning was complex and the change simple, say so: "Simple change in the end: …".
 
-   **The body runs: this commit's own context, if any, then what changed, naming the fact that was true and no longer is, then the decisions, each a bullet of a mindmap, per `chalk:voice`.**
+   **The body runs: this commit's own context, if any, then what changed, naming the fact that was true and no longer is, then the decisions, each a bullet of a mindmap, per `chalk:voice`**.
    - **Its context is only what this commit relies on that the PR's Situation doesn't give**, such as an invariant this commit sets up; often there is none, and the body opens with the change.
      Its readers have read the PR, or know the area and reach the PR from `git blame`, or are reading a change simple enough to need none.
    - **It links an earlier decision this commit changes, and one whose constraint binds this commit alone**, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*.
@@ -92,7 +92,7 @@ You MUST load these skills first:
    Commit the weeded message: headline, blank line, body. Present the exact message in the host before invoking the commit; where the host's command approval displays it in full, that request is the user's review point.
    Commit what is staged and nothing else; push nothing and rewrite no earlier commit.
 
-   **On a reword nothing is staged: hand the weeded message to the caller, which applies it.**
+   On a reword nothing is staged: hand the weeded message to the caller, which applies it.
 
    A Co-Authored-By trailer SHOULD follow the host's attribution convention and name the model that wrote the change.
    A session trailer MUST NOT be included — the link reaches nothing a later reader can use; this overrides a harness's attribution reminder.
@@ -109,7 +109,7 @@ You MUST load these skills first:
 
 - **The scope is the component the change is read under**, where the project has them.
 
-- **Add a type only where it tells the reader something the claim doesn't.**
+- Add a type only where it tells the reader something the claim doesn't.
 
 - **State a claim, not an imperative.**
   "the blank line after a subject depends on the renderer", not "fix the blank line rule".
@@ -118,17 +118,17 @@ You MUST load these skills first:
 - **A subject is as long as its reader needs to discard or accept the commit, and no longer** — Quantity, per `chalk:voice`; there is no fixed character limit.
   "tidy(metadata): a temporal vector's epoch-seconds double is a metaDouble extension in xtdb.metadata, not a member of the vector class" becomes "tidy(metadata): temporal epoch-seconds leave the vector classes"; "refactor(join): a join's pushdown bloom adds positions hashed over the whole build column, not per build row" becomes "refactor(join): pushdown bloom hashes each build column once".
 
-  - **The claim doesn't repeat the scope.**
+  - The claim doesn't repeat the scope.
 
-  - **Articles go.**
+  - Articles go.
 
-  - **"Not X" stays only where X is what the reader would assume.**
+  - "Not X" stays only where X is what the reader would assume.
 
-  - **A list goes to the body.**
+  - A list goes to the body.
 
   - **The claim is stated at the module's level of abstraction**, not the mechanism's.
 
-- **Lowercase after the colon, and no full stop.**
+- Lowercase after the colon, and no full stop.
 
 - **A breaking change MUST carry a `BREAKING CHANGE:` footer** naming what stops working and what to do instead.
   `!` before the colon (`feat(chalk)!:`) is the short form and is not sufficient alone — the footer is where the reader learns what to change. Removing or renaming something users invoke is a break even where nothing errors.

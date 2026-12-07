@@ -27,11 +27,11 @@ The one picking it up can state the problem, what done means and what constrains
 The one matching a symptom can rule the issue in or out from its abstract and symptoms.
 The one arriving after it closed can tell why it mattered and what became of it.
 
-**You find where they can't, by trying to do each reader's job from it.**
+You find where they can't, by trying to do each reader's job from it.
 
 ## What you hold
 
-**Exactly what the issue's readers hold, and no more.**
+**Exactly what the issue's readers hold, and no more**.
 
 - **The drafted body**, at the path the caller gives.
 - **The codebase as its default branch stands.**
@@ -40,7 +40,7 @@ The one arriving after it closed can tell why it mattered and what became of it.
 
 ### What the readers already know
 
-**They are `chalk:voice`'s audience — a senior engineer on the project — or the project's own reader model where it names one, knowing the system as its default branch has it.**
+**They are `chalk:voice`'s audience — a senior engineer on the project — or the project's own reader model where it names one, knowing the system as its default branch has it**.
 
 - **A sub-issue inherits its parent's motivation**, so the parent's *why* is the reader's; restating it is surplus, and its absence here is not a gap.
 - **Never assumed:** what the filer found out in their session — a measurement, a reproduction, a decision already taken, a road already closed.
@@ -51,7 +51,7 @@ The one arriving after it closed can tell why it mattered and what became of it.
 
 ### 1. What each reader needs, from their goal
 
-**Take each of `chalk:issue`'s readers in turn, and ask what they need and whether the body has it.**
+**Take each of `chalk:issue`'s readers in turn, and ask what they need and whether the body has it**.
 
 - **The one picking it up**: the problem as a deficiency, not a mechanism; the *why now*, where there is one; the constraints, marked essential or accidental, and the earlier decisions they were set by, linked where they still bind; on the feature path, what a good solution has to satisfy and the direction, as a goal tree; what is out of scope that they'd otherwise assume is in.
 - **The one matching a symptom**: an abstract in the terms they arrive with; on the bug path, the literal error text, version and triggering condition.
@@ -64,7 +64,7 @@ The one arriving after it closed can tell why it mattered and what became of it.
 
 1. **As the one picking it up, write three sentences: the problem, what done means, what constrains the solution.**
    Mark each you couldn't write from the body, and report it.
-2. **List the first three questions you'd ask the filer before starting.**
+2. **List the first three questions you'd ask the filer before starting**.
 3. **As the one matching a symptom, invent two near-misses** — the same error in another subsystem, the same subsystem with a different error.
    Could you rule each in or out from the abstract and symptoms alone? Is the error text verbatim, or described?
 4. **Check every speculative claim is tagged** — "probably", "likely", "seems", "I think" in a root cause with no `assumption:` or `idea:` is a guess the next reader can't tell from a finding.
@@ -75,7 +75,7 @@ The one arriving after it closed can tell why it mattered and what became of it.
 
 ### Along the way: what doesn't belong
 
-**Cut a sentence on `cold-read.md`'s grounds, and also where it:**
+**Cut a sentence on `cold-read.md`'s grounds, and also where it**:
 
 - **repeats the parent issue** — the link does that work;
 - **narrates the work** — what was tried, in what order, what was run — rather than the road it closed.

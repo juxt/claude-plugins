@@ -34,7 +34,7 @@ On a public surface an interface comment exists by default and is judged on comp
 
 ## Three moves that dissolve a comment
 
-**Each removes the need for the comment rather than shortening it, and you MUST exhaust them before writing one.**
+**Each removes the need for the comment rather than shortening it, and you MUST exhaust them before writing one**.
 
 - **Rename the thing.**
   Before describing a variable, a parameter or a function, try a name that makes the description unnecessary.
@@ -91,7 +91,7 @@ A yes is necessary, not sufficient: the comment MUST still pass the test below.
 
 ## Cite the card or the PR
 
-**Where the code is as it is because of a bug or a performance problem that was carded, or a PR whose description set out the rationale, the comment MUST carry that number.**
+**Where the code is as it is because of a bug or a performance problem that was carded, or a PR whose description set out the rationale, the comment MUST carry that number**.
 
 - **The reference is worth more than anything that fits on the line.**
   It gives the reader the reproduction, the measurements, the discussion, the related cards and the history — and, crucially, whether any of it is still true.
@@ -127,7 +127,7 @@ What each clause rules out:
 **These are implementation-comment tests.**
 An interface comment is judged on completeness for a caller who will not read the body, so a test asking what a reader of the surrounding *code* would get wrong does not apply to it.
 
-**Cover the comment, read the code, and name what the reader would get wrong. Nothing → delete it.**
+Cover the comment, read the code, and name what the reader would get wrong. Nothing → delete it.
 
 **No clause of the test is yours to adjudicate** — the reader's derivation decides, not your sense of what's subtle.
 
@@ -157,14 +157,14 @@ Reaching for a length budget instead is how justification survives a pass and co
 
 ## Reviewing the comments in a diff
 
-**A code review MUST cover the diff's comments as well as its code.**
+A code review MUST cover the diff's comments as well as its code.
 
 Per comment in the diff:
 
 1. **Decide which kind it is first**, from the surface's reach.
 2. **Interface comment → check completeness**, and never report a deletion for failing an exception it was never subject to.
-3. **Implementation comment → check it against the exceptions, then the test.**
-4. **If nothing fires, report a deletion.**
+3. **Implementation comment → check it against the exceptions, then the test**.
+4. **If nothing fires, report a deletion**.
 5. **If a move would dissolve it, say which** — the rename, the simplification, or the place that owns it.
 6. **If it's misfiled rather than wrong, say where it goes** — commit body, canonical place, call site, card.
 7. **Scrutinise the confident ones hardest.** A comment restating a decision in assured prose is the one a reviewer waves through.

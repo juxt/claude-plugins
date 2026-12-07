@@ -16,7 +16,7 @@ The author can't see what the draft leaves out, because the author holds what it
 - **Pass a linked or parent issue as a file holding its body verbatim** — no comments, no summary, no annotation — fetched by the chalk github agent.
   A body you have described rather than copied tells the agent what you think it says, which is the session leaking in through the one input that was meant to keep it out.
 
-- **You MUST NOT give it the session or the plan.**
+- You MUST NOT give it the session or the plan.
 
 - **Its questions are for you to answer in the draft, not to judge**, per `chalk:voice`.
 
@@ -59,16 +59,16 @@ The draft opens one or two levels above the work, per `chalk:voice`'s hourglass,
 **You cut whole sentences from the draft file, and report each cut**: deletion only, never adding a sentence or rewording one.
 A commit message isn't a file you hold, so its cuts are reported for the caller to apply by rewording.
 
-**Apply Grice's maxims, from `chalk:voice`'s register, each by the means a cold reader has:**
+**Apply Grice's maxims, from `chalk:voice`'s register, each by the means a cold reader has**:
 
 - **Quantity — cut a sentence that says again what its node's subject line, another sentence, a link or a diff you were given already says, and report what the draft leaves out as a gap question.**
   What is obvious to a senior engineer on the project is not yours to judge: that takes project knowledge you don't hold.
 
-- **Quality — a claim with nothing behind it is a question.**
+- Quality — a claim with nothing behind it is a question.
 
-- **Relation — cut a sentence that bears on no reader's aim.**
+- Relation — cut a sentence that bears on no reader's aim.
 
-- **Manner — an ambiguous or disordered passage is a question.**
+- Manner — an ambiguous or disordered passage is a question.
 
 **Cut a sentence on `chalk:voice`'s other register rules**, and on the strings it lists as betraying them; a match is grounds to cut the sentence, not the phrase.
 Your agent file adds the cuts its draft's readers call for.
@@ -94,7 +94,7 @@ The drafter built the tree holding what they knew, so a node can look sound to t
 - **Agree: the subject carries one claim, acceptable from its ancestors and its earlier siblings.**
   A second claim riding on an `and`, a qualification appended to a finished claim, or a term defined only further down fails.
 
-- **Descend: where the subject can't be agreed with unread, its body settles it, and carries nothing the subject doesn't reach.**
+- **Descend: where the subject can't be agreed with unread, its body settles it, and carries nothing the subject doesn't reach**.
 
   - **An elaboration carrying a proposition of its own is a gap**: the reader who agreed with the subject skipped it, and never met it.
 
@@ -132,7 +132,7 @@ Report what fails; do not repair it.
 
 ### Report questions, never answers
 
-**Each gap goes back as a question, worded to be relayed to the author verbatim, and marked with your confidence that a reader holding only the draft gets stuck or misled there.**
+**Each gap goes back as a question, worded to be relayed to the author verbatim, and marked with your confidence that a reader holding only the draft gets stuck or misled there**.
 
 - **`high`** — you met it doing the reader's job: you couldn't go on, or went on believing something false.
 - **`medium`** — they would, unless they bring something you can't confirm they hold.

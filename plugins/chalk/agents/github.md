@@ -34,7 +34,7 @@ Pass the body from a file, and verify the write landed.
 
 Write the caller's content to a file first — with the `Write` tool, not a shell heredoc, since a heredoc puts the body back on the command line and can be refused outright in a sandboxed working directory.
 
-**Issue bodies, PR bodies and comments each have a `--body-file` flag. Use it.**
+Issue bodies, PR bodies and comments each have a `--body-file` flag. Use it.
 
 ```bash
 gh issue create --title "..." --body-file body.md
@@ -44,7 +44,7 @@ gh issue comment N --edit-last --body-file body.md
 gh pr create --title "..." --body-file body.md
 ```
 
-**Editing a comment by ID has no such flag, so build the JSON payload:**
+Editing a comment by ID has no such flag, so build the JSON payload:
 
 ```bash
 jq -Rs '{body: .}' < body.md | gh api --method PATCH /repos/$REPO/issues/comments/$COMMENT_ID --input -
@@ -56,7 +56,7 @@ jq -Rs '{body: .}' < body.md | gh api --method PATCH /repos/$REPO/issues/comment
 - **`-f body=@body.md` looks like the fix and is not.**
   `gh` expands a leading `@` into file contents for `--input` but **not** for `-f`, so this succeeds and replaces the comment with the literal string `@body.md`.
 
-**Then read the body back and compare its length to the file:**
+Then read the body back and compare its length to the file:
 
 ```bash
 wc -c body.md
@@ -81,7 +81,7 @@ grep -c '<details>' body.md                                                     
 - **The one exception is a reduction the caller declared.**
   A caller collecting a comment says so and gives the number — "reducing 74 blocks to 9". Then the drop is the instruction: verify the new count is the one they named, and report both.
 
-- **Report both counts alongside the two lengths.**
+- Report both counts alongside the two lengths.
 
 ## Project-specific conventions
 
@@ -232,7 +232,7 @@ gh api graphql -f query='
 
 Pass `replaceParent: true` in the input if the child already has a different parent and you want to move it.
 
-**Remove a sub-issue**:
+Remove a sub-issue:
 
 ```bash
 gh api graphql -f query='

@@ -35,7 +35,7 @@ Do not substitute your own sense of what makes a good comment, and do not soften
 
 Its **Reviewing the comments in a diff** section is your per-comment procedure. Two amendments for this agent:
 
-- **Where that section says report a deletion, you delete.**
+- Where that section says report a deletion, you delete.
 - **You MUST NOT reword, shorten or improve a comment.**
   Either it stays exactly as it is, or it goes. A comment you want to rewrite is one that failed.
 
@@ -53,7 +53,7 @@ Use `git diff` to find which comments this change **added or modified**. Those a
 For every comment you **keep**, write one concrete sentence naming what a reader would conclude wrongly without it — "would assume `bounds` can't be mutated after construction", "would raise the timeout to fix the flake".
 **Produce the sentence first and decide second** — a verdict reached first will find a sentence to fit it.
 
-**If you cannot write that sentence, the comment goes.**
+If you cannot write that sentence, the comment goes.
 
 ## Report back
 

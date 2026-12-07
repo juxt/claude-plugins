@@ -76,7 +76,7 @@ Where an item blocks something in flight, say which.
 
 ## Section 3: tl;dr
 
-**Per `chalk:voice`'s placement for chat: at the bottom, under a `tl;dr` heading.**
+**Per `chalk:voice`'s placement for chat: at the bottom, under a `tl;dr` heading**.
 
 - **A sitrep always carries one, as `chalk:voice`'s stand-up**: it reports work done and what is still open.
 

@@ -9,7 +9,7 @@ argument-hint: "[issue, if the session hasn't named one]"
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-**What the session learned, the questions it left open and the work it discovered all evaporate when it ends, unless they are on the issue.**
+What the session learned, the questions it left open and the work it discovered all evaporate when it ends, unless they are on the issue.
 
 **The success criterion for this skill is that the issue and its links hold all of that.**
 It writes the issue up; it neither pushes a branch nor rewrites one.
@@ -25,7 +25,7 @@ It writes the issue up; it neither pushes a branch nor rewrites one.
 - **Load `chalk:journal`, and read the session's journal and the plan it names, where it started one.**
   What the issue's next reader needs from it — open questions, and decisions that bear on the problem — reaches the issue through `chalk:issue`'s own path below.
 
-- **Where a step below would ask the user and they can't be asked now, decide and record.**
+- Where a step below would ask the user and they can't be asked now, decide and record.
 
 ## 1. Ensure the description is correct and up-to-date.
 
@@ -57,4 +57,4 @@ Where they don't say, ask; MUST NOT guess.
 
 ## 4. Report back
 
-**The issue, each card raised, and what changed on each.**
+The issue, each card raised, and what changed on each.

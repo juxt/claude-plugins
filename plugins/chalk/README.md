@@ -9,7 +9,7 @@ It keeps the session's journal, and writes issues, commits and PRs in a style th
 
 ## The intent stack
 
-**Each artefact carries the part of the reasoning its own reader needs, which is what keeps them from duplicating each other.**
+**Each artefact carries the part of the reasoning its own reader needs, which is what keeps them from duplicating each other**.
 
 - **Journal** — the session's decisions, questions and constraints, written into `.chalk/journal.md` in the session's worktree as they happen.
   Its reader is the session itself, and the next one after a compaction; it is what the issue, commits and PR are written from.
