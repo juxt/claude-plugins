@@ -11,13 +11,25 @@ It keeps the session's journal, and writes issues, commits and PRs in a style th
 
 **Each artefact carries the part of the reasoning its own reader needs, which is what keeps them from duplicating each other**.
 
-- **Journal** — the session's decisions, questions and constraints, written into `.chalk/journal.md` in the session's worktree as they happen.
+- **Journal** — the session's decisions, questions, constraints, and the ideas and forks it parked, written into `.chalk/journal.md` in the session's worktree as they happen.
 
 - **Issue** (`/chalk:issue`) — the problem, the evidence, and *why now* where there is one, kept accurate as the facts change.
 
 - **Pull request** (`/chalk:pr`) — the approach, key decisions and scope boundaries, taken across the whole branch.
 
 - **Commit** (`/chalk:commit`) — why this change exists, and why it was done this way.
+
+## In chat
+
+**chalk writes to you as well: in chat the session is your chief-of-staff, and each reply is its brief to you.**
+
+- **Bottom line up front**, and you ask for depth by reference.
+- **A decision put to you comes as completed staff work**: the options weighed and a recommendation, so you can answer yes or no.
+- **Each ask carries a typed ID** — `Q` a question, `F` a fork, `I` an idea — so you can answer one and leave the rest.
+- **A turn that did work closes with a stand-up at the bottom** — done, next, blocked on you — since the terminal scrolls up and the last thing written is the first you read.
+- **Bad news — anything that threatens the goal — comes as soon as it's known.**
+  Anything else that arrives mid-discussion waits until that line of discussion closes.
+- **`/chalk:sitrep` is the return brief**, for coming back after a break or a compaction: the session's goals, what landed under each, and everything waiting on you.
 
 ## The boundary
 
@@ -62,7 +74,18 @@ Requires the `gh` CLI to be installed and authenticated (`gh auth login`).
 
 - `/chalk:explicate <area> [focus or since-point]` — unfold an area of the code: how it works now, the decisions behind it and their consequences, then follow-ups as a depth-first walk
 
-- `/chalk:rubber-duck [topic]` — talk a design through in whatever order it comes: decisions, constraints, questions and ideas kept under stable IDs, and turned into whatever the user picks at the end
+## Making the most of it
+
+- **Bind it in your agent instructions** (`CLAUDE.md` or `AGENTS.md`), so the session reaches for it without being asked — for example:
+
+  ```markdown
+  - chalk writes everything that reaches GitHub, and the session's journal.
+  - Use `chalk:voice` when writing to me.
+  ```
+
+- **Pair it with [A⭐](../a-star/)**, which runs the work and names what it needs written; chalk writes it.
+- **Run `/chalk:sitrep` whenever you've lost the thread**, rather than scrolling back.
+- **Read a weed's questions as your reader's**: the `weed-*` agents read each draft cold, as its reader will, and chalk answers them before the draft is final.
 
 ## Components
 

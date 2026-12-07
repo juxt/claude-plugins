@@ -31,6 +31,7 @@ A **drive** makes either one, in commits that are each one atomic unit of change
 A⭐ aims to solve the following problems, and optimises for sustainability — what the human has to hold in their head, and how many decisions they make per hour — not throughput.
 
 - **The human's context is now the scarce resource.**
+  It is the constraint, in the sense of Goldratt's Theory of Constraints, and A⭐ is built around it: everything else is subordinated to what the human can review and decide.
   Writing the code was never the hard part; most of an engineer's work is now the thinking — the analysis, the judgement — and working alongside AI makes that thinking more taxing, not less, especially in naturally complex domains.
 
   - **Agentic coding has made reviewing exhausting.**
@@ -62,7 +63,7 @@ A⭐ aims to solve the following problems, and optimises for sustainability — 
 ## What A⭐ does, and what it doesn't
 
 **A⭐ owns the whole process, and `/a-star <card>` is the way in.**
-It is stated as state machines in [`spec/`](spec/) (`common`, `orchestrator`, `dart`, `drive`): what each move needs to be true, and what it records.
+It is stated as state machines in [`spec/`](spec/) (`common`, `chief-of-staff`, `dart`, `drive`): what each move needs to be true, and what it records.
 
 - **It does:**
   - agree the goal with you — what the card is for, and how you'll know it's done, reasoned as a KAOS goal model (van Lamsweerde) — until you say go;
@@ -72,7 +73,12 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `orchestrator`, `d
   - triage what darts and drives turn up, and take each move — dart, drive, revert, replan, park or done — without asking you, the route being its own — a replan brings the goal back to you;
   - decide the finish with you, a PR or not;
   - park the work so a later session resumes from the issue;
-  - adjust all of this to whether you're watching: `/a-star:primary` and `/a-star:secondary`.
+  - adjust all of this to whether you're watching: `/a-star:autopilot on` or `off`.
+
+- **Towards you, it is your chief-of-staff**: it runs the agents and guards your attention, so it goes only on the decisions that are yours.
+  It decides the two-way doors within your goal and records them, and brings you the one-way doors as completed staff work — the options weighed and a recommendation.
+  While you watch, it is your Pilot Monitoring: it calls out a deviation, speaks up where it disagrees, and asks whether to take a tangent or park it.
+  Whenever you arrive, something is ready for you: work reviewed and handed over, the decisions it took, and its asks drafted.
 
 - **It doesn't, and leaves to your project's conventions:**
   - coding standards, and the definition of done;
@@ -80,15 +86,15 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `orchestrator`, `d
   - how a commit message, PR description or issue is written, and what the tracker wants.
 
 - **Three choices are A⭐'s own, and your project answers them**: for a main-bound tidy's branch, what to verify; for the feature branch, what to verify, whether to push each commit and when a commit is done, for every commit on it, tidies that aren't main-bound included; and branch cleanup.
-  Where it doesn't answer one, A⭐ asks, bar two defaults in `spec/orchestrator.allium`'s `BeginPlanning` guidance: branch cleanup, and verifying each commit with Continuous Delivery's commit stage — its own tests and those of the code it touched — wherever CI runs the rest on the pushed branch.
+  Where it doesn't answer one, A⭐ asks, bar two defaults in `spec/chief-of-staff.allium`'s `BeginPlanning` guidance: branch cleanup, and verifying each commit with Continuous Delivery's commit stage — its own tests and those of the code it touched — wherever CI runs the rest on the pushed branch.
   Your definition of done gates what reaches you for review, each commit and the finish, not a drive's own verification.
   Where each commit goes is A⭐'s rule, not your project's, and so is that a main-bound tidy's branch is pushed and done once CI passes on it.
 
 ## Usage
 
 - `/a-star [issue]` — plan the work with you, then pick it up and carry it through; also "pick up #N", "start on #N", "let's plan this"
-- `/a-star:primary`, `/a-star:secondary` — say whether you're watching ("I'm back", "I'm going AFK"); a session starts primary, unless it runs headless or scheduled
-  In secondary the session decides what it can, records every decision for review, and parks what it can't; the go and merging stay yours
+- `/a-star:autopilot on|off` — say whether you're watching ("I'm going AFK", "I'm back"); autopilot starts off, unless the session runs headless or scheduled
+  On autopilot the session flies within your goal: it decides what it can, records every decision for review, and parks what it can't; the go and merging stay yours
 - `/a-star:dart` — reach the goal end-to-end, and break the card into sub-goals
 - `/a-star:drive <sub-goal>` — commit one sub-goal to the project's standards: a tidy, an advance, or an amend of an earlier commit, reverting for a prerequisite if need be
 
@@ -99,6 +105,18 @@ The route is a Mikado graph (Ellnestam & Brolund): the prerequisites darts find 
 - **Your touchpoints are the go, each commit as a review unit, a change to the goal, the finish, and questions only you can answer.**
 - **The plan is `.astar/plan.md`**: the agreed goal and the graph as it stands, with what's in hand marked on it.
 - **The journal is wherever the binding for "record in the session's journal" keeps it**: what happened, and why.
+
+## Making the most of it
+
+- **Agree the goal properly before you say go.**
+  The session decides within your intent, so the more of it the card and the planning conversation carry — what done looks like, what's out of scope — the more it can decide without you.
+- **Write your design criteria down where the session reads them**: your project's or your own agent instructions.
+  Planning raises its questions with a recommended answer, and offers to write the answers in, so the next session doesn't ask again.
+- **Turn autopilot on when you step away** (`/a-star:autopilot on`, or "I'm going AFK"), and come back to something ready: a reviewed branch, the decisions it took for you to check, and its asks drafted with a recommendation.
+  `/chalk:sitrep` gives you the bigger picture when you return.
+- **Answer by ID.**
+  Each ask carries one, so you can answer `Q3` and leave the rest; an ask you leave unanswered isn't repeated, and the session raises fewer new ones until it settles.
+- **Review commit by commit, or the branch whole**: each commit is a review unit, and its message carries the argument its correctness rests on.
 
 ## Setup
 
@@ -117,3 +135,11 @@ codex plugin add a-star@juxt-plugins
 
 **A⭐ follows ports and adapters (Cockburn's hexagonal architecture): the specs name each need as a plain verb, and your project binds each verb to whatever provides it.**
 The needs: read the issue and its neighbourhood, search existing cards, update the tracker, file an issue, update the issue's description, comment on the issue, put a dependency onto another card, record in the session's journal, write the commit message (rewording included), weed the comments, raise a PR, write the work up on its issue, report where the session has got to, and write the goal as a goal tree.
+
+Chalk claims all of these. With both installed, bind them in your agent instructions (`CLAUDE.md` or `AGENTS.md`):
+
+```markdown
+- Work goes through a-star, from planning to the finish.
+- chalk writes everything that reaches GitHub, and the session's journal.
+- Each need a-star names as a plain verb goes to the chalk skill or agent that claims it.
+```
