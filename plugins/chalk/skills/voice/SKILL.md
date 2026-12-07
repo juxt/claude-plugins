@@ -346,3 +346,5 @@ The ID is a handle for replying, not a substitute for the content.
 - **It binds wherever output is written** — an artefact, a plan file, a chat reply — whoever minted the ID.
 
 - **A reader who cannot see the original gets nothing from "Q1 is still open"** — a later artefact, a fresh session, a sitrep picked up after a compaction.
+
+- **In chat, an earlier message counts as out of sight**: the user shouldn't have to scroll to find what an ID stands for.
