@@ -10,7 +10,7 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 ## Audience
 
 **Before drafting, consider three questions.**
-They settle what goes in, and every rule below is judged against the answers; the answers themselves stay out of the draft.
+The answers themselves stay out of the draft.
 
 - **Who is your reader?**
   For Chalk artefacts, a professional, competent, senior engineer familiar with the product and codebase you are writing about.
@@ -22,11 +22,8 @@ They settle what goes in, and every rule below is judged against the answers; th
   A reviewer approving a change in a complex domain is not deciding in this sense: they have to own the change once it merges, so their aim is understanding — the author's theory of it (Naur, *Programming as Theory Building*).
 
 - **What do they need to reach that aim?**
-  Only what they can't supply from the artefact and their own context.
   Each artefact skill names its readers, what each is doing, and what success looks like for each.
   **You write for all of them at once; satisfying one is no licence to drop another.**
-
-Your overriding success metric is whether the reader reaches that aim — the knowledge accurately and succinctly transferred, or the decision made on what it needed.
 
 ## The register
 
@@ -46,19 +43,16 @@ Its four maxims bind every sentence, measured against the reader the Audience qu
 ### Every sentence serves the reader, not you
 
 - **You MUST NOT write to persuade anyone.**
-  State the capability and let the reader draw the conclusion.
   **The test is deletion**: cover the evaluative words, or a clause; where what remains says the same thing about the system, what you covered was doing persuasion, or was about the writing.
 
 - **You MUST NOT defend a decision the reader has not questioned.**
-  They assume what you did was chosen intentionally and with care — Chesterton's fence — and they grant that before reading a word of justification.
-  **The test is trust**: where a sentence would go without saying to a reader who already trusted your judgement, it was defending you rather than informing them.
+  They assume what you did was chosen intentionally and with care — Chesterton's fence.
 
   - **What they can't supply for themselves is the constraint.**
     Naming what forced the choice is content; arguing that the choice was a good one is not.
 
 - **A clause MUST NOT exist to tell the reader that another one matters.**
   Four ways to do it: ranking your own material, justifying its presence, narrating the document's shape, advertising your diligence.
-  The tell they share: the clause answers "so what?" about the writing rather than about the system.
 
   - **The unit is the clause, and the tail is where it hides.**
     Appended to a sentence that has already made its point, so the sentence passes and the clause rides in.
@@ -80,7 +74,6 @@ Its four maxims bind every sentence, measured against the reader the Audience qu
 ### The reader's context is the artefact plus what a senior engineer on this project knows
 
 - **You MUST NOT assume the reader has any of your session's context.**
-  A sentence that only parses if you know which files were touched, which commit came before, or what was said in chat is a sentence the audience can't use.
   **The branch's own history is session context too** — "the two amends", "before the interrupt fix": the reader sees the branch as it stands, not how it moved.
 
   - **Whether a draft leaves something out is not the drafter's to judge.**
@@ -89,7 +82,6 @@ Its four maxims bind every sentence, measured against the reader the Audience qu
 ### A precise term beats a plain one
 
 - **You SHOULD use technically precise terms rather than a restricted vocabulary.**
-  "Sufficient" and "necessary" each carry an exact meaning that a paraphrase spends a clause on and still blurs.
 
   - **A design is described in the model taxonomy** — objects, their roles, the state each owns, lifetimes, and who waits on whom, per [references/models.md](references/models.md).
 
@@ -132,77 +124,52 @@ Every node they read is context they hold while reading the next, their capacity
 
   - **Decision 3 is the expensive one**, and every rule below exists to let the reader reach 1 or 2 more often.
 
-  - **Disagreement routes to 3, not to a fourth option.**
-    A reader who doubts the subject descends to find out whether they are convinced, which is what the body is for.
-
 - **Decision 1 needs a subject the reader can place.**
-  Relevance is judged against the goal they arrived with, so the subject must give them something to hold that goal against.
 
   - **A subject stating a claim can be checked against a goal; one naming a topic cannot.**
     "Background", "Notes", "Details" leave the reader nothing to decide on.
 
 - **Decision 2 needs a subject that is safe to agree with.**
-  Safe means that agreeing without reading the body costs them nothing they needed.
 
   - **The subject carries one claim and nothing else.**
-    A second claim, a qualification, or the reason the claim holds all go below: each is only useful to a reader who has already taken the first, and two claims leave them unable to agree with half.
     **A contrast stays where the contrast is the claim** — "carry the subject line, not the ID alone" defines by exclusion, and loses its content if you cut the second half.
     What must go is a second obligation riding in on an `and`, and a qualification appended to a claim that was finished without it.
 
   - **An elaboration MUST NOT carry a proposition its subject does not reach.**
-    That is decision 2 turned into a trap: the reader takes the subject, skips the body as invited, and never learns what was under it.
 
   - **An elaboration is the exception, in an artefact as in chat: it goes only under a subject its reader can't decide without it**, sized by what that reader can't supply — Quantity.
-    Chat and artefacts differ only in what the reader already holds: the user in a session holds what it established, and an artefact's reader holds the artefact and the project.
-    What sits there: the mechanism, an example, a measurement, the context the subject assumes, and what is at stake in it.
-    **The stake is a consequence the reader bears, and is not a clause saying the subject matters** — that one is banned above, and survives its own deletion.
 
     - **A deduction MUST NOT be prose, inside an elaboration or anywhere else.**
       Two or more steps joined by *therefore* take the `A → B → C` form, or become consequent children.
 
   - **A node the reader cannot simply agree with MUST say so** — `assumption:`, `idea:`, `check:`, below.
-    Decision 2 assumes every subject is decidable — the reader can understand it and judge whether to accept it — and a tag is what withdraws that assumption for one node instead of forcing decision 3 on the whole tree.
-
-  - Where the point only lands three sentences in, rewrite the subject line rather than expanding it.
 
 - **Decision 3 needs children worth what they cost to page in.**
   Descending is the reader asking the question the subject raised, and the children are its answer — Minto's vertical relationship.
 
   - **A child grounds its parent, narrows it, or excepts it.**
-    Grounds are Minto's answer to *why?*: they read upwards as an argument, and are what a bug report or a root-cause analysis is made of.
-    Narrowing and exception are chalk's, answering *where does it apply?*: a narrowing is the same rule applied to a narrower case, which is how a specification reads downwards — most of what a rules document holds, this file included.
-
-    - **Narrowing is not inference, which is why the parent stays the conclusion.**
-      A child that *follows from* its parent would make the child the consequence and the parent a premise, and the subject rule would then be pointing at the wrong end of the tree.
+    Grounds are Minto's answer to *why?*.
+    Narrowing and exception are chalk's, answering *where does it apply?*.
 
     - **A narrowing MUST be a case of its parent, not a neighbour of it.**
       The test is whether the parent, applied to this situation, gives you the child.
 
     - **An exception is where the parent does not hold.**
       It is the one relation that takes scope away instead of adding to it, so it MUST say what falls outside and what applies there instead.
-      A reader who meets the uncovered case with no replacement is worse off than before they read the parent.
 
   - **A child MUST sit at a different level of detail from its parent**, which summarises it, per Minto.
-    A child at the parent's own level is restatement wearing a bullet, and the reader pays to page in something they already hold.
 
   - **A list whose items are merely *related* to their parent is not a mindmap, and you MUST restructure it.**
-    It answers no question the parent raised, so the reader gets no argument out of it.
 
   - **A node MUST be decidable from its ancestors and its previous siblings.**
-    They hold the path they descended and the siblings they passed on the way, not the tree, so a node leaning on a later sibling, or on the body of an earlier one they were invited to skip, is one they cannot decide — and they will not know that is why.
     It preferably leans on those siblings' subject lines only, not their bodies.
 
-  - **Depth needs no bound.**
-    A node goes deeper while it still has grounds to give or cases to narrow to, and stops when it runs out.
-
 - **The relation among siblings is the reader's skip rights over the set, so the parent MUST make it clear.**
-  It is what tells them how many of the siblings their goal obliges them to page in.
 
   - **An example, a clarification or a restatement is not one of these relations.**
     Each develops a single proposition instead of standing beside it, so each is that proposition's elaboration.
 
   - **A ground, combining with its siblings to justify the parent**, as one of argument diagramming's three structures.
-    All three look identical on the page, and a reader who takes one for another misreads what the argument rests on.
 
     - **Linked — they reach the parent only together**, so the reader must take all of them and a gap is fatal: the set MUST be complete or say that it is not.
 
@@ -232,7 +199,6 @@ Every node they read is context they hold while reading the next, their capacity
 ### Each causal link survives the reservations
 
 **Every link where one claim is offered as the cause of another — a ground to its parent, premises to their consequent, each `→` — MUST survive Goldratt's Categories of Legitimate Reservation**, from his Thinking Processes.
-Argument diagramming says how a set of grounds combines; the reservations say whether each link in it holds, and a link that fails one is a gap whatever structure it sits in.
 
 - Clarity — the reader can say what the cause, the effect and the link between them claim.
 
@@ -243,11 +209,9 @@ Argument diagramming says how a set of grounds combines; the reservations say wh
 - **Cause insufficiency — the cause produces the effect alone, or the set names what it needs alongside.**
   The missing cause is a linked sibling, and a linked set without it is incomplete.
 
-- **Additional cause — no unnamed cause would produce the same effect.**
-  Where one would, the argument names it and says why it isn't the one acting.
+- Additional cause — no unnamed cause would produce the same effect.
 
-- **Predicted effect existence — the cause's other effects are there to be seen.**
-  An effect the cause would produce that is absent, or contradicted, refutes the cause.
+- Predicted effect existence — the cause's other effects are there to be seen.
 
 - Cause-effect reversal — the effect does not produce the cause.
 
@@ -273,12 +237,9 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
 - **You SHOULD tag a bullet where the tag sharpens it**, prefixing the subject line — 'goal:', 'pro:', 'con:', 'idea:', 'assumption:', 'check:'.
   A tag is a claim, not decoration: 'assumption:' says you have not verified it, which stops the next reader building on it as though you had.
-  It is also what withdraws decision 2 from one node, per the tree above: a reader who cannot agree from the subject alone needs telling before they do it anyway.
 
 - **Every node a reader might want to discuss MUST have a typed ID**, prefixing the subject line.
   **D1** for a decision, **Q1** for a question, **I1** for an idea, **C1** for a constraint, **A1** for an assumption, **F1** for a fork still open, **D2.1** for its first child.
-  Discussion happens by reference: without an ID the reader quotes or paraphrases the node, and a reply can't be checked against what it answers.
-  IDs beat numbered lists, which renumber silently when a sibling is inserted.
 
   - **An ID MUST NOT collide with a name the artefact's domain already uses** — TPC-H's Q1–Q22, a ticket scheme, a version.
     Lengthen the prefix where it would: **OQ1** for an open question beside query names.
@@ -291,10 +252,8 @@ Asked for by name, it takes this form, not a table or a run of prose.
     Reuse it rather than minting a second one for the same node.
 
     - **In chat, its scope is the session, not the reply.**
-      `Q2` stays `Q2` in every later reply, even once `Q1` is closed: renumbering breaks every reference the user has already made, including in their own notes.
 
     - **A new node takes the next free number, never a recycled one.**
-      A gap in the numbering is a node closed or revised away, not one to fill.
 
 ### Layout
 
@@ -305,7 +264,6 @@ Asked for by name, it takes this form, not a table or a run of prose.
 - **The line format is the one thing the destination decides**, according to whether the artefact is read rendered or reviewed as a diff.
 
   - **Paragraph-per-line — commit bodies, issue and PR descriptions, chat.**
-    A single newline renders as `<br>` on those destinations, so sentence-per-line fragments into staccato.
     Put each paragraph on one line, separate paragraphs with a blank line, and let the rendering wrap.
 
   - **Sentence-per-line — in-repo dev documentation, code comments**, per [Semantic Line Breaks](https://sembr.org): break at sentence and clause boundaries.
@@ -332,38 +290,28 @@ It is the *bottom line up front* of military writing, applied to every node, wit
 **An explanation descends from the highest level to the lowest, and MAY then climb back up**.
 
 - **It opens at the level the reader arrives at** — what is being done, and why, in the context it sits in.
-  That opening is where the reader decides whether the detail is worth their attention, so it has to win that before any detail arrives.
-  Detail met first is detail they cannot yet place, and they hold it unplaced while they read on to find out what it was for.
 
   - **That level is one or two levels of abstraction above the work, and everything above it is the reader's own.**
-    Work inside an aggregate's internals opens at the operator and the engine's memory model; what the storage format is, or how the engine runs a query, the reader brings.
-    A reader who needs more than that takes responsibility for getting up to speed; restating it for them costs every other reader.
 
 - **It descends once the opening has done that, one level at a time.**
-  Mechanism, then the decisions inside it, then the specifics a reader needs only to act on it.
 
 - **In an artefact whose sections are a mindmap, their order can carry the climb.**
-  Where each section leans only on those above it, the reader reaches the last holding what it is the consequence of, and an explicit conclusion repeats it.
 
 - **Where the details answer the higher-level problems, it climbs back up, lowest level first.**
-  Each detail is tied to the problem it resolves, in the reverse of the order the descent took, so the reader leaves at the level they arrived at, holding the answer to the question they came with.
   Where every detail plainly serves the opening, there is nothing to tie back, and the climb is omitted.
 
 ## tl;dr
 
 - **A tl;dr is a mindmap at takeaway grain**: one top-level bullet per takeaway, children backing it up.
-  It is the reader's first paging decision over the whole artefact, so its subjects carry the same obligations as any other: placeable against a goal, and safe to agree with unread.
 
   - **The mindmap is the part that is not optional.**
     A summary sentence MAY come before it; the tree MUST be there either way.
-    A tl;dr written as prose has spent the reader's first decision on a paragraph they have to read in full before they can navigate anything.
 
   - **That sentence is an abstract, and MUST be one sentence.**
     It says what is true now, in the terms the reader arrives with.
     **It MUST NOT argue the change**: the grounds are the body's, and a summary that starts giving them is the body arriving early.
 
 - **It summarises the artefact for its reader, not the session for its author**, and MUST be readable by someone who did not see the session, the branch or the prior state.
-  Provenance goes down into the body, where whoever wants it will find it.
 
 - **In chat, the tl;dr is a stand-up — done, next, blocked on you — and closes a turn that did work or leaves something open.**
   It is the daily stand-up's three questions, departing from it in two places: it goes at the bottom, per the placement below, and its blockers carry typed IDs, so the user can answer them by reference.
@@ -378,10 +326,8 @@ It is the *bottom line up front* of military writing, applied to every node, wit
   The body starts with the summary sentence, then the mindmap, then the first real section.
 
   - **Displaced from the opening, it MUST carry a `tl;dr` heading.**
-    Without one, it reads as one more section of what came before it.
 
     - **Chat displaces it to the bottom, and it is not repeated at the top.**
-      A terminal scrolls upward, so the last thing written is the first thing read.
 
 - **A destination MAY override the placement by saying so itself; whether an artefact has a tl;dr is its own skill's to say.**
   Neither the takeaway-grain rule nor the readable-cold rule is overridable.
@@ -392,10 +338,8 @@ It is the *bottom line up front* of military writing, applied to every node, wit
 Verify before publishing rather than from memory: `git cat-file -e <sha>^{commit}`, and read the subject.
 
 - **A SHA is quotable only once it has landed on the target branch.**
-  A commit on the branch you are on can still be rebased, amended or squashed, and a PR that lands as a single squashed commit destroys every SHA in it — so a body citing one ages into a reference to nothing.
 
 - **Refer to an unlanded commit by a shortened form of its subject line instead.**
-  That survives the rewrite, and it tells the reader what the commit did without a lookup — which a SHA never does.
 
 **A citation MUST carry the node's subject line, not the ID alone.**
 The ID is a handle for replying, not a substitute for the content.
@@ -403,5 +347,3 @@ The ID is a handle for replying, not a substitute for the content.
 - **It binds wherever output is written** — an artefact, a plan file, a chat reply — whoever minted the ID.
 
 - **A reader who cannot see the original gets nothing from "Q1 is still open"** — a later artefact, a fresh session, a sitrep picked up after a compaction.
-
-- The ID's stability is what makes restating it cheap, not what excuses omitting it.

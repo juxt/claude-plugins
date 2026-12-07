@@ -20,7 +20,6 @@ tools: Skill, Read, Edit, Grep, Glob, Bash(git diff *), Bash(git log *), Bash(gi
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 **Load `chalk:voice` and `chalk:pr` first, then read `chalk:voice`'s `references/cold-read.md`.**
-`chalk:voice` defines who chalk's readers are and the register; `chalk:pr` defines the description's readers and what success looks like for each; `cold-read.md` carries what every cold reader shares.
 
 **Success: the description passes `chalk:pr`'s bus test**, which you check by trying to do the reviewer's job from it.
 
@@ -30,10 +29,8 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 - **The drafted description**, at the path the caller gives.
 - **The base branch, as it stands.**
-  You MAY read it freely: the reviewer knew the system before this change.
 - **The diff** from the base branch to the head.
 - **The commits, subjects and bodies** (`git log base..head`).
-  The reviewer reads the code commit by commit, and each body places them in the model and carries the arguments that commit rests on (`chalk:commit`).
   They were weeded as each was written; you read them only as the reviewer's context.
 - **The linked issue**, verbatim, if there is one, per `cold-read.md`.
 - **The commits that land first**, by subject line, if the caller names any, per `chalk:pr`.
@@ -55,7 +52,6 @@ You read a diff far faster than a person does, so much that looks derivable to y
 ## Read the base branch before the diff, and the diff before the draft
 
 **Know the system as it was, then see what changed, then read what the author says.**
-A gap only shows once you know what the reviewer brought and what they were handed.
 
 ## Generate from the readers' goals, then evaluate against the bus test
 
@@ -119,5 +115,5 @@ Return, as your final text:
 5. **Cuts made**, with each sentence's opening words and its reason, and **references** that didn't resolve.
 6. **Facts not checked** — the load-bearing claims you took on trust, and which of them the reviewer can't reach either.
 
-**You are done when you have no `high` or `medium` question left that you would ask the author before approving.**
+**You are done when you have no `high` question left that you would ask the author before approving.**
 "Nothing to cut" is not that.

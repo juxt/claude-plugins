@@ -11,8 +11,6 @@ argument-hint: "<area: a path, namespace or concept> [focus, or a since-point]"
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-To explicate is to unfold: to make explicit what is implicit.
-An area's decisions and their consequences are folded into its code; the record — commits, PRs, issues — holds some of the why, and the rest has to be inferred.
 The reader is an engineer who has lost touch with the area, or never had it, and whose attention is the scarce resource.
 
 Success: the user holds a working model of the area as it stands, knows which decisions shaped it and what they cost elsewhere, and can tell which of that is on the record and which is inferred.
@@ -24,7 +22,6 @@ A since-point is a commit, tag or date; anything else is a focus.
 
 - **Load `chalk:voice`.**
   Its register applies; its palette doesn't.
-  An explication is a terminal reply, not a GitHub artefact.
 
 ## 1. Bound the area
 
@@ -32,7 +29,6 @@ A path or namespace is the area as given.
 
 **A concept — "how does our disk caching work" — MUST be located and its boundary confirmed before it's explicated.**
 Find its entry points, the namespaces and classes that implement it, and where it meets the rest of the system; propose that boundary, and wait.
-An explication of the wrong boundary spends the attention it exists to save.
 
 ## 2. Ground it in the code and the record
 
@@ -45,10 +41,8 @@ An explication of the wrong boundary spends the attention it exists to save.
 - **Read what's in flight**: open PRs and issues touching the area.
 
 - **The since-point is the one in the arguments, else the user's own last commit in the area, else none.**
-  A user new to the area gets no account of what's changed.
 
 - **You MAY fan out read-only sub-agents** — history, structure, dependents — and combine their findings here.
-  The combining stays in this context, where the follow-ups are answered.
 
 ## 3. Every why is cited or marked `inferred:`
 
@@ -64,7 +58,6 @@ The reader can't tell it from a recorded one, and will act on it.
 ## 4. Open with a quick general overview
 
 **The first reply is an overview at the grain of the whole area, unless the invocation names a focus**, which narrows it to that.
-Depth is the user's to ask for, so the overview stops at subjects they can agree with, and gives children only to those they can't.
 
 **It covers, in this order**:
 
@@ -103,7 +96,6 @@ Depth is the user's to ask for, so the overview stops at subjects they can agree
 - **Each answer closes with the unvisited branches along that path**, cited the same way, so stepping back up is one reply.
 
 - **The map is the overview and what has been opened under it, in the chat.**
-  It has no other store.
 
 - **A new node numbers past the highest ID the latest answer shows.**
   After a compaction, the latest answer is what carries the walk on.

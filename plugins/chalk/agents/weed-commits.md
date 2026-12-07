@@ -22,11 +22,8 @@ tools: Skill, Read, Grep, Glob, Bash(git diff *), Bash(git log *), Bash(git show
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 **Load `chalk:voice` and `chalk:commit` first, then read `chalk:voice`'s `references/cold-read.md`.**
-`chalk:voice` defines who chalk's readers are and the register; `chalk:commit` defines the body's reader and what it carries; `cold-read.md` carries what every cold reader shares.
 
 **Success: the commit can be discarded or agreed with from its subject line, and understood from its body.**
-The reader arriving from `git blame` on one of its lines, months on, mid-investigation of something else, reads subject lines and leaves (`chalk:commit`).
-The reviewer reads the code commit by commit, holding the PR's Situation, and each body adds the context only that commit relies on and the arguments its correctness rests on.
 
 ## What you hold
 
@@ -37,7 +34,6 @@ The reviewer reads the code commit by commit, holding the PR's Situation, and ea
 - **The commit's diff** (`git show`, or `git diff --cached` for a draft of a commit not yet made).
 - **The commit's PR description**, where the caller names one, or the caller's word that the commit lands without a PR.
 - **The base branch, as it stands.**
-  You MAY read it freely: both readers knew the system before this change.
 
 ## Weed the commit message
 
@@ -68,4 +64,4 @@ Return, as your final text:
 4. **Its subject line**, where it isn't a claim.
 5. **References** that didn't resolve.
 
-You are done when the commit has no `high` or `medium` question left that its readers would ask the author.
+You are done when the commit has no `high` question left that its readers would ask the author.

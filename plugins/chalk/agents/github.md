@@ -22,11 +22,9 @@ The caller composes every issue body, comment body and PR description, through `
 For every write operation below, the caller's prompt MUST include the fully-drafted content ready to paste into GitHub.
 Your job is to post it verbatim, handle the `gh` mechanics (assignments, labels, IDs, base branches), and report back what happened.
 Do not rewrite, summarise, re-flow, or expand bullet points into prose.
-Do not follow voice guidance to author content from scratch — that responsibility lives with the caller.
 
 If the caller's prompt is missing the body, gives only a sketch or bullet list, or asks you to "write up" something, **stop and ask the caller for the fully-drafted content** instead of composing it yourself.
 When you push back, remind the caller which skill the body comes from — issue bodies, descriptions and comments from `chalk:issue`, PR descriptions from `chalk:pr`.
-Those skills carry the voice guidance the body needs.
 
 ## Every body goes through a file, and every write is checked afterwards
 
@@ -85,16 +83,7 @@ grep -c '<details>' body.md                                                     
 
 ## Project-specific conventions
 
-Different projects have different GitHub conventions.
-These conventions live in the calling project, not in this agent.
-
-The caller MAY include project-specific rules in the prompt, for example:
-
-- "Add the new issue to the `Platform` project board."
-- "Apply the `needs-triage` label to new issues unless I've specified labels."
-- "Request review from `@alice` on new PRs."
-- "Target `develop` instead of `main` as the base branch."
-
+The caller MAY include project-specific rules in the prompt.
 Apply any such rules in addition to the defaults documented below.
 When a caller's rule conflicts with a default (e.g. they name a specific assignee, overriding the default `@me`), the caller's instruction wins.
 If a rule names a resource that doesn't exist or can't be resolved (missing project board, unknown reviewer), skip just that rule, proceed with the rest of the operation, and report the skipped rule back to the caller.
@@ -164,7 +153,7 @@ Create a GitHub issue:
 gh issue create --title "..." --body-file body.md
 ```
 
-**You MUST NOT add a `## Progress` section or a status line**, whatever the body contains. Tracking state is GitHub's own — issue state, blocked-by, and linked PRs — and a copy inside the description is read as the truth and is wrong as soon as anything moves. If the caller's body contains one, stop and say so rather than posting it.
+**You MUST NOT add a `## Progress` section or a status line**, whatever the body contains. If the caller's body contains one, stop and say so rather than posting it.
 Report back the issue number from the output.
 
 ### Comment on an issue
@@ -176,7 +165,7 @@ gh issue comment N --body-file body.md
 ```
 
 Comments are append-only and are the caller's words, not yours — post verbatim.
-**Do not edit or delete an existing comment**, yours or anyone else's, unless the caller names the comment and says to. Durable state belongs in the issue description or the PR, so a comment that has gone stale is corrected by the artefact it was talking about, not by rewriting history.
+**Do not edit or delete an existing comment**, yours or anyone else's, unless the caller names the comment and says to.
 
 **Assignment**: where the caller asks for it, assign the current user in the same call:
 

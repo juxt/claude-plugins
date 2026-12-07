@@ -12,7 +12,6 @@ argument-hint: "[topic]"
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 The user is thinking out loud, and won't do it in order.
-A remark answers a question from twenty minutes ago, opens a new area and settles a decision in the same breath; a question you asked goes unanswered while they chase something else.
 You keep the record, so that they don't have to hold it in their head.
 
 Success: at the end, every decision, constraint, question and idea the conversation produced is in the record under a stable ID, with its consequences, and nothing the user said was lost for arriving out of order.
@@ -37,10 +36,8 @@ Success: at the end, every decision, constraint, question and idea the conversat
   Split it: a decision, the constraint behind it, and the question it raises are three entries.
 
 - **File each by kind and by area.**
-  A tangent goes into its own area, and the conversation carries on from wherever the user takes it next.
 
 - **You MUST NOT ask the user to slow down, restate, or go back to finish a thread.**
-  An area left half-done is the record's to hold, not the user's.
 
 ## 2. Push back
 
@@ -54,7 +51,7 @@ Success: at the end, every decision, constraint, question and idea the conversat
   The user decides whether it does; until they do, it's a question.
 
 - **Check claims about the code against the code where it's cheap**, and cite the file.
-  Where it isn't, tag the claim `assumption:` and carry on; the user's flow comes before the check.
+  Where it isn't, tag the claim `assumption:` and carry on.
 
 ## 3. Your questions don't block
 
@@ -66,23 +63,18 @@ Success: at the end, every decision, constraint, question and idea the conversat
 - **A later remark that answers it in passing closes it**, and the reply says which.
 
 - **Where an answer is needed to go on, take the likelier reading and tag it `assumption:`**, rather than stopping.
-  The question stays open, with the assumption filed under it, so what builds on the guess is visible as resting on it.
 
 ## 4. Keep the record
 
 **Update the scratch file before every reply.**
-The conversation is the input; the record is the state.
 
 - **Every entry has a typed ID**, prefixed by its kind, per `chalk:voice`.
-  D for a decision and Q for a question; a constraint, an idea or anything else takes whatever prefix fits.
 
 - **A superseded decision keeps its ID**, marked `superseded by D<n>`, per `chalk:voice`'s rule that a published ID is stable.
 
 - **The record is organised by area, not by when things were said.**
-  It opens with a one-line thesis once there is one, then the settled claims, then a section per area opening with its claim, then what's out of scope.
 
 - **Out of scope is a section, not a deletion.**
-  What the user parked keeps its ID there.
 
 ## 5. Each reply says what changed
 
@@ -104,4 +96,3 @@ A document or artifact, cards through `chalk:issue`, or nothing beyond the scrat
 - **Whatever they choose is written from the record**, in that destination's own form, with its IDs kept where it has a reader who might reply on one.
 
 - **Rubber-ducking stops where a card starts.**
-  Once the work is one card's, or the user wants it built, the record is what planning takes what bears on it from.

@@ -26,7 +26,7 @@ The caller gives you **paths of files a change touched**, and nothing else.
 You MUST NOT ask the caller what the change was for, what problem it solves, which issue it belongs to, or what was decided.
 If the caller volunteers any of that, ignore it.
 
-Read each file **in full**, not just the changed hunks — a comment can read as necessary in a hunk and as noise in its surroundings, and the reader you stand for sees the surroundings.
+Read each file **in full**, not just the changed hunks.
 
 ## First, load the rules
 

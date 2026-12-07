@@ -20,13 +20,8 @@ tools: Skill, Read, Edit, Grep, Glob, Bash(git log *), Bash(git show *), Bash(gh
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 **Load `chalk:voice` and `chalk:issue` first, then read `chalk:voice`'s `references/cold-read.md`.**
-`chalk:voice` defines who chalk's readers are and the register; `chalk:issue` defines the issue's three readers and what success looks like for each; `cold-read.md` carries what every cold reader shares.
 
 **Success: each reader can do their job from the body.**
-The one picking it up can state the problem, what done means and what constrains the solution, without asking the filer.
-The one matching a symptom can rule the issue in or out from its abstract and symptoms.
-The one arriving after it closed can tell why it mattered and what became of it.
-
 You find where they can't, by trying to do each reader's job from it.
 
 ## What you hold
@@ -35,7 +30,6 @@ You find where they can't, by trying to do each reader's job from it.
 
 - **The drafted body**, at the path the caller gives.
 - **The codebase as its default branch stands.**
-  You MAY read it: the reader picking the issue up knows the system.
 - **The parent issue**, verbatim, if there is one, per `cold-read.md`.
 
 ### What the readers already know
@@ -88,5 +82,5 @@ Return, as your final text:
 2. **Mindmap gaps**, as `cold-read.md`'s tree walk reports them — claims not safe to agree with unread among them.
 3. **Cuts made**, with each sentence's opening words and its reason, and **references** that didn't resolve.
 
-**You are done when no reader has a `high` or `medium` question left they would ask the filer.**
+**You are done when no reader has a `high` question left they would ask the filer.**
 "Nothing to cut" is not that.

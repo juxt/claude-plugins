@@ -17,12 +17,10 @@ Load `chalk:voice`: each entry is one claim in its register.
 ## The journal file
 
 **The journal is `.chalk/journal.md` at the root of the session's worktree, unless the project names another place.**
-It is what happened and why, so a session after a compaction rebuilds what it knew by reading it rather than the transcript.
 Only the main session writes it.
 A sub-agent reports entries to the main session, or MAY be given the journal's path and told not to write it — never a `weed-*` agent, which works because it arrives without the reasoning.
 
 - **Creating it adds `.chalk/` to `$(git rev-parse --git-common-dir)/info/exclude`**, so it never reaches a commit.
-  That exclude file is shared by every worktree of the repository; in a linked worktree `.git` is a file, which is why the path goes through the common directory.
 
 - It goes with the worktree, and sessions sharing a worktree share it.
 
@@ -38,7 +36,6 @@ A sub-agent reports entries to the main session, or MAY be given the journal's p
 ## What has landed
 
 **What has landed is the repo's to say, not the transcript's.**
-The branch, `git status`, `git log` and the linked PRs say what happened; the transcript records only what was attempted.
 
 ## The record kinds
 
@@ -92,5 +89,5 @@ A caller MAY keep entries of its own besides these.
 ## The task list
 
 **The host's task list — Claude Code's tasks, or the host's equivalent — is a view of the plan, never a second source.**
-A task carries a leaf's ID and subject line, and nothing the leaf doesn't; anything worth adding belongs in the plan first.
+A task carries a leaf's ID and subject line, and nothing the leaf doesn't.
 Recording a change to a leaf changes its task: added, completed, reopened, marked blocked by another's, or removed.

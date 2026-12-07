@@ -19,7 +19,6 @@ Load `chalk:voice` first — its tree rules, tags and typed IDs apply here uncha
 Each node's children are what it takes to achieve it, recursively, down to leaves that are directly actionable.
 
 **Every node's children MUST be work that accomplishes it, not evidence that argues for it.**
-If they argue rather than accomplish, it's an argument tree; see `chalk:voice`.
 
 ## Constraints and assumptions annotate the node they bound
 
@@ -40,8 +39,6 @@ So it is an annotation on the node, not a child of it, and so is an assumption t
 - **Where Current state carries the coupling, the annotation names it in a clause** rather than restating it — the palette puts each thing in one place.
 
 - **A constraint a test can pin SHOULD be a test, not an annotation.**
-  Prose asks someone not to revert a constraint; a test refuses to let them, and only a test has a decay alarm.
-  Annotations carry the ones no test can hold.
 
 - **A constraint this work creates is not an annotation** — it is inherited, and lives in the PR's What changes, under the delta that creates it.
 
@@ -64,13 +61,13 @@ The issue answers what has to be true for this to be done; the session's plan an
   `- [ ] Secondaries serve stale reads without blocking the primary — #412`
 
 - **If a child is doing real work, it probably wants to be a sub-issue.**
-  Then the tree is a readable map *of* the sub-issue graph rather than a second copy of it that drifts. Wire the relationship, don't just write the link — see `chalk:issue`.
+  Wire the relationship, don't just write the link — see `chalk:issue`.
 
 - **Palette placement**
   **Potential approach** for the target end state and the direction to it — and anywhere else a section has a goal structure to express.
 
 - **A goal tree proposing a solution MUST NOT be written into an issue the session didn't earn.**
-  Include it when the session genuinely worked the direction; leave it out when the session was about noticing the problem. A speculative tree reads as a decision the next person can't distinguish from a settled one — the rule is `chalk:issue`'s.
+  The rule is `chalk:issue`'s.
 
 - **Done-ness is not the tree's job.**
-  A node is tested for sufficiency — whether its children accomplish it — and that question is unchanged by whether anyone has started. Tracking state belongs to GitHub's own: issue state, blocked-by, and the linked PRs. See "One piece, or it has children" in `chalk:issue`.
+  Tracking state belongs to GitHub's own: issue state, blocked-by, and the linked PRs. See "One piece, or it has children" in `chalk:issue`.
