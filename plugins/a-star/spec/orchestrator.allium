@@ -76,7 +76,7 @@ rule Go {
         -- The goal is a KAOS goal model, at the root of the plan: it says what has to be true, not which files to touch; where the change reshapes the design, that is the target model, stated as a model diff. Each node is tested for sufficiency — complete refinement: its children, with the domain properties relied on, entail it within its constraints; a set of children that reaches the parent by breaking one of its constraints is not sufficient. A node whose children aren't clearly sufficient is marked `check:`. Say the domain properties out loud, and where sufficiency leans on what the user already knows about the system.
         -- To find a missing child, identify the parent's obstacles: ask what would stop it, rather than what would achieve it.
         -- A leaf is a requirement (something we do), an expectation (something expected of someone or something else: the user, CI, another team, an upstream library, existing behaviour) or a domain property (a plain fact relied on). An expectation never reads as a requirement: it sits in the tree looking like work, and nothing happens until someone notices it was never assigned.
-        -- A gap is an obstacle and invalidates everything above it: surface it. Close it by a deliberate choice of resolution tactic, never by reflexively adding a task: goal substitution, agent substitution, obstacle prevention, obstacle reduction, goal restoration, obstacle mitigation, goal weakening or obstacle tolerance. Goal weakening and obstacle tolerance leave no trace in the tree, so record each in Out of scope or Alternative approaches.
+        -- A gap is an obstacle and invalidates everything above it: surface it. Close it by a deliberate choice of resolution tactic, never by reflexively adding a task: goal substitution, agent substitution, obstacle prevention, obstacle reduction, goal restoration, obstacle mitigation, goal weakening or obstacle tolerance. Goal weakening and obstacle tolerance leave no trace in the tree, so record each in Non-Goals or Rejected Ideas.
         -- Only an explicit yes is the go: a neutral acknowledgement is not one. Record it as a decision.
 }
 
@@ -178,7 +178,7 @@ rule TakeDart {
 
     @guidance
         -- Darts run in parallel with each other and with a drive.
-        -- Brief the dart agent with the card as its whole brief: the goal, invariants and out of scope, the sub-goals already found, the decisions in force and the record's `principle:` entries, plus the branch to start from and its head — or point it at where the card's work is recorded, to read and never write.
+        -- Brief the dart agent with the card as its whole brief: the goal, invariants and Non-Goals, the sub-goals already found, the decisions in force and the record's `principle:` entries, plus the branch to start from and its head — or point it at where the card's work is recorded, to read and never write.
         -- Never ask for a green suite, the definition of done or proof of the end-to-end.
         -- Spawn it in an isolated worktree, in the background so it can message you. Use the host's worktree isolation where it has one; otherwise create the linked worktree before spawning and brief the agent with its path. The host's worktree root — `.claude/worktrees/` in Claude Code — must be ignored by git; add it to `$(git rev-parse --git-common-dir)/info/exclude` where it isn't, as `.git` is a file in a linked worktree.
         -- Every dart starts fresh from the feature branch's head, else the base.
@@ -722,6 +722,7 @@ rule Fail {
     ensures:
 
     @guidance
+        -- Other signs of failure: the same failure twice, a fix reaching past the sub-goal, a test you'd have to weaken, the code not being what the route assumed.
         -- `git reset --hard` to the recorded head; the sub-goal is readied again once its re-split's tidies are committed, or superseded by the sub-goals that replace it.
         -- Break it down again per Tidy First?'s 'Getting Untangled' — by default discard the drive and redo it tidying first, with what it taught; dart, from where the work is and with what the drive taught, where the route is what's unknown; take it to the user where a decision is, recording it as an open question in secondary.
 }

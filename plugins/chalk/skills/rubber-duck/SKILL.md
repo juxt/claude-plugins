@@ -74,7 +74,7 @@ Success: at the end, every decision, constraint, question and idea the conversat
 
 - **The record is organised by area, not by when things were said.**
 
-- **Out of scope is a section, not a deletion.**
+- **Non-Goals is a section, not a deletion.**
 
 ## 5. Each reply says what changed
 

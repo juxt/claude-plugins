@@ -24,7 +24,7 @@ This skill owns the issue description — drafting it, filing the issue, and cor
   They are **matching, not reading**: an error string, a version or a triggering condition either matches theirs or it doesn't.
 
 - **Reader 3 arrives after it closed**, to find out why.
-  A description that only parses alongside the comments has failed them, and so has an Open question nobody deleted.
+  A description that only parses alongside the comments has failed them, and so has an Open Issue nobody deleted.
 
 ## Which path
 
@@ -93,7 +93,7 @@ Otherwise state the behaviour you want to be true — "the replica log should el
 ## Writing a bug
 
 An investigation log: it converges on a fact, and until it gets there its central claim is a guess.
-**tl;dr → Symptoms → Current state → Root cause / Analysis → Out of scope → Alternative approaches → Open questions**
+**tl;dr → Symptoms → Current state → Root cause / Analysis → Non-Goals → Rejected Ideas → Open Issues**
 
 Each section's content is in the palette, and not every bug needs every section — but where a section appears, this is its position.
 
@@ -104,17 +104,17 @@ Each section's content is in the palette, and not every bug needs every section 
 ## Writing a feature
 
 A design brief: it converges on a choice, and its job is to **constrain** that choice rather than to make it.
-**tl;dr → Problem → Properties of a good solution → Prior art → Potential approach → Out of scope → Alternative approaches → Open questions**
+**tl;dr → Motivation → Properties of a good solution → Prior art → Potential approach → Non-Goals → Rejected Ideas → Open Issues**
 
 Each section's content is in the palette, and not every feature needs every section — but where a section appears, this is its position.
 
 - **The solution-shaped sections MUST NOT appear unless the session genuinely worked the implementation.**
-  Properties of a good solution, Prior art, Potential approach, Alternative approaches.
+  Properties of a good solution, Prior art, Potential approach, Rejected Ideas.
   The test is whether you traced the code, weighed approaches, or the user talked a design through — not whether you can think of a fix.
 
   - **Where a fix is obvious but unconsidered, one line under the problem is enough** ("probably wants X").
 
-- **Problem carries a Current state subsection only where today's behaviour bears on the problem** — see the palette.
+- **Motivation carries a Current state subsection only where today's behaviour bears on the problem** — see the palette.
 
 - **Potential approach MUST be a goal tree** (`chalk:goal-tree`), not a task list.
 
@@ -124,7 +124,7 @@ Each section's content is in the palette, and not every feature needs every sect
 
 Shape Up's raw idea (Basecamp): an idea filed for a later conversation to shape into a bug or feature card.
 We depart in one place: Shape Up keeps raw ideas off any shared backlog, and an idea card is filed on the tracker, where that conversation and the shaped card will live.
-**tl;dr → Open questions**
+**tl;dr → Open Issues**
 
 - **The tl;dr holds the why, and the context the idea came from.**
 
@@ -149,9 +149,9 @@ We depart in one place: Shape Up keeps raw ideas off any shared backlog, and an 
 - **Wanting a progress checklist means the granularity is wrong.**
   The github agent refuses to post a body carrying a `## Progress` section or a status line.
 
-### Open questions
+### Open Issues
 
-**What the session left unanswered goes in Open questions**, one entry each — what each carries, and when it is deleted, is the palette's.
+**What the session left unanswered goes in Open Issues**, one entry each — what each carries, and when it is deleted, is the palette's.
 
 ### Correcting the description
 
@@ -178,7 +178,7 @@ The description is the source of truth, so it MUST be corrected as the facts cha
 
 - **Tell it when the body is an idea card.**
 
-- Where the user can't be asked now, a question only they can answer goes into Open questions, marked for them.
+- Where the user can't be asked now, a question only they can answer goes into Open Issues, marked for them.
 
 ### Filing it
 

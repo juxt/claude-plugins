@@ -36,7 +36,7 @@ use "./common.allium" as c
 -- The branch reads as though each commit was right first time: an amended commit's message describes its final shape, and the journey stays in the session's record.
 -- Obviously no bugs, not no obvious bugs (Hoare): a human reviewing the change in isolation can see it has none; a change that fails wants a tidy under it first, or is two sub-goals.
 -- Simple, not easy (Hickey, Simple Made Easy): un-braid concerns, and derive rather than duplicate state; a reviewer can confirm each concern on its own.
--- Complexity the problem doesn't impose has to earn its place, and the commit says what it buys (Moseley & Marks, Out of the Tar Pit). Make illegal states unrepresentable (Minsky): a field guarded at every use wants a type, not another check.
+-- Complexity the problem doesn't impose has to earn its place, and the commit says what it buys (Moseley & Marks, Out of the Tar Pit). Make illegal states unrepresentable (Minsky): a field guarded at every use wants a type, not another check. No generality the sub-goal didn't ask for (XP's YAGNI).
 -- A test weakened or disabled to get past it is a broken invariant: report it, don't commit it. Set work aside as a WIP commit, never `git stash`, which is shared across worktrees.
 
 rule StartWriting {

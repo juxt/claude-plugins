@@ -16,6 +16,7 @@ Hopefully you're closer! If not, you adapt your path — you might even backtrac
 
 1. **Dart** to an end-to-end as quickly as possible.
    A cheap sub-agent reaches the goal ignoring the project's usual rules, the way the dart ignores the walls; its code never lands.
+   A dart is a throwaway Reference Implementation, in PEP's sense, that informs the spec before the drives build it.
 2. **Drive**: use what the dart found to commit atomic, comprehensible, correct, compliant changes.
    A drive obeys the walls — the project's coding standards, tests and review — and each change it commits is a real step along the route.
 3. **Go to 1** from wherever the work has got to.

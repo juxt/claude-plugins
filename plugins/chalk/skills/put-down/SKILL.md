@@ -28,7 +28,7 @@ It writes the issue up; it neither pushes a branch nor rewrites one.
 
 ## 1. Ensure the description is correct and up-to-date.
 
-**Through `chalk:issue`'s own path: Correcting the description, Open questions, then Weed the draft.**
+**Through `chalk:issue`'s own path: Correcting the description, Open Issues, then Weed the draft.**
 Put-down adds no second shape for the description.
 
 - **Every open note goes in, IDs unchanged**, whatever types the session holds.

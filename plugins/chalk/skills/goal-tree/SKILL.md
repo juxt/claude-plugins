@@ -50,7 +50,7 @@ So it is an annotation on the node, not a child of it, and so is an assumption t
 - **A leaf declares its kind where that isn't obvious** — requirement (something we do), expectation (something expected of someone or something else) or domain property (a plain fact relied on) — so an expectation never reads as work.
   `assumption:` marks a leaf as unverified; the kind is the separate question of who is on the hook.
 
-- **Goal weakening and obstacle tolerance leave no trace in the tree**, so what was cut or accepted is recorded in **Out of scope** or **Alternative approaches**.
+- **Goal weakening and obstacle tolerance leave no trace in the tree**, so what was cut or accepted is recorded in **Non-Goals** or **Rejected Ideas**.
 
 ## In an issue description
 

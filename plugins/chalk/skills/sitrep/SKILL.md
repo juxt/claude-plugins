@@ -84,7 +84,7 @@ Where an item blocks something in flight, say which.
   Where it turns out to be the only place something is written down, that's the finding — say so.
 
 - **Offer to write an Open item up where it would outlive the session.**
-  An unresolved `Q` goes to the **Open questions** section of whichever artefact owns it — the issue for the problem or the direction, the PR for the change that landed — via `chalk:issue` or `chalk:pr`. Offer, don't do it unasked: a sitrep is a read.
+  An unresolved `Q` goes to the **Open Issues** section of whichever artefact owns it — the issue for the problem or the direction, the PR for the change that landed — via `chalk:issue` or `chalk:pr`. Offer, don't do it unasked: a sitrep is a read.
 
 ## Cut hard
 

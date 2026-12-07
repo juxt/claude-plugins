@@ -36,15 +36,15 @@ This skill owns the PR description.
   Reference it at the top: `Resolves #N` where merging it finishes the issue, `Part of #N` where the issue stays open afterwards.
   **Its own typed IDs continue the issue's numbering**, and it cites the issue's as `#N D3`.
 
-  tl;dr → Situation → What changes → Usage / migration → Evidence → Out of scope → Alternative approaches → Open questions
+  tl;dr → Situation → What changes → Backwards Compatibility → Evidence → Non-Goals → Rejected Ideas → Open Issues
 
 - **Standalone** — the palette's `standalone PR` mode: there is no issue, so this description carries the problem itself.
   **The first line MUST state what and why** — the line that would have been a reference has to do the issue's opening job instead.
   A *why now* belongs there only where the session has one; you MUST NOT invent one.
 
-  - **fixing a bug** — **tl;dr → Situation → Symptoms → Root cause → What changes → Usage / migration → Evidence → Alternative approaches (optional) → Open questions**
+  - **fixing a bug** — **tl;dr → Situation → Symptoms → Root cause → What changes → Backwards Compatibility → Evidence → Rejected Ideas (optional) → Open Issues**
 
-  - **adding a feature** — **tl;dr → Situation → Problem → What changes → Usage / migration → Evidence → Out of scope → Alternative approaches → Open questions**
+  - **adding a feature** — **tl;dr → Situation → Motivation → What changes → Backwards Compatibility → Evidence → Non-Goals → Rejected Ideas → Open Issues**
 
 Each section's content is in the palette, and not every change needs every section — but where a section appears, this is its position.
 
@@ -92,7 +92,7 @@ Load, via the Skill tool:
 **Before you draft the description, correct the linked issue** wherever the work contradicted something it asserted.
 
 
-**Where the work answers one of the issue's open questions, move the answer onto the issue**, through `chalk:issue`, per the palette's Open questions; the description cites the issue rather than answering it in a section of its own.
+**Where the work answers one of the issue's Open Issues, move the answer onto the issue**, through `chalk:issue`, per the palette's Open Issues; the description cites the issue rather than answering it in a section of its own.
 
 ## Draft the title
 
@@ -148,7 +148,7 @@ The caller — the harness running the work or, in a session without one, the ma
 - The agent assigns the current user by default. Tell it to skip assignment only if the user has asked you to.
 
 **A blocking question on the PR is put to the user where they can be asked, and settled before it opens.**
-Where they can't be asked now, it goes into Open questions, marked for them.
+Where they can't be asked now, it goes into Open Issues, marked for them.
 
 ## Correcting the description
 

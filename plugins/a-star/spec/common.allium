@@ -13,7 +13,7 @@ entity Plan {
     finish: Finish when output = implementation
 
     @guidance
-        -- A card is ready once its goal, constraints and out-of-scope are agreed with the user and no open question bears on it.
+        -- A card is ready once its goal, constraints and Non-Goals are agreed with the user and no open question bears on it.
         -- Its goal is what it is for, and changes only with the user; its target is what its branch is to contain, and changes as darts and drives teach, without asking.
 }
 
