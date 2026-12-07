@@ -62,8 +62,6 @@ Requires the `gh` CLI to be installed and authenticated (`gh auth login`).
 
 - `/chalk:explicate <area> [focus or since-point]` — unfold an area of the code: how it works now, the decisions behind it and their consequences, then follow-ups as a depth-first walk
 
-- `/chalk:rubber-duck [topic]` — talk a design through in whatever order it comes: decisions, constraints, questions and ideas kept under stable IDs, and turned into whatever the user picks at the end
-
 ## Components
 
 Each skill and agent says what it is for in its own description.
