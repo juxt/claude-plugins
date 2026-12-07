@@ -115,6 +115,19 @@ You MUST load these skills first:
   "the blank line after a subject depends on the renderer", not "fix the blank line rule".
   The subject is the body's tl;dr, and a claim can be checked against the diff for truth where an imperative can only be obeyed. It is also what makes a subject quotable in place of a SHA, per `chalk:voice`.
 
+- **A subject is as long as its reader needs to discard or accept the commit, and no longer** — Quantity, per `chalk:voice`; there is no fixed character limit.
+  "tidy(metadata): a temporal vector's epoch-seconds double is a metaDouble extension in xtdb.metadata, not a member of the vector class" becomes "tidy(metadata): temporal epoch-seconds leave the vector classes"; "refactor(join): a join's pushdown bloom adds positions hashed over the whole build column, not per build row" becomes "refactor(join): pushdown bloom hashes each build column once".
+
+  - **The claim doesn't repeat the scope.**
+
+  - **Articles go.**
+
+  - **"Not X" stays only where X is what the reader would assume.**
+
+  - **A list goes to the body.**
+
+  - **The claim is stated at the module's level of abstraction**, not the mechanism's.
+
 - **Lowercase after the colon, and no full stop.**
 
 - **A breaking change MUST carry a `BREAKING CHANGE:` footer** naming what stops working and what to do instead.

@@ -1,6 +1,6 @@
 ---
 name: voice
-description: Shared Chalk writing voice — the audience for Chalk artefacts, the specification register, the mindmap structure that two propositions in a relation MUST take (Minto's pyramid, with argument diagramming's linked, convergent and conductive grounds), the layout rules, the chat reply register, and the model taxonomy a design, or a model diff, is stated in. The chalk:issue, chalk:commit, chalk:pr and chalk:sitrep skills load this before drafting any prose, and the weed-pr, weed-commits, weed-issue and weed-prose agents load it to review one.
+description: Shared Chalk writing voice — the audience for Chalk artefacts, the register (Grice's cooperative principle and its four maxims), the mindmap structure that two propositions in a relation MUST take (Minto's pyramid, with argument diagramming's linked, convergent and conductive grounds, and Goldratt's Categories of Legitimate Reservation testing each causal link), the layout rules, chat replies and the stand-up that closes a working turn, and the model taxonomy a design, or a model diff, is stated in. The chalk:issue, chalk:commit, chalk:pr, chalk:sitrep and chalk:explicate skills load this before drafting any prose, and the weed-pr, weed-commits, weed-issue and weed-prose agents load it to review one.
 ---
 
 # Chalk Voice — Writing Principles
@@ -30,17 +30,24 @@ Your overriding success metric is whether the reader reaches that aim — the kn
 
 ## The register
 
-### Every sentence serves the reader, not you
+**The register is Grice's cooperative principle, from "Logic and Conversation" (1975): each contribution is what the reader's aim requires, where it occurs.**
+Its four maxims bind every sentence, measured against the reader the Audience questions settle:
 
-- **You MUST NOT write to impress anyone.**
-  No flourishes, no alternatives no reasonable reader would take, no caveats that change nothing.
+- **Quantity — as informative as the reader needs, and no more.**
+
+- **Quality — only what you believe true and have evidence for.**
+
+- **Relation — only what bears on the reader's aim.**
+
+- **Manner — clear, unambiguous, brief and orderly.**
+
+**A rule in this skill MUST go beyond a maxim**: one that only restates a maxim is deleted, as the maxim already binds.
+
+### Every sentence serves the reader, not you
 
 - **You MUST NOT write to persuade anyone.**
   State the capability and let the reader draw the conclusion.
   **The test is deletion**: cover the evaluative words, or a clause; where what remains says the same thing about the system, what you covered was doing persuasion, or was about the writing.
-
-- **You MUST NOT write to flatter the reader.**
-  The reader knows an AI wrote it, so it decreases trust.
 
 - **You MUST NOT defend a decision the reader has not questioned.**
   They assume what you did was chosen intentionally and with care — Chesterton's fence — and they grant that before reading a word of justification.
@@ -59,18 +66,6 @@ Your overriding success metric is whether the reader reaches that aim — the kn
 
   - **What goes there instead is a consequence, or nothing.**
 
-- **You MUST NOT use filler in a heading or a lead-in.**
-  Every sentence carries a fact, a constraint or a decision; none exists to convey that a person is delivering it.
-  **Four shapes**: an opening reaction line, a sign-off offer, an aside carrying attitude rather than a fact, a frame wrapped around a claim instead of the claim.
-
-- **You MUST NOT apologise for a mistake; state the correction.**
-  The reader needs what was wrong and what holds now, and an apology carries neither.
-
-- **You MUST NOT restate a correction the reader has already accepted.**
-
-- **You MUST prioritise what the reader needs over what you did.**
-  The two diverge most sharply in summaries: a summary of the *work* reads as a session changelog, where a summary for the *reader* states what is true now and what it means for them.
-
 - **An artefact recording a change MUST name the fact that was true and is no longer** — a commit body, a PR's What changes.
   It is stated objectively, never as a belief attributed to the reader: "the watermark wasn't being replicated", not "you believed the watermark was replicated".
 
@@ -79,11 +74,10 @@ Your overriding success metric is whether the reader reaches that aim — the kn
   - **Self-ranking** — "the key change here", "importantly", "notably", "crucially", "it's worth noting", "the single most", "critically".
   - **Diligence advertising** — "checked carefully", "thoroughly reviewed", "thoroughly verified", "I verified that", "as expected".
   - **Shape narration** — "what follows is", "this section exists to", "in this PR we will".
+  - **Filler** — an opening reaction line, a sign-off offer, an aside carrying attitude rather than a fact, a frame wrapped around a claim instead of the claim.
+  - **Apology** — "sorry", "my mistake", "you're right, I"; state the correction instead.
 
 ### The reader's context is the artefact plus what a senior engineer on this project knows
-
-- **You SHOULD NOT include anything obvious to that reader.**
-  Cut what's obvious to that reader — what any reasonable senior developer on the project would know, and any option none of them would consider.
 
 - **You MUST NOT assume the reader has any of your session's context.**
   A sentence that only parses if you know which files were touched, which commit came before, or what was said in chat is a sentence the audience can't use.
@@ -92,15 +86,12 @@ Your overriding success metric is whether the reader reaches that aim — the kn
   - **Whether a draft leaves something out is not the drafter's to judge.**
     That judgement is made by the context that just built the artefact, and it always comes back confident: "I can reconstruct it" and "it's self-evident" are the answers that need checking, by asking or by a cold reader.
 
-### Word choice costs the reader a re-read
+### A precise term beats a plain one
 
 - **You SHOULD use technically precise terms rather than a restricted vocabulary.**
   "Sufficient" and "necessary" each carry an exact meaning that a paraphrase spends a clause on and still blurs.
 
   - **A design is described in the model taxonomy** — objects, their roles, the state each owns, lifetimes, and who waits on whom, per [references/models.md](references/models.md).
-
-- **You SHOULD use one term for one concept throughout an artefact.**
-  Synonym variation costs the reader a re-check every time they have to ask whether you meant something different.
 
 ## Two propositions in a relation MUST take one of two forms
 
@@ -122,7 +113,7 @@ A sequence of events, a multi-step rationale, a set of conditions, a race betwee
 
 ### The tree
 
-**A mindmap is the pyramid of Minto's *The Pyramid Principle*, its grounds combining as argument diagramming says they do.**
+**A mindmap is the pyramid of Minto's *The Pyramid Principle*, its grounds combining as argument diagramming says they do, and each causal link holding under Goldratt's Categories of Legitimate Reservation.**
 Minto gives the shape: a governing thought at the top, and every node a summary of the group below it, raising the question that group answers.
 Argument diagramming gives how grounds combine: linked and convergent support (Freeman, Walton), and the conductive argument (Wellman, Govier).
 The rules below follow from one model of the reader, and name the rule each takes from these; the rest are chalk's own.
@@ -160,9 +151,10 @@ Every node they read is context they hold while reading the next, their capacity
 
   - **An elaboration MUST NOT carry a proposition its subject does not reach.**
     That is decision 2 turned into a trap: the reader takes the subject, skips the body as invited, and never learns what was under it.
-    Prose that is *not* a separate proposition may stay, and may run, in an artefact — the subject has already let them skip it, so length below a subject costs far less than a proposition they never saw.
-    **In chat that licence lapses**, per *Chat replies* below.
-    **What sits there**: the mechanism, an example, a measurement, a contrast, the same claim in other terms, the context the subject assumes, and what is at stake in it.
+
+  - **An elaboration is the exception, in an artefact as in chat: it goes only under a subject its reader can't decide without it**, sized by what that reader can't supply — Quantity.
+    Chat and artefacts differ only in what the reader already holds: the user in a session holds what it established, and an artefact's reader holds the artefact and the project.
+    **What sits there**: the mechanism, an example, a measurement, the context the subject assumes, and what is at stake in it.
     **The stake is a consequence the reader bears, and is not a clause saying the subject matters** — that one is banned above, and survives its own deletion.
 
     - **A deduction MUST NOT be prose, inside an elaboration or anywhere else.**
@@ -237,6 +229,30 @@ Every node they read is context they hold while reading the next, their capacity
 - **Siblings are read in order, and dependency fixes it.**
   A proposition that depends on an earlier sibling MUST come after it; strength, frequency or severity — Minto's order of degree — only break ties among siblings that do not depend on each other.
 
+### Each causal link survives the reservations
+
+**Every link where one claim is offered as the cause of another — a ground to its parent, premises to their consequent, each `→` — MUST survive Goldratt's Categories of Legitimate Reservation**, from his Thinking Processes.
+Argument diagramming says how a set of grounds combines; the reservations say whether each link in it holds, and a link that fails one is a gap whatever structure it sits in.
+
+- **Clarity — the reader can say what the cause, the effect and the link between them claim.**
+
+- **Entity existence — the cause and the effect are each true.**
+
+- **Causality existence — the cause produces the effect, rather than standing beside it.**
+
+- **Cause insufficiency — the cause produces the effect alone, or the set names what it needs alongside.**
+  The missing cause is a linked sibling, and a linked set without it is incomplete.
+
+- **Additional cause — no unnamed cause would produce the same effect.**
+  Where one would, the argument names it and says why it isn't the one acting.
+
+- **Predicted effect existence — the cause's other effects are there to be seen.**
+  An effect the cause would produce that is absent, or contradicted, refutes the cause.
+
+- **Cause-effect reversal — the effect does not produce the cause.**
+
+- **Tautology — the cause has evidence other than the effect it explains.**
+
 ### The walkthrough
 
 **A walkthrough — of a mechanism, an algorithm, a worked example — is a mindmap whose siblings are successors.**
@@ -269,8 +285,6 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
   - **Plan files and conversation output are covered as well as published artefacts** — a plan is discussed before the go, and a reply is discussed in the next turn.
 
-  - **In chat, a subject whose elaboration was cut is discussable**: its ID is the handle the user asks for depth by, per *Chat replies* below.
-
   - **A reply with nothing discussable carries none** — a plain answer, a confirmation, a report of what ran.
 
   - **A published ID MUST be stable.**
@@ -300,10 +314,15 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
 - **You MUST give the subject its own line**, with any elaboration indented to line up under its first character — two spaces under a top-level bullet, four under a nested one, etc.
 
-  - **You MUST bold the subject's claim**, which on a subject that is nothing but its claim is the whole line.
-    The bold is what separates a subject from the elaboration directly below it, where no blank line falls between the two.
-    It is not a terser skim layer inside the subject: a claim chopped into load-bearing fragments stops reading as a claim, and the skim path is the subject lines themselves.
-    What stays unbolded is a trailing qualifier that is not part of the claim — ", prefixing the subject line", ", per `chalk:voice`".
+  - **You MUST bold a subject's claim where an elaboration sits below it, and only there.**
+    The bold is what lets the eye find the subject past the prose directly below it, where no blank line falls between the two.
+    It follows Butterick's *Practical Typography* on emphasis: use as little as possible, as where everything is bold, nothing is.
+    A leaf has nothing to find the subject past, so it stays plain, whether its siblings are leaves or not.
+
+    - **The bold covers the whole claim, never fragments inside it.**
+      A claim chopped into load-bearing fragments stops reading as a claim, and the skim path is the subject lines themselves.
+
+    - **A trailing qualifier that is not part of the claim stays unbolded** — ", prefixing the subject line", ", per `chalk:voice`".
 
   - **On a paragraph-per-line destination the break after the subject is the one exception to the line format.**
     Each paragraph of the elaboration stays on one line, however long it runs.
@@ -312,16 +331,8 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
 **A chat reply is subjects-first, and the user asks for depth by reference.**
 It is the *bottom line up front* of military writing, applied to every node, with depth left to *progressive disclosure*, from interaction design: shown on request, not in advance.
-The reader holds the session, so most of what an elaboration gives a cold reader is already theirs; the tree and its rules are unchanged.
-
-- **Each subject is skippable or agreeable without an elaboration**, so the reply is complete as its subject lines alone.
-
-- **An elaboration in chat is the exception**: it goes only under a subject that can't be decided without it.
-  It is cut to what the user doesn't already hold — what they said, what the session established and what the subject restates all go.
 
 - **A subject whose elaboration was cut carries a typed ID**, so the user can ask "say more on D2" and get the depth where they want it.
-
-- **A reply of one fact needs no tree**; where two propositions stand in a relation, the mindmap rule holds however short the reply.
 
 ## The hourglass
 
@@ -361,8 +372,14 @@ The reader holds the session, so most of what an elaboration gives a cold reader
 - **It summarises the artefact for its reader, not the session for its author**, and MUST be readable by someone who did not see the session, the branch or the prior state.
   Provenance goes down into the body, where whoever wants it will find it.
 
-- **A chat reply carries one only where it saves a read** — a reply to an investigation, a long walkthrough or the like, whose subjects the user would otherwise scroll back through.
-  A reply to a single question carries none: it is short enough to be its own summary, and a tl;dr repeating it is a second read.
+- **In chat, the tl;dr is a stand-up — done, next, blocked on you — and closes a turn that did work or leaves something open.**
+  It is the daily stand-up's three questions, departing from it in two places: it goes at the bottom, per the placement below, and its blockers carry typed IDs, so the user can answer them by reference.
+  A turn that only answers a question gets no closer.
+
+  - **Only a blocker is up for reply, so only a blocker carries an ID**: a Q, or an F where it is a fork with options.
+    Done and next carry none, as Done is not up for reply in `chalk:sitrep`.
+
+  - **A part with nothing in it is left out.**
 
 - **It opens the artefact by default, and takes no heading there.**
   The body starts with the summary sentence, then the mindmap, then the first real section.

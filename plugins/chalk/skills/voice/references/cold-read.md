@@ -59,7 +59,18 @@ The draft opens one or two levels above the work, per `chalk:voice`'s hourglass,
 **You cut whole sentences from the draft file, and report each cut**: deletion only, never adding a sentence or rewording one.
 A commit message isn't a file you hold, so its cuts are reported for the caller to apply by rewording.
 
-**Cut a sentence on `chalk:voice`'s register rules**, and on the strings it lists as betraying them; a match is grounds to cut the sentence, not the phrase.
+**Apply Grice's maxims, from `chalk:voice`'s register, each by the means a cold reader has:**
+
+- **Quantity — cut a sentence that says again what its node's subject line, another sentence, a link or a diff you were given already says, and report what the draft leaves out as a gap question.**
+  What is obvious to a senior engineer on the project is not yours to judge: that takes project knowledge you don't hold.
+
+- **Quality — a claim with nothing behind it is a question.**
+
+- **Relation — cut a sentence that bears on no reader's aim.**
+
+- **Manner — an ambiguous or disordered passage is a question.**
+
+**Cut a sentence on `chalk:voice`'s other register rules**, and on the strings it lists as betraying them; a match is grounds to cut the sentence, not the phrase.
 Your agent file adds the cuts its draft's readers call for.
 
 ### Run the two halves in order
@@ -87,9 +98,16 @@ The drafter built the tree holding what they knew, so a node can look sound to t
 
   - **An elaboration carrying a proposition of its own is a gap**: the reader who agreed with the subject skipped it, and never met it.
 
+  - **An elaboration under a subject the reader could decide without it is cut**, per `chalk:voice`'s elaboration rule.
+
+  - **A causal link failing one of `chalk:voice`'s Categories of Legitimate Reservation is a gap**, named by the reservation it fails.
+
   - **A deduction in prose is a gap**, inside an elaboration as much as anywhere.
     A run of "so", "because", "therefore" or "which means" across clauses, or reasoning carried in table cells — "p2's A@3 precedes it, so p2 moves up" — belongs as consequent children or an `A → B → C` chain.
     A table of data is not reasoning, and stays unrestricted.
+
+  - **A list of propositions in prose is a gap**: a run of claims joined by semicolons or commas, in an elaboration or a paragraph, is a conjunction, which `chalk:voice` makes a mindmap.
+    The test is whether each item could be agreed or disputed alone; a list of noun phrases inside one claim, or the mechanism or example developing one, is not one.
 
   - **Children that are only related to their parent**, rather than grounding, narrowing or excepting it, are a gap, as is a sibling set whose relation the parent leaves unclear.
 

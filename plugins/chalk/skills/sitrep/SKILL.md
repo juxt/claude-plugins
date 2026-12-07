@@ -78,12 +78,12 @@ Where an item blocks something in flight, say which.
 
 **Per `chalk:voice`'s placement for chat: at the bottom, under a `tl;dr` heading.**
 
-- **A sitrep always carries one**: it reports a whole session the user would otherwise scroll back through, the case where `chalk:voice` lets a chat reply carry a tl;dr.
+- **A sitrep always carries one, as `chalk:voice`'s stand-up**: it reports work done and what is still open.
 
 - **Readable cold still binds, though chat otherwise cuts what the user already holds.**
   Someone who did not see the session should get where the work stands and what it is waiting on.
 
-- **Where there is an obvious next move, it is the last bullet.**
+- **Where there is an obvious next move, it is the stand-up's next.**
   Where there isn't, don't invent one.
 
 ## When the work has an issue or an open PR

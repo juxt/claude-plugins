@@ -149,7 +149,7 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
     `chalk:issue`'s reader 2 is matching their failure against this section rather than reading it, so this is the one section written for search.
 
   - **Neither of `chalk:voice`'s defaults applies here.**
-    `chalk:voice`'s cut-what's-obvious rule does not license paraphrasing an error message, and the mindmap default does not license turning a trace into prose.
+    `chalk:voice`'s Quantity maxim does not license paraphrasing an error message, and the mindmap default does not license turning a trace into prose.
 
 - **Root cause / Analysis**
   The mechanism, grounded in evidence, and **marked speculative until confirmed**.
@@ -237,7 +237,7 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
 
   - **A wrong expectation is the one that gets acted on** — someone builds on a behaviour that isn't there, or re-opens a decision that was never made.
 
-  - **The test is `chalk:voice`'s cut-what's-obvious rule (*The reader's context*) run in the other direction**: cut what a reasonable senior engineer already knows, and *keep* what they would reasonably get wrong.
+  - **The test is `chalk:voice`'s Quantity maxim run in the other direction**: cut what a reasonable senior engineer already knows, and *keep* what they would reasonably get wrong.
     An exclusion nobody would have expected here isn't out of scope, it is just absent.
 
   - **Give each entry its reason**, and the issue or PR that picks it up where one exists.

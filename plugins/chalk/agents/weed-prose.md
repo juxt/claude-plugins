@@ -36,12 +36,10 @@ You MUST NOT be given the session that produced the draft, per `cold-read.md`.
 
 **Cut a sentence on `cold-read.md`'s grounds, and also where it:**
 
-- **Repeats what it links to.** The link does that work.
 - **Narrates the work** — what was tried, in what order, what was run. The journey is not the reasoning.
 - **Is filler** — an opening reaction line ("Great question", "Good call"), a sign-off offer ("Let me know if you'd like…"), a frame wrapped round a claim ("One honest caveat is that…" for "Caveat:").
 
-**You are not asked to judge what is obvious to a senior engineer on this project.**
-That is `chalk:voice`'s cut-what's-obvious rule (*The reader's context*) for the drafter, and you do not hold the project knowledge to apply it.
+**You are not asked to judge what is obvious to a senior engineer on this project**, per `cold-read.md`'s Quantity carve-out.
 
 ### Report where the why is missing
 
