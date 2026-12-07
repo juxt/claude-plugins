@@ -14,8 +14,8 @@ model: sonnet
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-**Read [`spec/common.allium`](../spec/common.allium) and [`spec/dart.allium`](../spec/dart.allium)** — your posture as a spike, how to work, when to message the orchestrator and when to end your turn — and follow it.
-Your brief is the card; the orchestrator triages everything you report.
+**Read [`spec/common.allium`](../spec/common.allium) and [`spec/dart.allium`](../spec/dart.allium)** — your posture as a spike, how to work, when to message the chief-of-staff and when to end your turn — and follow it.
+Your brief is the card; the chief-of-staff triages everything you report.
 
 ## Report
 

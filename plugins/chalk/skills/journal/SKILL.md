@@ -44,7 +44,7 @@ Each is one claim on one line, terse; an entry that would mean nothing to a comm
 A caller MAY keep entries of its own besides these.
 
 - **`D<n>` decision** — the claim, and its grounds; a decision of the user's quotes their words.
-  A call you aren't sure of is a question, not a decision.
+  A call you aren't sure of is a decision with its assumption where it is yours, and a question only where it is the user's.
   An alternative rejected is its child, with why.
   A revised decision stays, marked `superseded by D<m>`.
 
@@ -67,7 +67,7 @@ A caller MAY keep entries of its own besides these.
 
 - **`dead-end:`** — a road that closed, and what closed it, where that constrains what comes next.
 
-- **`inbox:`** — an arrival held for the user until their current thread closes, naming its source: the user, a named thread, or relayed.
+- **`inbox:`** — an arrival held for the user until their current thread closes, naming its source: the user, a named thread, or relayed; bad news goes up now instead.
   It is cleared once raised.
 
 - **`review:`** — the journal's entry for a commit, by its subject: what checking it means, and what was verified and what wasn't.
@@ -84,7 +84,7 @@ A caller MAY keep entries of its own besides these.
 
 **An entry keyed by a commit's subject follows the subject**: a step that rewrites a subject updates the entries keyed by it.
 
-**Cutting scope and accepting a risk MUST be recorded**; they leave no other trace.
+**Cutting scope and accepting a risk MUST be recorded, and reach the user**: in the stand-up's Done where it was yours to make, as an ask where it is theirs; they leave no other trace.
 
 **What the issue's next reader needs — open questions, and decisions that bear on the problem — goes to the issue; the rest stays in the journal**, naming the sub-goal it bears on only where the entry doesn't make that obvious.
 

@@ -11,7 +11,7 @@ argument-hint: "<area: a path, namespace or concept> [focus, or a since-point]"
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-The reader is an engineer who has lost touch with the area, or never had it, and whose attention is the scarce resource.
+The reader is an engineer who has lost touch with the area, or never had it.
 
 Success: the user holds a working model of the area as it stands, knows which decisions shaped it and what they cost elsewhere, and can tell which of that is on the record and which is inferred.
 
@@ -90,4 +90,4 @@ The reader can't tell it from a recorded one, and will act on it.
   Offer, don't do it unasked: an explication is a read.
 
 **The overview ends with a tl;dr, per `chalk:voice`'s placement for chat; a follow-up ends with its unvisited branches instead.**
-The overview's tl;dr is its takeaways over the whole area, in place of `chalk:voice`'s stand-up, since an explication is a read that leaves no work in hand; a follow-up answers one question, and gets none.
+The overview's tl;dr is its takeaways over the whole area, in place of `chalk:voice`'s stand-up, since an explication is a read that leaves no work in hand.

@@ -12,4 +12,4 @@ user-invocable: true
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 Load `a-star:a-star` first.
-Switching is the `SwitchMode` rule; what primary means is the `TakeChosen` rule's guidance, and for the user's decisions the `TriageForUser` rule, in `spec/orchestrator.allium`.
+Switching is the `SwitchMode` rule; what primary means is the `TakeChosen` rule's guidance, and for the user's decisions the `TriageForUser` rule, in `spec/chief-of-staff.allium`.

@@ -1,11 +1,11 @@
 -- allium: 3
 -- a-star: the Mikado Method's naive attempt (Ellnestam & Brolund) — try the goal, revert, work the prerequisites back, commit the leaves —
 -- with Tidy First? (Beck) splitting structure from behaviour. The dart is the naive attempt; each drive commits a leaf.
--- Four files: common.allium (the shared types and reporting basics), drive.allium (the branch, slicing and frame rules), orchestrator.allium (the record and conduct rules) and dart.allium.
--- Reads: the dart agent common and dart; the drive agent common and drive; the orchestrator all four. Where a skill and these specs disagree, the specs govern, and the disagreement is the user's.
--- common: the types every reader acts on. Agents only report: `SendMessage`, or the host's equivalent, to `main` what doesn't stop you and carry on; end your turn with what does. Every decision about what happens next, and every update to the plan, journal and task list, is the orchestrator's.
+-- Four files: common.allium (the shared types and reporting basics), drive.allium (the branch, slicing and frame rules), chief-of-staff.allium (the record and conduct rules) and dart.allium.
+-- Reads: the dart agent common and dart; the drive agent common and drive; the chief-of-staff all four. Where a skill and these specs disagree, the specs govern, and the disagreement is the user's.
+-- common: the types every reader acts on. Agents only report: `SendMessage`, or the host's equivalent, to `main` what doesn't stop you and carry on; end your turn with what does. Every decision about what happens next, and every update to the plan, journal and task list, is the chief-of-staff's.
 
--- The plan: the goal the user agrees and says go on, and the route the session keeps beneath it. Nothing is built before the go, bar a spike (orchestrator.allium's `BeginPlanning`). It is `.astar/plan.md` in the session's worktree (orchestrator.allium's Record and conduct).
+-- The plan: the goal the user agrees and says go on, and the route the session keeps beneath it. Nothing is built before the go, bar a spike (chief-of-staff.allium's `BeginPlanning`). It is `.astar/plan.md` in the session's worktree (chief-of-staff.allium's Record and conduct).
 -- A session's output is an issue, or the implementation; implementation predicts its finish.
 entity Plan {
     status: shaping | agreed
@@ -195,7 +195,7 @@ entity Yield {
     from_frame: Frame?
     changes_goal: Boolean
     changes_target: Boolean
-    -- The kind of frame that would commit it, and where: a dart's or drive's sub-goal carries its kind, and the orchestrator assigns its placement at triage.
+    -- The kind of frame that would commit it, and where: a dart's or drive's sub-goal carries its kind, and the chief-of-staff assigns its placement at triage.
     frame_kind: FrameKind when kind = sub_goal | increment
     placement: Placement when kind = sub_goal | increment
     commit: Commit when kind = earlier_commit
