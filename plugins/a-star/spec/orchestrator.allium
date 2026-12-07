@@ -54,7 +54,7 @@ rule BeginPlanning {
         -- Load the project's answers to the three choices below, from its skills and agent instructions first; only a choice answered nowhere there becomes a question, and an unanswered one is raised, not defaulted — bar two defaults. What to verify defaults to drive.allium's commit stage, on either branch, where the branch is pushed and the project's CI runs on it; it is raised where it isn't, as nothing would then run the rest of the pipeline before the finish. Branch cleanup defaults to deleting local branches and worktrees whose work has fully landed and offering to delete remote ones; never the checkout the session runs in, nor the branch it has checked out, which are whoever made that checkout's to remove.
         -- The three: for a main-bound tidy's branch, what to verify; for the feature branch, what to verify, whether to push each commit and when a commit is done, which covers every commit on it, tidies that aren't main-bound included; and branch cleanup.
         -- Where a frame is committed, and that a main-bound tidy's branch is pushed and done once CI passes on it, are drive.allium's Placement paragraph, not the project's choices.
-        -- Everything else follows the project's conventions: the tracker's, the base branch, ship/show/ask, the definition of done, coding standards and how a commit is written. The definition of done gates the finish, over the whole branch (CheckDone), never each commit, however the project words it. What goes in a commit is a-star's: one atomic unit of change.
+        -- Everything else follows the project's conventions: the tracker's, the base branch, ship/show/ask, the definition of done, coding standards and how a commit is written. The definition of done gates what reaches the user for review — each commit's handover and the finish (CheckDone) — never a frame's verification, however the project words it. What goes in a commit is a-star's: one atomic unit of change.
 }
 
 -- The go: the user's explicit yes to the agreed goal starts the work. It agrees what the card is for and how they'll know it's done, never the route, which the session keeps from here.
@@ -207,7 +207,7 @@ rule TakeDrive {
         -- Gate the frame's diff from the recorded head before taking its commit: check the `review:` entry the drive agent reported says what checking this commit means apart from the unlanded commits' entries; a tidy that shows a behaviour change, error paths included, is split or retyped; the diff is the brief's sub-goal at its placement; every commit an amend landed in has its message written again through write the commit message, against its final diff; the branch still reads in review units; the callers check holds. A miss inside the frame's scope resumes the agent to fix it; anything else is triaged: a callers-check miss gets the callers check's remedy, and one that completes an earlier unlanded commit becomes an amend of it.
         -- Take its commit, rewriting its place or message where the branch should read otherwise; a changed subject updates the journal entries keyed by it. Push where the project's answer says to, and always push a main-bound frame's tidy branch and wait for CI to pass on it before taking the commit.
         -- Record the sub-goal done and the commit's `review:` entry, against its subject, with what your check added.
-        -- Hand over the branch, its head and what the reviewer has to check; in secondary the handover goes in the session's record and doesn't end the turn. Then you are back to choosing. Merging is the user's; once they have, remove what only served it per the project's branch cleanup.
+        -- Once the project's definition of done holds on the commit — CI's run on the pushed commit standing in where the whole of it costs too much per commit, a full suite, say — hand over the branch, its head and what the reviewer has to check; in secondary the handover goes in the session's record and doesn't end the turn. Then you are back to choosing. Merging is the user's; once they have, remove what only served it per the project's branch cleanup.
 }
 
 -- revert: what is now known changes the card's target, while its goal still stands.
@@ -387,7 +387,7 @@ rule ReviewBranch {
         -- A finding a drive could only have missed because something it reads was silent or wrong is also a gap: fix it where it belongs — the project's instructions or skills, the record, a skill of a-star's, or the session's setup.
 }
 
--- The project's definition of done runs once, over the whole unlanded branch, after the code review: the finish gate, where each frame ran only its commit stage (drive.allium's `Verify`).
+-- The project's definition of done gates each point where work reaches the user for review, so they never review work that fails it (Goldratt's Theory of Constraints: their review is the constraint, so inspect before it): each commit's handover (TakeDrive), and here, over the whole unlanded branch after the code review, before the finish. Each frame runs only its commit stage (drive.allium's `Verify`).
 -- The orchestrator runs it and triages what fails; a drive commits each fix as an amend, so a failure resets done_checked through Committed.
 rule CheckDone {
     when: DefinitionOfDoneHeld(session)

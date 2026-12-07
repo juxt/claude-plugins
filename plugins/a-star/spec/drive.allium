@@ -60,7 +60,7 @@ rule Verify {
     @guidance
         -- Run the callers check before verifying: fix a miss inside the frame's scope, and end your turn with any other, whose remedy is the orchestrator's.
         -- Verify with the commit stage of Continuous Delivery's deployment pipeline (Humble & Farley) — the frame's own new or changed tests, plus the tests of each unit it touched and of their direct callers, never the project's whole suite — unless the brief carries the project's answer to what to verify, which wins. For a main-bound tidy, or an amend of one, on that tidy's branch; for any other frame, on the feature branch.
-        -- The project's definition of done is the branch's finish gate, the orchestrator's, run once over the whole branch (orchestrator.allium's `CheckDone`), not each frame's, however the project words it; CI runs the rest of the pipeline on each pushed frame meanwhile. The code review is the orchestrator's too, over the whole branch, and the findings of both come back as amends.
+        -- The project's definition of done is the orchestrator's gate on each commit's handover and on the finish (orchestrator.allium's `CheckDone`), not each frame's, however the project words it; CI runs the rest of the pipeline on each pushed frame meanwhile. The code review is the orchestrator's too, over the whole branch, and the findings of both come back as amends.
 }
 
 rule Committed {
