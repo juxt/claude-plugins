@@ -50,6 +50,8 @@ A caller MAY keep entries of its own besides these.
 
 - **`Q<n>` question** — what it blocks, and what would settle it.
 
+- **`I<n>` idea and `F<n>` fork** — one raised for the user's reply, under the ID they saw, until it is taken up, settled as a decision or dropped.
+
 - **`R<n>` requirement** — what the goal needs to be true, as the user or the card states it.
 
 - **`principle:`** — a rule the user states for how the work is done, beyond this one call.
