@@ -1,6 +1,6 @@
 ---
 name: voice
-description: Shared Chalk writing voice — the audience for Chalk artefacts, the register (Grice's cooperative principle and its four maxims), the mindmap structure that two propositions in a relation MUST take (Minto's pyramid, with argument diagramming's linked, convergent and conductive grounds, and Goldratt's Categories of Legitimate Reservation testing each causal link), the layout rules, chat replies and the stand-up that closes a working turn, and the model taxonomy a design, or a model diff, is stated in. The chalk:issue, chalk:commit, chalk:pr, chalk:sitrep and chalk:explicate skills load this before drafting any prose, and the weed-pr, weed-commits, weed-issue and weed-prose agents load it to review one.
+description: Shared Chalk writing voice — the audience for Chalk artefacts, the register (Grice's cooperative principle and its four maxims), the mindmap structure that two propositions in a relation MUST take (Minto's pyramid, with argument diagramming's linked, convergent and conductive grounds, and Goldratt's Categories of Legitimate Reservation testing each causal link), the layout rules, chat replies and the stand-up that closes a working turn, and the model taxonomy a design, or a model diff, is stated in. It also indexes the prior art chalk follows. The chalk:issue, chalk:commit, chalk:pr, chalk:sitrep and chalk:explicate skills load this before drafting any prose, and the weed-pr, weed-commits, weed-issue and weed-prose agents load it to review one.
 ---
 
 # Chalk Voice — Writing Principles
@@ -364,3 +364,30 @@ The ID is a handle for replying, not a substitute for the content.
 - **A reader who cannot see the original gets nothing from "Q1 is still open"** — a later artefact, a fresh session, a sitrep picked up after a compaction.
 
 - **In chat, an earlier message counts as out of sight**: the user shouldn't have to scroll to find what an ID stands for.
+
+## Prior art
+
+**chalk follows these practices, which its skills cite where each applies; this is the index to look them up.**
+Where a skill departs from one, it says so at the citation, and the row notes it; the model taxonomy's own sources are in `references/models.md`.
+
+| practice | source | what it gives chalk | where |
+|---|---|---|---|
+| Cooperative principle and its maxims | Grice, "Logic and Conversation" (1975) | the register | The register |
+| The pyramid | Minto, *The Pyramid Principle* | the mindmap: governing thought, each node summarising the group below | The tree |
+| Linked, convergent and conductive grounds | Freeman, Walton; Wellman, Govier | how grounds combine | The tree |
+| Categories of Legitimate Reservation | Goldratt | testing each causal link | Each causal link survives the reservations |
+| Explanation | Diátaxis | an artefact's usual aim | Audience |
+| Programming as theory building | Naur | the reviewer owns the author's theory of the change | Audience; `chalk:pr` |
+| Run-in subheads | Chicago; Butterick, *Practical Typography* | layout, departing in that the head is a claim | Layout |
+| Chesterton's fence | Chesterton | the reader assumes the code was chosen with care | The register; `chalk:code-comments`; palette |
+| Chief-of-staff | the role in companies and governments | chat: completed staff work, deciding what's yours, no surprises | Chat replies |
+| BLUF; progressive disclosure | military writing; interface design | subjects first, depth on request | Chat replies |
+| Working-memory limit; cognitive load | Cowan; Sweller | about four things at a reply's top level | Chat replies |
+| Grounding | Clark and Brennan | an unanswered ask slows the asking | Chat replies |
+| Daily stand-up | Scrum | done, next, blocked on you | tl;dr; `chalk:sitrep` |
+| Architecture decision records | Nygard | linking a decision to the one it supersedes | palette |
+| RFC 2119 | Bradner | MUST, SHOULD, MAY | every skill |
+| KAOS goal model | van Lamsweerde, *Requirements Engineering* (2009) | the goal tree | `chalk:goal-tree` |
+| Raw ideas | Shape Up (Basecamp) | the idea card, departing in that it is filed | `chalk:issue` |
+| Conventional Commits | conventionalcommits.org | the subject line, the type optional | `chalk:commit` |
+| Don't comment bad code; interface vs implementation comments | Kernighan & Plauger; Ousterhout | what earns a comment | `chalk:code-comments` |
