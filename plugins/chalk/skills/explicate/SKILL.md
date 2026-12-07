@@ -66,29 +66,11 @@ The reader can't tell it from a recorded one, and will act on it.
 3. **Its consequences elsewhere** — outward, what it requires of its callers; inward, what it assumes of the rest of the system.
 4. **What's changed since the since-point**, where there is one.
 
-**Each angle below is answerable on request, and appears in the overview only where it has something the user would want unasked**.
-
-- **Deliberate oddities** — code that looks wrong and is load-bearing, with what explains it.
-
-- **In flight** — open PRs and issues, half-finished migrations, where the area is heading, and risks accepted on the way.
-
-- **Recently fixed bugs** — what broke, and what that says about where it breaks.
-
-- **Invariants and their guards** — what must hold, which tests pin it, and what nothing pins.
-
-- **Failure and observability** — how it fails, what that looks like in logs and metrics, and the configuration that changes its behaviour.
-
-- **Rejected alternatives** — approaches tried or turned down, and why, so they aren't proposed again.
-
-- **Churn hotspots** — where the area changes most often, from the history.
-
-- **Who knows it** — recent authors and reviewers, and how thin that knowledge is.
-
 ## 5. Follow-ups are a depth-first walk, and you keep the map
 
 **A narrow follow-up is a step down one branch, and the user will want to step back up and take another**.
 
-- **Every node of the overview carries a typed ID**, per `chalk:voice`: `M` the model, `D` a decision, `C` a consequence, `S` a change since, `A` an angle.
+- **Every node of the overview carries a typed ID**, per `chalk:voice`: `M` the model, `D` a decision, `C` a consequence, and `S` a change since.
   A node opened by a follow-up takes children under its own ID — `D2.1` — numbered from the next free one.
 
 - **Each answer opens with its path from the overview**, citing every step per `chalk:voice`.

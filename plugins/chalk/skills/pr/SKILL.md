@@ -34,6 +34,7 @@ This skill owns the PR description.
 
 - **Resolves an issue** — the palette's `issue + PR` mode.
   Reference it at the top: `Resolves #N` where merging it finishes the issue, `Part of #N` where the issue stays open afterwards.
+  **Its own typed IDs continue the issue's numbering**, and it cites the issue's as `#N D3`.
 
   tl;dr → Situation → What changes → Usage / migration → Evidence → Out of scope → Alternative approaches → Open questions
 
@@ -46,6 +47,8 @@ This skill owns the PR description.
   - **adding a feature** — **tl;dr → Situation → Problem → What changes → Usage / migration → Evidence → Out of scope → Alternative approaches → Open questions**
 
 Each section's content is in the palette, and not every change needs every section — but where a section appears, this is its position.
+
+**A PR in a stack names the PR it sits on**, until that one lands; then the reference is removed.
 
 ## Before you draft
 

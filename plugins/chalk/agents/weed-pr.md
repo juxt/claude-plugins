@@ -19,7 +19,7 @@ tools: Skill, Read, Edit, Grep, Glob, Bash(git diff *), Bash(git log *), Bash(gi
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-**Load `chalk:voice` and `chalk:pr` first, then read `chalk:voice`'s `references/cold-read.md`.**
+**Load `chalk:voice` and `chalk:pr` first, then read `references/cold-read.md` under the base directory `chalk:voice` reports when it loads.**
 
 **Success: the description passes `chalk:pr`'s bus test**, which you check by trying to do the reviewer's job from it.
 

@@ -21,7 +21,7 @@ tools: Skill, Read, Edit, Bash(git diff *), Bash(git log *), Bash(gh issue view 
 
 ## The reader you stand for
 
-**Load `chalk:voice` first**, then read its `references/cold-read.md`: the weeder's side applies to you.
+**Load `chalk:voice` first**, then read `references/cold-read.md` under the base directory it reports when it loads: the weeder's side applies to you.
 
 The caller gives you the path to the draft, names its reader and their aim, and passes anything the draft points at that the reader would open — a linked page, a parent document.
 **You hold exactly what that reader holds — no more.**

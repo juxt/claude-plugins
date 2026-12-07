@@ -63,9 +63,6 @@ Where an item blocks something in flight, say which.
 
 - **A closed item drops out silently.**
 
-- **Nothing open is a legitimate result.**
-  Say so in one line and stop. Manufacturing open questions to fill the section is the main way this skill goes wrong — it hands the user work that does not exist and buries the items that are real.
-
 ## Section 3: tl;dr
 
 **Per `chalk:voice`'s placement for chat: at the bottom, under a `tl;dr` heading**.

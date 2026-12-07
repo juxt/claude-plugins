@@ -28,7 +28,7 @@ This skill owns the issue description — drafting it, filing the issue, and cor
 
 ## Which path
 
-**A bug issue is an investigation log; a feature issue is a design brief.**
+**A bug issue is an investigation log; a feature issue is a design brief; an idea card is a note for a later conversation.**
 
 - **Fork on what the issue converges on, not on the label.**
 
@@ -120,6 +120,22 @@ Each section's content is in the palette, and not every feature needs every sect
 
 - **On a parent issue, Potential approach is compulsory.**
 
+## Writing an idea card
+
+Shape Up's raw idea (Basecamp): an idea filed for a later conversation to shape into a bug or feature card.
+We depart in one place: Shape Up keeps raw ideas off any shared backlog, and an idea card is filed on the tracker, where that conversation and the shaped card will live.
+**tl;dr → Open questions**
+
+- **The tl;dr holds the why, and the context the idea came from.**
+
+- **No solution-shaped sections.**
+
+- **The title opens `idea:`**, the card's only marker.
+
+- **The one-piece rule is waived while the card is an idea.**
+
+- **Shaping it is a description update through the bug or feature path, on request**, which drops the `idea:` prefix.
+
 ## Any issue
 
 ### One piece, or it has children
@@ -159,6 +175,8 @@ The description is the source of truth, so it MUST be corrected as the facts cha
 **Delegate to the `weed-issue` agent** as the caller's side of `chalk:voice`'s `references/cold-read.md` sets out, passing the body's path, plus the parent issue if there is one.
 
 - **Passing the parent is what lets it treat the inherited motivation as the reader's**, and cut a restatement of it.
+
+- **Tell it when the body is an idea card.**
 
 - Where the user can't be asked now, a question only they can answer goes into Open questions, marked for them.
 

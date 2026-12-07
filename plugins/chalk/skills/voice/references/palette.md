@@ -28,8 +28,6 @@ Where two entries below overlap, put the material in one of them and don't split
 
 - **A speculative claim on an issue MUST be marked** — `assumption:` or `idea:` - per `chalk:voice`.
 
-- **An Alternative approaches entry MUST say which road it was**: reasoned against, or tried and abandoned.
-
 - **What wasn't run or measured is tagged `assumption:` at the claim it bears on**, on a PR as on an issue, and so is a motivation not yet confirmed, such as a root cause never reproduced.
 
 ## Link the earlier decisions that still bind
@@ -192,8 +190,6 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
 
   - **Give each entry its reason**, and the issue or PR that picks it up where one exists.
 
-  - **Name the rule you split on** (`chalk:voice`).
-
   - **Something we chose not to do here is out of scope; something that couldn't start until this landed is context**, per the tl;dr.
 
   - **Rust's "Future possibilities" lands here**: an adjacent thing we deliberately didn't do is out of scope.
@@ -205,7 +201,6 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
   **Alternatives considered, Decision rationale and Dead ends all land here.**
   **Name what ruled a road out; do not argue that the chosen one is good.**
   Implementation-strategy choices — refactor-in-place versus parallel implementation, big-bang versus incremental — aren't alternatives at this level; they are Potential approach.
-  **Name the rule you split on.**
 
 - **Open questions**
   What is still unanswered, and **what would settle each** — a decision owed, a hypothesis nobody verified, a measurement not taken.
@@ -219,7 +214,6 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
     - **A question that blocks merging is marked so**, and is settled on the PR before it merges, not filed.
       The session that owns the PR settles it; merging stays the user's.
     - **Where the PR is "Part of" an issue that stays open, an actionable question moves onto that issue**, rather than a new one.
-      The PR's own questions continue the issue's numbering, so an ID the issue published and has since deleted is never reused.
 
 ## Interleavings for sequencing bugs
 

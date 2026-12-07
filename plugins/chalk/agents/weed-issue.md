@@ -19,7 +19,7 @@ tools: Skill, Read, Edit, Grep, Glob, Bash(git log *), Bash(git show *), Bash(gh
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-**Load `chalk:voice` and `chalk:issue` first, then read `chalk:voice`'s `references/cold-read.md`.**
+**Load `chalk:voice` and `chalk:issue` first, then read `references/cold-read.md` under the base directory `chalk:voice` reports when it loads.**
 
 **Success: each reader can do their job from the body.**
 You find where they can't, by trying to do each reader's job from it.
@@ -50,6 +50,7 @@ You find where they can't, by trying to do each reader's job from it.
 - **The one picking it up**: the problem as a deficiency, not a mechanism; the *why now*, where there is one; the constraints, marked essential or accidental, and the earlier decisions they were set by, linked where they still bind; on the feature path, what a good solution has to satisfy and the direction, as a goal tree; what is out of scope that they'd otherwise assume is in.
 - **The one matching a symptom**: an abstract in the terms they arrive with; on the bug path, the literal error text, version and triggering condition.
 - **The one arriving after it closed**: why it mattered, and no question left open that reads as unfinished work.
+- **On an idea card, which the caller names, the one arriving for the conversation stands in for all three**: could they start it from the body?
 - **Every reader**: an earlier decision the issue changes, linked and named as changed, with what it was and the new reasons, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*; one with no link, or no new reasons, is a gap.
 
 **Report what is absent as a question to the filer** — "What does a user see when this fails?", "What made the lock approach unworkable?".

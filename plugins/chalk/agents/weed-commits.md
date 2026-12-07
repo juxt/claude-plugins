@@ -21,7 +21,7 @@ tools: Skill, Read, Grep, Glob, Bash(git diff *), Bash(git log *), Bash(git show
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-**Load `chalk:voice` and `chalk:commit` first, then read `chalk:voice`'s `references/cold-read.md`.**
+**Load `chalk:voice` and `chalk:commit` first, then read `references/cold-read.md` under the base directory `chalk:voice` reports when it loads.**
 
 **Success: the commit can be discarded or agreed with from its subject line, and understood from its body.**
 
