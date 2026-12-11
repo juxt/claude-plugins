@@ -250,23 +250,15 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
 ### Layout
 
-- **A blank line marks a block boundary** — between one bullet and the next, and between paragraphs of an elaboration.
+- **A blank line separates blocks**: one bullet from the next, one paragraph of an elaboration from the next.
 
-- **A subject and its elaboration are one block**, so no blank line falls between them and the elaboration begins on the line immediately below.
-
-- **The line format is the one thing the destination decides**, according to whether the artefact is read rendered or reviewed as a diff.
-
-  - **Paragraph-per-line — commit bodies, issue and PR descriptions, chat.**
-    Put each paragraph on one line, separate paragraphs with a blank line, and let the rendering wrap.
-
-  - **Sentence-per-line — in-repo dev documentation, code comments**, per [Semantic Line Breaks](https://sembr.org): break at sentence and clause boundaries.
-
-  - **Whichever applies, it applies inside a bullet too**, which is where it is most often forgotten.
-
-- **You MUST give the subject its own line**, with any elaboration indented to line up under its first character — two spaces under a top-level bullet, four under a nested one, etc.
-
-  - **On a paragraph-per-line destination the break after the subject is the one exception to the line format.**
-    Each paragraph of the elaboration stays on one line, however long it runs.
-
-- **A subject's claim is its bold run-in head**, after the Chicago Manual of Style's run-in subheads, with as little emphasis as possible (Butterick's *Practical Typography*).
+- **A subject MUST take its own line, its claim a bold run-in head**, after the Chicago Manual of Style's run-in subheads, with as little emphasis as possible (Butterick's *Practical Typography*).
   Chalk departs from Chicago in one place: the head is the claim, never a topic label (Minto).
+
+- **Its elaboration starts on the line immediately below, in the same block**, indented to the subject's first character: two spaces under a top-level bullet, four under a nested one.
+
+- **The destination decides only the line format, by whether it is read rendered or as a diff**, and the format holds inside a bullet too.
+
+  - **Rendered — commit bodies, issue and PR descriptions, chat — is paragraph-per-line**, the renderer wrapping it; the break after a subject is the one exception.
+
+  - **Diffed — in-repo dev documentation, code comments — is sentence-per-line**, breaking at sentence and clause boundaries per [Semantic Line Breaks](https://sembr.org).
