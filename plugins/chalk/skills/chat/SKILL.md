@@ -35,3 +35,6 @@ A turn that only answers a question gets no closer.
 
 - **It is read against what the user holds, not cold**: it may lean on what the session established.
   `chalk:sitrep` is the chat reply read cold.
+
+- **Before sending a working turn, check the stand-up**: it is at the bottom under `tl;dr`, its parts carry their labels, its takeaways are outcomes rather than the steps you took, and only its blockers carry IDs, each with its subject line.
+  Not "Done: edited `voice/SKILL.md`, ran the review" but "Done: the stand-up now survives a compaction".

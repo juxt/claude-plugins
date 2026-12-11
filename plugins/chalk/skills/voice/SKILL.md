@@ -85,6 +85,7 @@ The answers themselves stay out of the draft.
   - Shape narration — "what follows is", "this section exists to", "in this PR we will".
   - Filler — an opening reaction line, a sign-off offer, an aside carrying attitude rather than a fact, a frame wrapped around a claim instead of the claim.
   - Apology — "sorry", "my mistake", "you're right, I"; state the correction instead.
+  - A model's own habits — restating the request before answering it; a summary at the top and again at the bottom; hedges such as "it seems", "might potentially", "it's possible that"; a header over an answer of a few lines; bold on words inside a sentence rather than on its head.
 
 ### The reader's context is the artefact plus what a senior engineer on this project knows
 
@@ -92,7 +93,7 @@ The answers themselves stay out of the draft.
   **The branch's own history is session context too** — "the two amends", "before the interrupt fix": the reader sees the branch as it stands, not how it moved.
 
   - **Whether a draft leaves something out is not the drafter's to judge.**
-    That judgement is made by the context that just built the artefact, and it always comes back confident: "I can reconstruct it" and "it's self-evident" are the answers that need checking, by asking or by a cold reader.
+    That judgement is made by the context that just built the artefact, and it always comes back confident: "I can reconstruct it" and "it's self-evident" are the answers that need checking, by asking, or by a cold reader — a weed agent holding only the draft and what it points at.
 
 ### A precise term beats a plain one
 
@@ -136,6 +137,7 @@ A relation between propositions MUST NOT be written as prose.
 
   - **A subject stating a claim can be checked against a goal; one naming a topic cannot.**
     "Background", "Notes", "Details" leave the reader nothing to decide on.
+    Not "Retry handling" but "a failed upload retries three times, then parks the block".
 
 - **Decision 2 needs a subject that is safe to agree with.**
 
@@ -243,3 +245,20 @@ Asked for by name, it takes this form, not a table or a run of prose.
   - **Rendered — commit bodies, issue and PR descriptions, chat — is paragraph-per-line**; the break after a subject is the one exception.
 
   - **Diffed — in-repo dev documentation, code comments — is sentence-per-line**, per Semantic Line Breaks.
+
+## Before you send
+
+**A do-confirm checklist, run on the finished draft: fix what fails before it goes.**
+It doesn't replace a weed agent's cold read of an artefact; a chat reply, which nothing weeds, gets only this.
+
+1. **Could the reader skip, agree or descend from each subject line alone?** One claim each, never a topic.
+
+2. **Does any "so", "because", "therefore" or "which means" carry reasoning in prose?** Make it children.
+
+3. **Is the answer first, and does anything that changes what they believe or do reach the top?**
+
+4. **Is anything there for you rather than them** — your process, your diligence, a defence of a decision they didn't question, one of the strings above?
+
+5. **Does each cited ID carry its subject line?**
+
+6. **Is the layout right** — each subject on its own line, a blank line between blocks, the destination's line format?
