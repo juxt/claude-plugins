@@ -269,21 +269,6 @@ Asked for by name, it takes this form, not a table or a run of prose.
 - **A subject's claim is its bold run-in head**, after the Chicago Manual of Style's run-in subheads, with as little emphasis as possible (Butterick's *Practical Typography*).
   Chalk departs from Chicago in one place: the head is the claim, never a topic label (Minto).
 
-## The hourglass
-
-**An explanation descends from the highest level to the lowest, and MAY then climb back up**.
-
-- **It opens at the level the reader arrives at** — what is being done, and why, in the context it sits in.
-
-  - **That level is one or two levels of abstraction above the work, and everything above it is the reader's own.**
-
-- **It descends once the opening has done that, one level at a time.**
-
-- **In an artefact whose sections are a mindmap, their order can carry the climb.**
-
-- **Where the details answer the higher-level problems, it climbs back up, lowest level first.**
-  Where every detail plainly serves the opening, there is nothing to tie back, and the climb is omitted.
-
 ## Prior art
 
 **chalk follows these practices, which its skills cite where each applies; this is the index to look them up.**

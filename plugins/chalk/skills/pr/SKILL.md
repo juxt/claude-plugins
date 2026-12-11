@@ -113,7 +113,7 @@ It is the theory distilled across the branch.
 "Each group's ranks are offsets into the sorted stream" is derivable from a diff, at the cost of reconstructing the algorithm; it stays.
 "`aggregate` now calls `append`" is read off the diff at a glance; it goes.
 
-**Open one or two levels of abstraction above the work**, per `chalk:voice`'s hourglass.
+**Open one or two levels of abstraction above the work**, per the palette's *Open at the level the reader arrives at*.
 
 **Open with Situation: what the reader must hold for What changes to read as the answer**, as a short succession of what still holds, the model first and before any type name.
 **What changes is then one tree of deltas**: each names what was true and why, what is true now and why, and what follows, with the mechanism and decisions under the delta they belong to.

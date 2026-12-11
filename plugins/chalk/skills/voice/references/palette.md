@@ -30,6 +30,11 @@ Where two entries below overlap, put the material in one of them and don't split
 
 - **What wasn't run or measured is tagged `assumption:` at the claim it bears on**, on a PR as on an issue, and so is a motivation not yet confirmed, such as a root cause never reproduced.
 
+## Open at the level the reader arrives at
+
+**An artefact opens one or two levels of abstraction above the work — what is being done, and why, in the context it sits in — and everything above that is the reader's own.**
+It is where Minto's introduction starts: the Situation the reader already holds, before the governing thought.
+
 ## Link the earlier decisions that still bind
 
 **A PR, an issue and a commit's body link each earlier decision whose constraint still binds this work, and each one this work changes.**

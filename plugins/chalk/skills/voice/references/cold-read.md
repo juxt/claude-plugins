@@ -48,7 +48,7 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 ### What the reader already knows
 
 **A question about something more than two levels of abstraction above the work is not a gap**, and you do not report it.
-The draft opens one or two levels above the work, per `chalk:voice`'s hourglass, and everything above that is the reader's own.
+The draft opens one or two levels above the work, per `references/palette.md`'s *Open at the level the reader arrives at*, and everything above that is the reader's own.
 
 ### What you change
 
