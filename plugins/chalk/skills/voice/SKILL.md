@@ -235,21 +235,16 @@ Asked for by name, it takes this form, not a table or a run of prose.
 - **You SHOULD tag a bullet where the tag sharpens it**, prefixing the subject line — 'goal:', 'pro:', 'con:', 'idea:', 'assumption:', 'check:'.
   A tag is a claim, not decoration: 'assumption:' says you have not verified it, which stops the next reader building on it as though you had.
 
-- **A node up for reply — a decision, an open question, an idea, a fork — MUST carry a typed ID**, prefixing the subject line, so the reader can answer it by reference.
+- **A node up for reply — a decision, an open question, an idea, a fork — MUST carry a typed ID**, prefixing the subject line, so the reader can answer it by reference, wherever it is written: an artefact, a plan file, a chat reply.
   **D1** for a decision, **Q1** for a question, **I1** for an idea, **F1** for a fork still open, **D2.1** for D2's first child; **C1** for a constraint and **A1** for an assumption, where a skill IDs them.
 
-  - **An ID MUST NOT collide with a name the artefact's domain already uses** — TPC-H's Q1–Q22, a ticket scheme, a version.
-    Lengthen the prefix where it would: **OQ1** for an open question beside query names.
+  - **An ID MUST NOT collide with a name the domain already uses** — TPC-H's Q1–Q22, a ticket scheme, a version — so lengthen the prefix: **OQ1** beside query names.
 
-  - **Plan files and conversation output are covered as well as published artefacts** — a plan is discussed before the go, and a reply is discussed in the next turn.
+  - **Output holding nothing up for reply carries none** — a plain answer, a confirmation, a report of what ran.
 
-  - **A reply holding nothing up for reply carries none** — a plain answer, a confirmation, a report of what ran.
+  - **An ID MUST be stable across its scope — the artefact, or in chat the session — and a new node takes the next free number, never a recycled one.**
 
-  - **An ID MUST be stable.**
-
-    - **In chat, its scope is the session, not the reply.**
-
-    - **A new node takes the next free number, never a recycled one.**
+  - **A citation MUST carry the node's subject line, not the ID alone**: a reader who can't see the original — a later artefact, a fresh session, a chat reply a message on — gets nothing from "Q1 is still open".
 
 ### Layout
 
@@ -311,18 +306,6 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
 - **A destination MAY override the placement by saying so itself; whether an artefact has a tl;dr is its own skill's to say.**
   Neither the takeaway-grain rule nor the readable-cold rule is overridable, bar `chalk:chat`'s stand-up, which is read against what the user holds.
-
-## References
-
-**Anything the artefact points at — a commit, an issue number, a file path, a named section — MUST exist and MUST say what the sentence claims it says.**
-Verify before publishing rather than from memory: `git cat-file -e <sha>^{commit}`, and read the subject.
-
-**A citation MUST carry the node's subject line, not the ID alone.**
-The ID is a handle for replying, not a substitute for the content.
-
-- **It binds wherever output is written** — an artefact, a plan file, a chat reply — whoever minted the ID.
-
-- **A reader who cannot see the original gets nothing from "Q1 is still open"** — a later artefact, a fresh session, a sitrep picked up after a compaction, a chat reply a message on (`chalk:chat`).
 
 ## Prior art
 
