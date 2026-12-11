@@ -55,8 +55,6 @@ You MUST load these skills first:
    - **An invariant this commit sets up that later code relies on is stated in its body too, with what would break it**, so a later reader finds it.
    - A test whose assertion changes meaning is called out in the body.
 
-   **Check every `→` in the body reads as "therefore"** — a sequence, a "stacked on" or two independent premises are not one.
-
    **The body runs: this commit's own context, if any, then what changed, naming the fact that was true and no longer is, then the decisions, each a bullet of a mindmap, per `chalk:voice`**.
    - **Its context is only what this commit relies on that the PR's Situation doesn't give**, such as an invariant this commit sets up; often there is none, and the body opens with the change.
    - **It links an earlier decision this commit changes, and one whose constraint binds this commit alone**, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*.

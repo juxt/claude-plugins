@@ -96,8 +96,9 @@ A subject that led a reader to skip what their goal needed, or to agree and keep
   - **A causal link failing one of `chalk:voice`'s Categories of Legitimate Reservation is a gap**, named by the reservation it fails.
 
   - **A deduction in prose is a gap**, inside an elaboration as much as anywhere.
-    A run of "so", "because", "therefore" or "which means" across clauses, or reasoning carried in table cells — "p2's A@3 precedes it, so p2 moves up" — belongs as consequent children or an `A → B → C` chain.
+    A run of "so", "because", "therefore" or "which means" across clauses, or reasoning carried in table cells — "p2's A@3 precedes it, so p2 moves up" — belongs as consequent children.
     A table of data is not reasoning, and stays unrestricted.
+    An interleaving's cells are notation, per `references/interleaving.md`, and stay too.
 
   - **A list of propositions in prose is a gap**: a run of claims joined by semicolons or commas, in an elaboration or a paragraph, is a conjunction, which `chalk:voice` makes a mindmap.
     The test is whether each item could be agreed or disputed alone; a list of noun phrases inside one claim, or the mechanism or example developing one, is not one.

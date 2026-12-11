@@ -121,7 +121,7 @@ Where Situation is cut, What changes opens with the model in a sentence instead.
 
 - **A new algorithm or process gets a worked example, aimed at the path that isn't obvious.**
 
-**Before handing it to `weed-pr`, ask what the reader will ask first, and answer it in place**, and check every `→` reads as "therefore".
+**Before handing it to `weed-pr`, ask what the reader will ask first, and answer it in place**.
 
 ## Weed the draft
 

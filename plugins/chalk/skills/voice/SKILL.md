@@ -92,11 +92,11 @@ A sequence of events, a multi-step rationale, a set of conditions, a race betwee
 
 **Route it by this chain, taking the first that applies**:
 
-- **Concurrent, distributed or multi-actor → it MUST be an interleaving**, per [references/interleaving.md](references/interleaving.md).
+- **Concurrent, distributed or multi-actor: it MUST be an interleaving**, per [references/interleaving.md](references/interleaving.md).
   **An actor has independent control flow** — a thread, a process, a node, a human.
   Not an object, a module or a function, or every call chain would owe one.
 
-- **Otherwise → it MUST be a nested bullet-tree**, a mindmap.
+- **Otherwise: it MUST be a nested bullet-tree**, a mindmap.
 
   - A code comment takes a mindmap only past the threshold in `chalk:code-comments`.
 
@@ -139,7 +139,7 @@ Every node they read is context they hold while reading the next, their capacity
   - **An elaboration is the exception, in an artefact as in chat: it goes only under a subject its reader can't decide without it**, sized by what that reader can't supply — Quantity.
 
     - **A deduction MUST NOT be prose, inside an elaboration or anywhere else.**
-      Two or more steps joined by *therefore* take the `A → B → C` form, or become consequent children.
+      Two or more steps joined by *therefore* become consequent children.
 
   - **A node the reader cannot simply agree with MUST say so** — `assumption:`, `idea:`, `check:`, below.
 
@@ -181,23 +181,17 @@ Every node they read is context they hold while reading the next, their capacity
     Each MUST name the condition that picks it, or the reader cannot tell which is theirs and has to read all of them.
 
   - **A successor — one stage of an ordered process**, where the order is part of what the reader has to get right.
-    **Succession is not consequence**: a stage follows the one above it in time, not from it, which is why `→` is wrong here and a plain ordered list is right.
-    A short process MAY stay in a sentence where no stage needs anything of its own, and that licence lapses on the first stage carrying a precondition, a branch, or a way to get it wrong alone.
+    **Succession is not consequence**: a stage follows the one above it in time, not from it, so it takes a plain ordered list; a process explained step by step is a walkthrough, below.
 
   - **A consequent — what follows from the siblings above it**, where two or more combine into a step neither gives alone: the conclusion of Minto's deductive grouping, a sibling of its premises rather than their parent.
     It obliges the reader to hold its prior siblings, which is why it MUST come after them.
-
-    - **A run of consequents MAY be compressed inline to `A → B → C`.**
-      The licence is that no step needs children of its own — a short derivation, a state transition with its trigger.
-      Where any step acquires grounds, a tag or an ID, it wants a bullet, and the run expands with it.
-      **`→` MUST mean *therefore* and nothing else**: sequence without causation is a list, and a state change is `:=`.
 
 - **Siblings are read in order, and dependency fixes it.**
   A proposition that depends on an earlier sibling MUST come after it; strength, frequency or severity — Minto's order of degree — only break ties among siblings that do not depend on each other.
 
 ### Each causal link survives the reservations
 
-**Every link where one claim is offered as the cause of another — a ground to its parent, premises to their consequent, each `→` — MUST survive Goldratt's Categories of Legitimate Reservation**, from his Thinking Processes.
+**Every link where one claim is offered as the cause of another — a ground to its parent, premises to their consequent — MUST survive Goldratt's Categories of Legitimate Reservation**, from his Thinking Processes.
 
 - Clarity — the reader can say what the cause, the effect and the link between them claim.
 
