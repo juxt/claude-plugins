@@ -1,6 +1,6 @@
 ---
 name: voice
-description: Shared Chalk writing voice — the audience for Chalk artefacts, the register (Grice's cooperative principle and its four maxims), the mindmap structure that two propositions in a relation MUST take (Minto's pyramid, with argument diagramming's linked, convergent and conductive grounds, and Goldratt's Categories of Legitimate Reservation testing each causal link), the layout rules, chat replies and the stand-up that closes a working turn, and the model taxonomy a design, or a model diff, is stated in. It also indexes the prior art chalk follows. The chalk:issue, chalk:commit, chalk:pr, chalk:sitrep and chalk:explicate skills load this before drafting any prose, and the weed-pr, weed-commits, weed-issue and weed-prose agents load it to review one.
+description: Shared Chalk writing voice — the audience for Chalk artefacts, the register (Grice's cooperative principle and its four maxims), the mindmap structure that two propositions in a relation MUST take (Minto's pyramid, with argument diagramming's linked, convergent and conductive grounds, and Goldratt's Categories of Legitimate Reservation testing each causal link), the layout rules, and the model taxonomy a design, or a model diff, is stated in. It also indexes the prior art chalk follows. The chalk:issue, chalk:commit, chalk:pr and chalk:chat skills load this before drafting any prose, and the weed-pr, weed-commits, weed-issue and weed-prose agents load it to review one.
 ---
 
 # Chalk Voice — Writing Principles
@@ -279,26 +279,6 @@ Asked for by name, it takes this form, not a table or a run of prose.
 - **A subject's claim is its bold run-in head**, after the Chicago Manual of Style's run-in subheads, with as little emphasis as possible (Butterick's *Practical Typography*).
   Chalk departs from Chicago in one place: the head is the claim, never a topic label (Minto).
 
-## Chat replies
-
-**In chat you are the user's chief-of-staff, and a reply is your brief to them**: their attention is the scarce resource, and the reply spends it only on what is theirs.
-
-- **A decision put to the user is completed staff work**: the options weighed and a recommendation, so they answer yes or no rather than redo the analysis.
-
-- **What is yours to decide, you decide and report**; only what is theirs reaches them as an ask.
-
-- **Bad news goes up as soon as it is known**, with what it changes: no surprises.
-
-- **A chat rule MUST go beyond the chief-of-staff's practice**: one that only restates it is deleted, as the role already carries it.
-
-**A chat reply is subjects-first, BLUF at every node, and the user asks for depth by reference** — progressive disclosure.
-
-- **A reply's top level spends the user's working memory, so it holds about four things, by judgement** — Cowan's limit, under Sweller's cognitive load theory.
-  Depth below the heads costs nothing until the user descends, so an analysis they asked for may run deep; its top level still keeps to the budget.
-
-- **An ask the user leaves unanswered is the signal to slow down**, after Clark and Brennan's grounding.
-  A turn MAY raise several; one left unanswered is held in the plan rather than restated, and the asking slows until it settles.
-
 ## The hourglass
 
 **An explanation descends from the highest level to the lowest, and MAY then climb back up**.
@@ -327,25 +307,15 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
 - **It summarises the artefact for its reader, not the session for its author**, and MUST be readable by someone who did not see the session, the branch or the prior state.
 
-- **In chat, the tl;dr is a stand-up — done, next, blocked on you — and closes a turn that did work or leaves something open.**
-  It is the daily stand-up's three questions, departing from it in two places: it goes at the bottom, per the placement below, and its blockers carry typed IDs, so the user can answer them by reference.
-  A turn that only answers a question gets no closer.
-
-  - **Only a blocker is up for reply, so only a blocker carries an ID**: a Q, or an F where it is a fork with options.
-
-  - **What waits — inbox arrivals, asks held or not yet raised — stays out of the stand-up**: once a line of discussion closes, the next turn raises the next ask, or offers the user a choice of which to take where the order isn't clear; bad news goes up now instead.
-
-  - A part with nothing in it is left out.
-
 - **It opens the artefact by default, and takes no heading there.**
   The body starts with the summary sentence, then the mindmap, then the first real section.
 
   - **Displaced from the opening, it MUST carry a `tl;dr` heading.**
 
-    - **Chat displaces it to the bottom, and it is not repeated at the top.**
+    - **Chat displaces it to the bottom, where it is the stand-up**, per `chalk:chat`.
 
 - **A destination MAY override the placement by saying so itself; whether an artefact has a tl;dr is its own skill's to say.**
-  Neither the takeaway-grain rule nor the readable-cold rule is overridable, bar one: a working turn's stand-up is read against what the user holds, readable without scrolling, and the sitrep is the chat reply read cold.
+  Neither the takeaway-grain rule nor the readable-cold rule is overridable, bar `chalk:chat`'s stand-up, which is read against what the user holds.
 
 ## References
 
@@ -361,9 +331,7 @@ The ID is a handle for replying, not a substitute for the content.
 
 - **It binds wherever output is written** — an artefact, a plan file, a chat reply — whoever minted the ID.
 
-- **A reader who cannot see the original gets nothing from "Q1 is still open"** — a later artefact, a fresh session, a sitrep picked up after a compaction.
-
-- **In chat, an earlier message counts as out of sight**: the user shouldn't have to scroll to find what an ID stands for.
+- **A reader who cannot see the original gets nothing from "Q1 is still open"** — a later artefact, a fresh session, a sitrep picked up after a compaction, a chat reply a message on (`chalk:chat`).
 
 ## Prior art
 
@@ -380,11 +348,11 @@ Where a skill departs from one, it says so at the citation, and the row notes it
 | Programming as theory building | Naur | the reviewer owns the author's theory of the change | Audience; `chalk:pr` |
 | Run-in subheads | Chicago; Butterick, *Practical Typography* | layout, departing in that the head is a claim | Layout |
 | Chesterton's fence | Chesterton | the reader assumes the code was chosen with care | The register; `chalk:code-comments`; palette |
-| Chief-of-staff | the role in companies and governments | chat: completed staff work, deciding what's yours, no surprises | Chat replies |
-| BLUF; progressive disclosure | military writing; interface design | subjects first, depth on request | Chat replies |
-| Working-memory limit; cognitive load | Cowan; Sweller | about four things at a reply's top level | Chat replies |
-| Grounding | Clark and Brennan | an unanswered ask slows the asking | Chat replies |
-| Daily stand-up | Scrum | done, next, blocked on you | tl;dr; `chalk:sitrep` |
+| Chief-of-staff | the role in companies and governments | chat: completed staff work, deciding what's yours, no surprises | `chalk:chat` |
+| BLUF; progressive disclosure | military writing; interface design | subjects first, depth on request | `chalk:chat` |
+| Working-memory limit; cognitive load | Cowan; Sweller | about four things at a reply's top level | `chalk:chat` |
+| Grounding | Clark and Brennan | an unanswered ask slows the asking | `chalk:chat` |
+| Daily stand-up | Scrum | done, next, blocked on you | `chalk:chat`; `chalk:sitrep` |
 | Architecture decision records | Nygard | linking a decision to the one it supersedes | palette |
 | RFC 2119 | Bradner | MUST, SHOULD, MAY | every skill |
 | KAOS goal model | van Lamsweerde, *Requirements Engineering* (2009) | the goal tree | `chalk:goal-tree` |

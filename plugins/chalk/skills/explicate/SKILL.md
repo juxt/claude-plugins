@@ -20,7 +20,7 @@ A since-point is a commit, tag or date; anything else is a focus.
 
 ## Before you start
 
-- **Load `chalk:voice`.**
+- **Load `chalk:chat`**, which loads `chalk:voice`.
   Its register applies; its palette doesn't.
 
 ## 1. Bound the area
@@ -89,5 +89,5 @@ The reader can't tell it from a recorded one, and will act on it.
 - **Offer to write recovered rationale back** — to the area's issue through `chalk:issue`, or as a comment where `chalk:code-comments` admits one.
   Offer, don't do it unasked: an explication is a read.
 
-**The overview ends with a tl;dr, per `chalk:voice`'s placement for chat; a follow-up ends with its unvisited branches instead.**
-The overview's tl;dr is its takeaways over the whole area, in place of `chalk:voice`'s stand-up, since an explication is a read that leaves no work in hand.
+**The overview ends with a tl;dr, per `chalk:chat`'s placement; a follow-up ends with its unvisited branches instead.**
+The overview's tl;dr is its takeaways over the whole area, in place of `chalk:chat`'s stand-up, since an explication is a read that leaves no work in hand.
