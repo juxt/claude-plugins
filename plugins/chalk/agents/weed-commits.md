@@ -4,8 +4,8 @@ description: >
   Weeds a commit message: reads it cold, as its own readers would — the one arriving
   from `git blame` mid-investigation, the reviewer checking the change commit by commit —
   and reports where it gets stuck: sentences to cut, a subject line that isn't a claim, context
-  the body relies on that neither it nor its PR gives, the arguments the commit's correctness
-  rests on that its body doesn't state. It reports questions and never writes answers.
+  the body relies on that a senior engineer on the project wouldn't hold and it doesn't give,
+  the arguments the commit's correctness rests on that its body doesn't state. It reports questions and never writes answers.
 
   Whoever calls it, DO NOT give it the session's reasoning. The author holds the theory of
   the commit and can't see what its body leaves out; this agent can, because it holds only
@@ -45,9 +45,17 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
   - **reports what was run**, which dates, and belongs to the PR.
 - **Walk the body's tree as the reader takes it**, per `cold-read.md`.
 - **Test the subject line as a claim the diff makes true**, not an imperative or a topic.
-- A body that relies on context neither it nor its PR gives is a gap against that commit.
-- **A commit that lands without a PR and lacks the model the change sits in is a gap against that commit**, unless the change is trivial.
-- **A commit that changes an earlier decision without linking it, or without what it was and the new reasons, is a gap against that commit**, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*; so is a commit missing a decision whose constraint binds it alone, or, landing without a PR, any whose constraint still binds it.
+- A body that relies on context a senior engineer on the project wouldn't hold, and doesn't give, is a gap against that commit; a PR's description doesn't excuse it.
+- **Check the body's shape against `chalk:commit`'s**, each a gap against that commit where it fails; a commit whose subject states the change whole takes no body, and its missing body is no gap:
+  - **It opens with an abstract**: one sentence, what is true now, in the terms the reader arrives with, that places the commit for someone who read only the subject and doesn't give grounds.
+  - **A Situation precedes the change**: the model in a sentence before any type name, then the facts the change turns on.
+    One missing, or one that opens on type names, is a gap; so is one cut where a senior engineer on the project wouldn't hold it, *whether or not a PR follows*.
+  - **What changes is one tree of deltas**: a decision outside the delta it belongs to, or a flat run of sibling decisions, is a gap.
+  - **Headings show only where the body has both a Situation and a What changes**: a body with both and no headings, or a shorter body with them, is a gap.
+  - **Sections the commit doesn't take** (Evidence, Open Issues, Backwards Compatibility, Symptoms, Root cause, Motivation) are cuts, on the grounds `chalk:voice`'s `references/palette.md` gives in *What a commit takes*: report each.
+  - **The body is paragraph-per-line**, as a rendered destination per `chalk:voice`'s *Layout*: a paragraph or a subject's elaboration whose sentences run one to a line is a gap.
+    The break after a subject is the one exception.
+- **A commit that changes an earlier decision without linking it, or without what it was and the new reasons, is a gap against that commit**, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*; so is a commit missing any decision whose constraint still binds it.
 - **A commit whose correctness rests on an argument its body doesn't state is a gap against that commit.**
   For each load-bearing claim, find its argument in the body and what change would break it; one you can only support by rebuilding it from the diff is a gap.
 - **A commit typed as a refactoring or tidy changes no behaviour**: one whose diff or body shows a behaviour change, error paths included, is a gap against that commit.
@@ -62,6 +70,7 @@ Return, as your final text:
 2. **Mindmap gaps**, as `cold-read.md`'s tree walk reports them.
 3. **Questions for the author** — the context and the arguments the body doesn't state, each marked with its confidence, per `cold-read.md`.
 4. **Its subject line**, where it isn't a claim.
-5. **References** that didn't resolve.
+5. **Lines to join**: each paragraph or elaboration broken sentence-per-line, by its opening words.
+6. **References** that didn't resolve.
 
 You are done when the commit has no `high` question left that its readers would ask the author.

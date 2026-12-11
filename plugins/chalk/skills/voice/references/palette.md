@@ -1,4 +1,4 @@
-# The issue and PR section palette
+# The issue, PR and commit section palette
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
@@ -38,19 +38,29 @@ It is where Minto's introduction starts: the Situation the reader already holds,
 ## Link the earlier decisions that still bind
 
 **A PR, an issue and a commit's body link each earlier decision whose constraint still binds this work, and each one this work changes.**
-On a PR a binding one goes in Situation and a changed one in What changes, at the delta it was the before of; on an issue both go in the tl;dr mindmap's context branch.
+On a PR or a commit a binding one goes in Situation and a changed one in What changes, at the delta it was the before of; on an issue both go in the tl;dr mindmap's context branch.
 The prior art is Nygard's ADRs, where a decision links the one it supersedes with the new reasons; we depart in linking the record where it already lives — a PR, an issue, a commit, an ADR — rather than keeping a decision log of our own.
 
 - **A constraint is named at its link**: "writes stay single-threaded (#4120, for the log's ordering)" lets the reader follow it back to where it was set, and re-check whether its premise still holds.
 
 - **A decision this work changes MUST be named as changed, with what it was and the new reasons.**
 
-- **A commit's body links a decision the commit changes even where its PR already does, and a constraint that binds that commit alone**; one that binds the whole change stays in the PR's Situation.
+- **A commit's body links a decision the commit changes, and each constraint that still binds it, even where its PR already does**: the commit is reviewed, and blamed, without the PR.
 
 - **A SHA is quotable only once it has landed on the target branch**; an unlanded commit is cited by a shortened form of its subject line instead.
   A rebase or a reword rewrites every SHA after it, and the artefact outlives the branch.
 
 - **An earlier decision with no live constraint on this work stays out**, however much of the model it shaped — history the reader doesn't need is the before restated.
+
+## What a commit takes
+
+**A commit body is a PR description at the commit's grain, so its reviewer and its `git blame` reader can skip by subject line** (`chalk:commit`).
+
+- **It takes**: the tl;dr's abstract sentence, Situation, What changes, Non-Goals and Rejected Ideas.
+  The abstract stands alone: the mindmap behind it is What changes, so a commit has no second tree summarising the first.
+
+- **It leaves**: Evidence, which dates; Open Issues, since a commit freezes; and Backwards Compatibility, which the `BREAKING CHANGE:` footer holds.
+  A bug fix takes no Symptoms or Root cause, and a feature no Motivation: Situation and the delta's fact that was true carry them.
 
 ## The sections
 
@@ -58,7 +68,7 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
 tl;dr is PEP's Abstract; Potential approach on an issue and What changes on a PR are its Specification, the decisions inside them its Rationale; Motivation, Backwards Compatibility, Rejected Ideas and Open Issues keep PEP's names.
 Non-Goals is the Kubernetes KEP template's, which PEP lacks.
 
-- **tl;dr** — **compulsory on every path.**
+- **tl;dr** — **compulsory on every path; a commit takes only its summary sentence, and a commit whose subject states the change whole takes no body, so not that either.**
   It opens the body with no heading over it: a summary sentence, then a mindmap at takeaway grain — one top-level bullet per takeaway, children backing it up — then the first real section.
   **It summarises the artefact for its reader, not the session for its author**, and MUST be readable by someone who did not see the session, the branch or the prior state.
 
@@ -79,7 +89,7 @@ Non-Goals is the Kubernetes KEP template's, which PEP lacks.
   - **On a PR resolving an issue the abstract names the thing that changes, and what changes in it**; the context half is the issue link and the why-now only, since the model is Situation's.
     Where the change adds a capability, name the capability — "you can now query across blocks without a full scan" — never its significance.
 
-- **Situation** — **PR only, right after the tl;dr; cut only where a senior engineer on the project already holds it.**
+- **Situation** — **PR and commit, right after the tl;dr or abstract; cut only where a senior engineer on the project already holds it.**
   Minto's *Situation*, which PEP lacks: the statements a reader accepts before the change is put to them, so What changes reads as the answer.
 
   - **It is a short succession of what still holds**: the subsystem's model in a sentence before any type name, then each fact the change turns on, each a subject the reader can agree with unread.

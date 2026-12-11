@@ -18,7 +18,7 @@ The user MAY provide the commit headline as an argument (e.g. `/chalk:commit fix
 
 You MUST load these skills first:
 
-- **`chalk:voice`** — the audience, the specification register, the mindmap structure, the layout.
+- **`chalk:voice`** — the audience, the specification register, the mindmap structure, the layout — and its `references/palette.md`, the sections a commit body takes from a PR description.
 
 - **`chalk:journal`** — the journal file's shape and its record kinds, which the body is written from.
 
@@ -55,16 +55,35 @@ You MUST load these skills first:
    - **An invariant this commit sets up that later code relies on is stated in its body too, with what would break it**, so a later reader finds it.
    - A test whose assertion changes meaning is called out in the body.
 
-   **The body runs: this commit's own context, if any, then what changed, naming the fact that was true and no longer is, then the decisions, each a bullet of a mindmap, per `chalk:voice`**.
-   - **Its context is only what this commit relies on that the PR's Situation doesn't give**, such as an invariant this commit sets up; often there is none, and the body opens with the change.
-   - **It links an earlier decision this commit changes, and one whose constraint binds this commit alone**, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*.
-   - **A commit that lands without a PR carries what a PR's Situation would** — the model, and the earlier decisions it links per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind* — since it is the only artefact.
+   **The body is a PR description at the commit's grain**: an abstract, a Situation, then What changes, with Non-Goals and Rejected Ideas where the commit has them — each as `chalk:voice`'s `references/palette.md` sets it out, *What a commit takes*.
+   The commit is reviewed before any PR exists and `git blame` lands on it, so the body carries its own model, and holds whether or not a PR follows.
    Your reader arrived from `git blame` on one of these lines months on, mid-investigation of something else, so they are the most impatient reader any chalk artefact has: they will read subject lines and leave. Each one MUST be discardable against that investigation, or agreeable without the body.
+   **A change its subject states whole takes no body.**
 
-   - **No headings.**
+   - **It opens with an abstract**: one sentence, what is true now, in the terms the reader arrives with, per the palette's tl;dr.
+     It states what the subject doesn't repeat, and gives no grounds.
 
-   - **Rarely a tl;dr.**
-     The subject line is the body's tl;dr, so most bodies would only repeat it. A body long enough that its argument needs summarising MAY open with one, per `chalk:voice`'s `references/palette.md`, ahead of the opening paragraph.
+   - **Situation comes next, before the change**: the model the change sits in, in a sentence before any type name, then each fact the change turns on, each a subject the reader can agree with unread.
+     **Cut it only where a senior engineer on the project already holds it**, not where a PR's Situation might give it.
+
+     - **An invariant this commit relies on is a fact it turns on**; one it sets up is a delta.
+
+     - **It states nothing the change alters.**
+
+     - **It links the earlier decisions whose constraints still bind this commit**, per the palette's *Link the earlier decisions that still bind*.
+
+   - **What changes is one tree of deltas**, each top-level bullet one, per the palette.
+     Each decision sits under the delta it belongs to; a flat run of sibling decisions fails it.
+
+     - **Each delta names the fact that was true and is no longer.**
+
+     - **Each links an earlier decision it changes**, named as changed with what it was and the new reasons.
+
+   - **Non-Goals and Rejected Ideas follow, where the commit has any**: the exclusions a senior engineer would wrongly assume are in, and the roads the commit closed with what ruled each out.
+
+   - **Headings only where the body has both a Situation and a What changes**: plain lines, `Situation` and `What changes`, then `Non-Goals` and `Rejected Ideas` as they occur, with no `#` since git strips them from a message edited in an editor.
+     The abstract takes none.
+     A shorter body stays headless, its sections in the same order.
 
 3. **Weed the message.**
 
