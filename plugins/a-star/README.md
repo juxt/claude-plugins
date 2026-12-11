@@ -63,7 +63,7 @@ A⭐ aims to solve the following problems, and optimises for sustainability — 
 ## What A⭐ does, and what it doesn't
 
 **A⭐ owns the whole process, and `/a-star <card>` is the way in.**
-It is stated as state machines in [`spec/`](spec/) (`common`, `chief-of-staff`, `dart`, `drive`): what each move needs to be true, and what it records.
+It is stated as a state machine in [`spec/machine.allium`](spec/machine.allium) — what each move needs to be true — and how each rule is carried out in [`spec/conduct.md`](spec/conduct.md).
 
 - **It does:**
   - agree the goal with you — what the card is for, and how you'll know it's done, reasoned as a KAOS goal model (van Lamsweerde) — until you say go;
@@ -71,7 +71,7 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `chief-of-staff`, 
   - dart to the goal with a cheap sub-agent, and turn what the dart found into sub-goals;
   - drive each sub-goal to a commit through a drive sub-agent, as one tidy, advance or amend — a drive that turns up a prerequisite reverts, Mikado-style, and is tried again after it;
   - triage what darts and drives turn up, and take each move — dart, drive, revert, replan, park or done — without asking you, the route being its own — a replan brings the goal back to you;
-  - decide the finish with you, a PR or not;
+  - hand the work over once it is ready to land, and leave the landing to you;
   - park the work so a later session resumes from the issue;
   - adjust all of this to whether you're watching: `/a-star:autopilot on` or `off`.
 
@@ -85,16 +85,25 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `chief-of-staff`, 
   - ship/show/ask, and code review;
   - how a commit message, PR description or issue is written, and what the tracker wants.
 
-- **Three choices are A⭐'s own, and your project answers them**: for a main-bound tidy's branch, what to verify; for the feature branch, what to verify, whether to push each commit and when a commit is done, for every commit on it, tidies that aren't main-bound included; and branch cleanup.
-  Where it doesn't answer one, A⭐ asks, bar two defaults in `spec/chief-of-staff.allium`'s `BeginPlanning` guidance: branch cleanup, and verifying each commit with Continuous Delivery's commit stage — its own tests and those of the code it touched — wherever CI runs the rest on the pushed branch.
-  Your definition of done gates what reaches you for review, each commit and the finish, not a drive's own verification.
-  Where each commit goes is A⭐'s rule, not your project's, and so is that a main-bound tidy's branch is pushed and done once CI passes on it.
+- **A⭐ names three landing states, and your project's instructions say what happens in each**, as lifecycle hooks do: entering a state makes your instructions for it the ones the session follows, else A⭐'s default for it, in the [`a-star` skill](skills/a-star/SKILL.md).
+  - `code_complete`: every sub-goal is done or superseded, at least one done. By default, nothing happens.
+  - `ready_to_land`: the branch has passed the review-unit pass, the code review and your definition of done, and is handed over to you. By default, a PR or none, by where the knowledge lives.
+  - `landed`: you have landed it, which ends the session. By default, branch cleanup.
+
+  Landing is always yours, autopilot included: A⭐ never moves your base branch.
+  How the card lands is part of the goal you agree at the go, so changing it is a goal change.
+  A PR your instructions or the default raise goes through whatever claims "raise a PR", `chalk:pr` with chalk installed.
+- **What to verify is your project's convention**; where it says nothing, each commit runs Continuous Delivery's commit stage — its own tests and those of the code it touched.
+  Below `ready_to_land`, A⭐ puts the branch on the remote only to park and, where you verify with CI, for CI; once it is there, every rewrite is force-pushed with lease, and a PR that exists follows the branch.
+  Your definition of done, your full test suite where you name none, gates what reaches you for review, each commit and the handover, not a drive's own verification.
+- **Where each commit goes is A⭐'s rule, not your project's.**
+  A tidy your base branch is simpler with on its own goes at the bottom of the feature branch, marked separably landable; the handover names it, and you land those bottom-up when it suits you.
 
 ## Usage
 
 - `/a-star [issue]` — plan the work with you, then pick it up and carry it through; also "pick up #N", "start on #N", "let's plan this"
 - `/a-star:autopilot on|off` — say whether you're watching ("I'm going AFK", "I'm back"); autopilot starts off, unless the session runs headless or scheduled
-  On autopilot the session flies within your goal: it decides what it can, records every decision for review, and parks what it can't; the go and merging stay yours
+  On autopilot the session flies within your goal: it decides what it can, records every decision for review, and parks what it can't; the go and the landing stay yours
 - `/a-star:dart` — reach the goal end-to-end, and break the card into sub-goals
 - `/a-star:drive <sub-goal>` — commit one sub-goal to the project's standards: a tidy, an advance, or an amend of an earlier commit, reverting for a prerequisite if need be
 
@@ -102,7 +111,7 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `chief-of-staff`, 
 The goal is a story card in Ron Jeffries' three Cs — the card, the conversation that agrees it, the confirmation of how you'll know it's done — and only you change it.
 The route is a Mikado graph (Ellnestam & Brolund): the prerequisites darts find beneath the goal, redrawn as the work teaches, never signed off.
 
-- **Your touchpoints are the go, each commit as a review unit, a change to the goal, the finish, and questions only you can answer.**
+- **Your touchpoints are the go, each commit as a review unit, a change to the goal, the handover, the landing, and questions only you can answer.**
 - **The plan is `.astar/plan.md`**: the agreed goal and the graph as it stands, with what's in hand marked on it.
 - **The journal is wherever the binding for "record in the session's journal" keeps it**: what happened, and why.
 
@@ -139,7 +148,7 @@ The needs: read the issue and its neighbourhood, search existing cards, update t
 Chalk claims all of these. With both installed, bind them in your agent instructions (`CLAUDE.md` or `AGENTS.md`):
 
 ```markdown
-- Work goes through a-star, from planning to the finish.
+- Work goes through a-star, from planning to the handover.
 - chalk writes everything that reaches GitHub, and the session's journal.
 - Each need a-star names as a plain verb goes to the chalk skill or agent that claims it.
 ```
