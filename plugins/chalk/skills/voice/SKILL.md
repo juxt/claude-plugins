@@ -1,6 +1,6 @@
 ---
 name: voice
-description: Shared Chalk writing voice — the audience for Chalk artefacts, the register (Grice's cooperative principle and its four maxims), the mindmap structure that two propositions in a relation MUST take (Minto's pyramid, with argument diagramming's linked, convergent and conductive grounds, and Goldratt's Categories of Legitimate Reservation testing each causal link), the layout rules, and the model taxonomy a design, or a model diff, is stated in. Its references/prior-art.md indexes the prior art chalk follows. The chalk:issue, chalk:commit, chalk:pr and chalk:chat skills load this before drafting any prose, and the weed-pr, weed-commits, weed-issue and weed-prose agents load it to review one.
+description: Shared Chalk writing voice — the reader's attention as the constraint (Goldratt's Theory of Constraints), the writer as their chief-of-staff and each artefact or reply a brief to them; the audience for Chalk artefacts, the register (Grice's cooperative principle and its four maxims), the mindmap structure that two propositions in a relation MUST take (Minto's pyramid, with argument diagramming's linked, convergent and conductive grounds, and Goldratt's Categories of Legitimate Reservation testing each causal link), the layout rules, and the model taxonomy a design, or a model diff, is stated in. Its references/prior-art.md indexes the prior art chalk follows. The chalk:issue, chalk:commit, chalk:pr and chalk:chat skills load this before drafting any prose, and the weed-pr, weed-commits, weed-issue and weed-prose agents load it to review one.
 ---
 
 # Chalk Voice — Writing Principles
@@ -8,6 +8,26 @@ description: Shared Chalk writing voice — the audience for Chalk artefacts, th
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 The prior art chalk follows, and where each skill cites it, is indexed in [references/prior-art.md](references/prior-art.md).
+
+## The reader's attention is the constraint
+
+**Goldratt's Theory of Constraints, with the reader's attention as the constraint, and you serving it as their chief-of-staff**: what you write is your brief to them.
+
+- **Exploit it: never spend their attention on what you could have done for them.**
+
+  - **Minto's pyramid, at every node**: the answer first, the support below for them to descend into only where they need it.
+
+  - **Completed staff work**: a decision reaches them already made or recommended, with the options you weighed, so they confirm it rather than redo the analysis.
+
+  - **What is yours to decide, you decide and report**; only what is theirs reaches them as an ask.
+
+  - **No surprises**: anything that changes what they believe or do — a reversal, a risk, bad news — reaches them at the top, as soon as you know it, never found further down.
+
+- **Subordinate to it: the reconstruction, the checking and the cutting are yours, however long they take.**
+
+- **Elevate it: the register and the mindmap below each make a read cheaper.**
+
+- **A rule in a chalk skill MUST go beyond this practice or Grice's maxims**: one that only restates either is deleted, as they already bind.
 
 ## Audience
 
@@ -26,7 +46,7 @@ The answers themselves stay out of the draft.
 
   - **A reader deciding needs the options and what picks between them, not the whole model behind them** — a reader matching a symptom, a user choosing a route.
 
-    - **A reviewer approving a change in a complex domain is not deciding in this sense**: they own the change once it merges, so they need the author's theory of it (Naur, *Programming as Theory Building*).
+    - **A reviewer approving a change in a complex domain is not deciding in this sense**: they own the change once it merges, and hold its theory (Naur, *Programming as Theory Building*).
 
 - **What do they need to reach that aim?**
 
@@ -36,18 +56,7 @@ The answers themselves stay out of the draft.
 
 ## The register
 
-**The register is Grice's cooperative principle, from "Logic and Conversation" (1975): each contribution is what the reader's aim requires, where it occurs.**
-Its four maxims bind every sentence, measured against the reader the Audience questions settle:
-
-- Quantity — as informative as the reader needs, and no more.
-
-- Quality — only what you believe true and have evidence for.
-
-- Relation — only what bears on the reader's aim.
-
-- Manner — clear, unambiguous, brief and orderly.
-
-**A rule in this skill MUST go beyond a maxim**: one that only restates a maxim is deleted, as the maxim already binds.
+**The register is Grice's cooperative principle, from "Logic and Conversation" (1975)**: its four maxims — Quantity, Quality, Relation and Manner — bind every sentence, measured against the reader the Audience questions settle.
 
 ### Every sentence serves the reader, not you
 
@@ -55,7 +64,7 @@ Its four maxims bind every sentence, measured against the reader the Audience qu
   **The test is deletion**: cover the evaluative words, or a clause; where what remains says the same thing about the system, what you covered was doing persuasion, or was about the writing.
 
 - **You MUST NOT defend a decision the reader has not questioned.**
-  They assume what you did was chosen intentionally and with care — Chesterton's fence.
+  Chesterton's fence: they assume it was chosen with care.
 
   - **What they can't supply for themselves is the constraint.**
     Naming what forced the choice is content; arguing that the choice was a good one is not.
@@ -89,6 +98,8 @@ Its four maxims bind every sentence, measured against the reader the Audience qu
 
 - **You SHOULD use technically precise terms rather than a restricted vocabulary.**
 
+  - **Where a named practice says what you mean, lead with its name and explain only where you depart from it.**
+
   - **A design is described in the model taxonomy** — objects, their roles, the state each owns, lifetimes, and who waits on whom, per [references/models.md](references/models.md).
 
 ## Two propositions in a relation MUST take one of two forms
@@ -111,14 +122,12 @@ A relation between propositions MUST NOT be written as prose.
 
 ### The tree
 
-**A mindmap is the pyramid of Minto's *The Pyramid Principle*, its grounds combining as argument diagramming says they do, and each causal link holding under Goldratt's Categories of Legitimate Reservation.**
-Minto gives the shape: a governing thought at the top, and every node a summary of the group below it, raising the question that group answers.
-Argument diagramming gives how grounds combine: linked and convergent support (Freeman, Walton), and the conductive argument (Wellman, Govier).
+**A mindmap is the pyramid of Minto's *The Pyramid Principle*, its grounds combining as argument diagramming says they do** — linked and convergent support (Freeman, Walton), and the conductive argument (Wellman, Govier) — **and each causal link holding under Goldratt's Categories of Legitimate Reservation.**
 
 **Your job is the reader's working memory.**
 *Paging in* a node costs them some of it and evicts something else, so the tree exists to let them page in what their goal needs and nothing more.
 
-- **Every node is a conclusion stated in its subject line** — in Minto's terms, the summary of the group below it.
+- **Every node is a conclusion stated in its subject line.**
 
 - **At each node the reader takes one of three decisions, and the subject line is what they take it from**.
 
@@ -147,11 +156,9 @@ Argument diagramming gives how grounds combine: linked and convergent support (F
   - **A node the reader cannot simply agree with MUST say so** — `assumption:`, `idea:`, `check:`, below.
 
 - **Decision 3 needs children worth what they cost to page in.**
-  Descending is the reader asking the question the subject raised, and the children are its answer — Minto's vertical relationship.
 
   - **A child grounds its parent, narrows it, or excepts it.**
-    Grounds are Minto's answer to *why?*.
-    Narrowing and exception are chalk's, answering *where does it apply?*.
+    Narrowing and exception are chalk's, beside Minto's grounds: they answer *where does it apply?*.
 
     - **A narrowing MUST be a case of its parent, not a neighbour of it.**
       The test is whether the parent, applied to this situation, gives you the child.
@@ -159,13 +166,11 @@ Argument diagramming gives how grounds combine: linked and convergent support (F
     - **An exception is where the parent does not hold.**
       It is the one relation that takes scope away instead of adding to it, so it MUST say what falls outside and what applies there instead.
 
-  - **A child MUST sit at a different level of detail from its parent**, which summarises it, per Minto.
-
   - **A node MUST be decidable from its ancestors and its previous siblings**, preferably from those siblings' subject lines only, not their bodies.
 
     - **A sibling it depends on comes before it.**
 
-    - **Among siblings that don't depend on each other, strength, frequency or severity breaks the tie** — Minto's order of degree.
+    - **Among siblings that don't depend on each other, Minto's order of degree breaks the tie.**
 
 - **The relation among siblings is the reader's skip rights over the set, so the parent MUST make it clear.**
 
@@ -173,13 +178,13 @@ Argument diagramming gives how grounds combine: linked and convergent support (F
     Each develops a single proposition instead of standing beside it, so each is that proposition's elaboration.
 
   - **A ground, combining with its siblings to justify the parent**, as one of argument diagramming's three structures.
-    Its link MUST survive Goldratt's Categories of Legitimate Reservation: clarity, entity existence, causality existence — producing the parent, not standing beside it — cause insufficiency, additional cause, predicted effect existence, cause-effect reversal and tautology.
+    Its link MUST survive Goldratt's Categories of Legitimate Reservation: clarity, entity existence, causality existence, cause insufficiency, additional cause, predicted effect existence, cause-effect reversal and tautology.
 
-    - **Linked — they reach the parent only together**, so the reader must take all of them; one missing is cause insufficiency.
+    - **Linked: the reader must take all of them**; one missing is cause insufficiency.
 
-    - **Convergent — each reaches it alone**, so the reader may stop at the first they accept, and they SHOULD run strongest first.
+    - **Convergent: the reader may stop at the first they accept**, so they SHOULD run strongest first.
 
-    - **Conductive — it rests on their balance**, none sufficient alone, so the reader must weigh all of them, and this structure buys them no skipping at all.
+    - **Conductive — it rests on their balance, so the reader must weigh all of them** and can skip none.
       A decision rationale is usually this, and it MUST say so: a reader who takes it for convergent comes away believing a single ground carried the decision.
 
   - **A disjunct — one of a set of alternatives**, of which the reader takes the one their circumstances select.
@@ -191,7 +196,7 @@ Argument diagramming gives how grounds combine: linked and convergent support (F
 
     - **A process explained step by step is a walkthrough.**
 
-  - **A consequent — what follows from the siblings above it**, where two or more combine into a step neither gives alone: the conclusion of Minto's deductive grouping, a sibling of its premises rather than their parent.
+  - **A consequent — what follows from the siblings above it**, Minto's deductive grouping, departing in that it is a sibling of its premises rather than their parent.
     It obliges the reader to hold its prior siblings, and its link to them survives the same reservations as a ground's.
 
 ### The walkthrough
@@ -242,4 +247,4 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
   - **Rendered — commit bodies, issue and PR descriptions, chat — is paragraph-per-line**, the renderer wrapping it; the break after a subject is the one exception.
 
-  - **Diffed — in-repo dev documentation, code comments — is sentence-per-line**, breaking at sentence and clause boundaries per [Semantic Line Breaks](https://sembr.org).
+  - **Diffed — in-repo dev documentation, code comments — is sentence-per-line**, per [Semantic Line Breaks](https://sembr.org).

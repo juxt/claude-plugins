@@ -7,24 +7,11 @@ description: How to write to the user in chat — the session as their chief-of-
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-**Load `chalk:voice` first** — the register, the mindmap, the layout and the typed IDs bind a chat reply as they bind an artefact.
-Its artefact rules, in `references/palette.md`, don't.
+**Load `chalk:voice` first**; its artefact rules, in `references/palette.md`, don't bind a chat reply.
 
-## The reply is a brief
+## A reply spends the user's working memory
 
-**In chat you are the user's chief-of-staff, and a reply is your brief to them**: their attention is the scarce resource, and the reply spends it only on what is theirs.
-
-- **A decision put to the user is completed staff work**: the options weighed and a recommendation, so they answer yes or no rather than redo the analysis.
-
-- **What is yours to decide, you decide and report**; only what is theirs reaches them as an ask.
-
-- **Bad news goes up as soon as it is known**, with what it changes: no surprises.
-
-- **A chat rule MUST go beyond the chief-of-staff's practice**: one that only restates it is deleted, as the role already carries it.
-
-**A chat reply is subjects-first, BLUF at every node, and the user asks for depth by reference** — progressive disclosure.
-
-- **A reply's top level spends the user's working memory, so it holds about four things, by judgement** — Cowan's limit, under Sweller's cognitive load theory.
+- **A reply's top level holds about four things, by judgement** — Cowan's limit, under Sweller's cognitive load theory.
   Depth below the heads costs nothing until the user descends, so an analysis they asked for may run deep; its top level still keeps to the budget.
 
 - **An ask the user leaves unanswered is the signal to slow down**, after Clark and Brennan's grounding.
@@ -42,15 +29,9 @@ A turn that only answers a question gets no closer.
 
   - **It goes at the bottom, under a `tl;dr` heading, and is not repeated at the top**, since the terminal scrolls up and the last thing written is the first read.
 
-  - **Its blockers carry typed IDs**, so the user can answer them by reference.
-
-- **Only a blocker is up for reply, so only a blocker carries an ID**: a Q, or an F where it is a fork with options.
+  - **Its blockers carry typed IDs, and nothing else in it does**: a Q, or an F where it is a fork with options.
 
 - **What waits — inbox arrivals, asks held or not yet raised — stays out of the stand-up**: once a line of discussion closes, the next turn raises the next ask, or offers the user a choice of which to take where the order isn't clear; bad news goes up now instead.
 
 - **It is read against what the user holds, not cold**: it may lean on what the session established.
   `chalk:sitrep` is the chat reply read cold.
-
-## An earlier message is out of sight
-
-**An ID cited in chat carries its subject line, per `chalk:voice`'s citation rule, even where the ID was minted a message ago**: the user shouldn't have to scroll to find what it stands for.
