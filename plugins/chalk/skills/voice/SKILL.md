@@ -60,9 +60,6 @@ Its four maxims bind every sentence, measured against the reader the Audience qu
 
   - What goes there instead is a consequence, or nothing.
 
-- **An artefact recording a change MUST name the fact that was true and is no longer** — a commit body, a PR's What changes.
-  It is stated objectively, never as a belief attributed to the reader: "the watermark wasn't being replicated", not "you believed the watermark was replicated".
-
 - The strings that betray these rules, as common cases rather than an exhaustive list — cut the variant you find on the same grounds:
   - Persuasion — "powerful", "seamless", "blazing-fast", "robust", "elegant", "revolutionary", "significantly", "dramatically", "seriously".
   - Self-ranking — "the key change here", "importantly", "notably", "crucially", "it's worth noting", "the single most", "critically".
@@ -248,8 +245,6 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
   - **A reply holding nothing up for reply carries none** — a plain answer, a confirmation, a report of what ran.
 
-  - **A commit body carries none**: nobody replies to one.
-
   - **An ID MUST be stable.**
 
     - **In chat, its scope is the session, not the reply.**
@@ -321,10 +316,6 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
 **Anything the artefact points at — a commit, an issue number, a file path, a named section — MUST exist and MUST say what the sentence claims it says.**
 Verify before publishing rather than from memory: `git cat-file -e <sha>^{commit}`, and read the subject.
-
-- **A SHA is quotable only once it has landed on the target branch.**
-
-- **Refer to an unlanded commit by a shortened form of its subject line instead.**
 
 **A citation MUST carry the node's subject line, not the ID alone.**
 The ID is a handle for replying, not a substitute for the content.

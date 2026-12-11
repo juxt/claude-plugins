@@ -109,7 +109,7 @@ Report each, naming the node, the decision it fails, and what it leans on.
 ### Check the references
 
 **Check that every reference resolves to what the sentence implies** — an issue, a commit, a path, a named step or section.
-A SHA on an unlanded branch is a gap, per `chalk:voice`.
+A SHA on an unlanded branch is a gap, per `references/palette.md`'s *Link the earlier decisions that still bind*.
 
 **Collect every reference first, then test existence in a single command.**
 

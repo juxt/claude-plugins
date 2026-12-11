@@ -41,7 +41,9 @@ You MUST load these skills first:
 
    **A commit is a change-log artefact, so the body carries the *transition*** — why it changed from X to Y, and how to migrate.
 
-   **It MUST name the fact that was true and is no longer**, per `chalk:voice`.
+   **It MUST name the fact that was true and is no longer**, stated objectively, never as a belief attributed to the reader: "the watermark wasn't being replicated", not "you believed the watermark was replicated".
+
+   **It carries no typed IDs**, per `chalk:voice`'s labels: nobody replies to a commit body.
 
    **What to omit:** anything self-evident from the diff, the code or the linked issue, and the play-by-play of how you got there — keep the road that closed and why, not the order you walked.
    **What was run and what wasn't is not the body's either**: it dates, and belongs to the PR's Evidence, or an `assumption:` tag at the claim it bears on.

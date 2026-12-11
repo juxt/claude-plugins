@@ -42,6 +42,9 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
 
 - **A commit's body links a decision the commit changes even where its PR already does, and a constraint that binds that commit alone**; one that binds the whole change stays in the PR's Situation.
 
+- **A SHA is quotable only once it has landed on the target branch**; an unlanded commit is cited by a shortened form of its subject line instead.
+  A rebase or a reword rewrites every SHA after it, and the artefact outlives the branch.
+
 - **An earlier decision with no live constraint on this work stays out**, however much of the model it shaped — history the reader doesn't need is the before restated.
 
 ## The sections
@@ -130,7 +133,7 @@ Non-Goals is the Kubernetes KEP template's, which PEP lacks.
   It opens with the change in a sentence, preceded by the model where Situation is cut.
   Where the change introduces an algorithm or a process, it carries a worked example aimed at the path that isn't obvious; where it is user-visible, a concrete before/after — SQL with realistic output, a CLI invocation, a config snippet.
 
-  - **Each delta MUST name the fact that was true and is no longer**, per `chalk:voice`.
+  - **Each delta MUST name the fact that was true and is no longer**, stated objectively, never as a belief attributed to the reader: "the watermark wasn't being replicated", not "you believed the watermark was replicated".
     **Where the old fact is just the negation of the new one, the new one names it**: "group-by now spills" says what was true before.
 
   - **A delta that reverses an earlier decision links it**, named as changed with the new reasons.
