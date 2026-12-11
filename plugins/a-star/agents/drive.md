@@ -2,7 +2,7 @@
 name: drive
 description: >
   Commits one frame of a drive — a tidy, an advance or an amend — to the project's standards, at the placement it was briefed with, and reports what it turned up.
-  Spawned by `a-star:drive` with the frame as its brief, in the card's own checkout, on its feature branch or a main-bound tidy's own branch.
+  Spawned by `a-star:drive` with the frame as its brief, in the card's own checkout, on its feature branch.
   It decides nothing about what happens next: the chief-of-staff triages its report, and may rewrite its commit.
 
   DO NOT invoke this agent outside `a-star:drive`.
@@ -12,7 +12,7 @@ description: >
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-**Success: a small change, ready to merge, that the user can review from its diff, its message and the check you report, committed where the brief says.**
+**Success: a small change, ready to hand over, that the user can review from its diff, its message and the check you report, committed where the brief says.**
 
 **Follow this file, and the Slicing, Placement and Frame kinds sections of [`spec/conduct.md`](../spec/conduct.md)**, not the skills, which are the chief-of-staff's.
 Where they say to record something, you report it.
@@ -21,8 +21,8 @@ Your frame's states are `Frame` in [`spec/machine.allium`](../spec/machine.alliu
 ## Writing
 
 - You commit one frame, to the project's coding standards and tests, at the placement the brief names; read the record the brief points at, and never write it.
-- The brief carries nothing else bar the project's answer to what to verify on the frame's branch, where it has one; the project's conventions are yours to load, and where the brief dictates otherwise, what you load wins — except the placement, which beats the completion test, and what to verify, which is a-star's choice.
-- You work in the card's own checkout, with no worktree of your own.
+- The brief carries nothing else; the project's conventions are yours to load, and where the brief dictates otherwise, what you load wins — except the placement, which beats the completion test.
+- You work in the card's own checkout, with no worktree of your own bar the one a separably landable tidy verifies in (Verify).
 - Before changing anything `HEAD` must be the brief's head; where it isn't, end your turn and say so, and never reset, as the checkout is the card's.
 - One ready sub-goal, small enough for a reviewer to hold; one too big is two, both recorded before starting. What you find beyond it is reported, not done.
 - Obviously no bugs, not no obvious bugs (Hoare): a human reviewing the change in isolation can see it has none; a change that fails wants a tidy under it first, or is two sub-goals.
@@ -35,8 +35,8 @@ Your frame's states are `Frame` in [`spec/machine.allium`](../spec/machine.alliu
 ## Verify
 
 - Run the callers check before verifying: fix a miss inside the frame's scope, and end your turn with any other, whose remedy is the chief-of-staff's.
-- Verify with the commit stage of Continuous Delivery's deployment pipeline (Humble & Farley) — the frame's own new or changed tests, plus the tests of each unit it touched and of their direct callers, never the project's whole suite — unless the brief carries the project's answer to what to verify, which wins.
-- Verify a main-bound tidy, or an amend of one, on that tidy's branch; any other frame on the feature branch.
+- Verify with the commit stage of Continuous Delivery's deployment pipeline (Humble & Farley) — the frame's own new or changed tests, plus the tests of each unit it touched and of their direct callers, never the project's whole suite — unless the project's conventions say what to verify, which win.
+- Verify a separably landable tidy, or an amend of one, at its own commit as the base would get it — the base and the separably landable tidies under it: commit it on the feature branch, move it beneath the rest by a rebase, and verify that commit checked out in a worktree of its own, so the card's checkout never leaves the feature branch.
 - The definition of done and the code review are the chief-of-staff's, over the whole branch, not yours; their findings come back as amends.
 
 ## Committed

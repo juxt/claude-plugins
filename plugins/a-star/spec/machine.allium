@@ -1,23 +1,20 @@
 -- allium: 3
 -- a-star's machine: the chief-of-staff's session, and the darts, frames and yields it runs. How each rule is carried out is conduct.md, under the rule's name.
 
-enum Finish { no_pr | standalone_pr | pr_on_issue }
 enum Move { dart | drive | revert | replan | park | done }
 enum YieldKind { increment | sub_goal | unwalked_route | earlier_commit | constraint | route_question | invalidating_finding | user_decision }
 enum FrameKind { tidy | advance | amend }
-enum Placement { tidy_branch | under_advance | inside_commit | top }
+enum Placement { bottom | under_advance | inside_commit | top }
 enum Gate { review_units | code_review | definition_of_done }
-enum ParkCause { user_stops | plan_drafted | pick_up_blocked | finish_undecidable }
+enum ParkCause { user_stops | plan_drafted | pick_up_blocked }
 
 entity Plan {
     status: shaping | agreed
     output: issue | implementation
-    finish: Finish when output = implementation
 }
 
 external entity Commit {
     landed: Boolean
-    main_bound: Boolean
 }
 
 entity Session {
@@ -28,8 +25,9 @@ entity Session {
     code_reviewed: Boolean
     done_checked: Boolean
     revert_in_hand: Boolean
-    status: planning | choosing | reverting | finishing | awaiting_merge | parked | exited
-    exit: filed | done when status = exited
+    parked_handed_over: Boolean
+    status: planning | choosing | reverting | awaiting_landing | parked | exited
+    exit: filed | landed when status = exited
 
     sub_goals: SubGoal with session = this
     darts: Dart with session = this
@@ -40,8 +38,13 @@ entity Session {
     in_hand: frames where status = writing | verifying
     open_frames: frames where status = writing | verifying | parked
     live_darts: darts where status = running | waiting
-    triage_due: status = choosing and untriaged.count > 0
+    triage_due: untriaged.count > 0
+        and (status = choosing or (status = awaiting_landing and not untriaged.first.changes_work))
     stopped: status = parked or status = exited
+    landing: if status = exited and exit = landed: landed
+        else if status = awaiting_landing or (status = parked and parked_handed_over and done_checked): ready_to_land
+        else if sub_goals.any(s => s.status = done) and sub_goals.all(s => s.status = done or s.status = superseded): code_complete
+        else: in_progress
 
     transitions status {
         planning -> choosing
@@ -49,19 +52,20 @@ entity Session {
         planning -> exited
         choosing -> planning
         choosing -> reverting
-        choosing -> finishing
+        choosing -> awaiting_landing
         choosing -> parked
+        choosing -> exited
         reverting -> choosing
         reverting -> parked
-        finishing -> choosing
-        finishing -> awaiting_merge
-        finishing -> parked
-        finishing -> exited
-        awaiting_merge -> choosing
-        awaiting_merge -> exited
+        reverting -> exited
+        awaiting_landing -> choosing
+        awaiting_landing -> parked
+        parked -> awaiting_landing
+        awaiting_landing -> exited
         parked -> planning
         parked -> choosing
         parked -> reverting
+        parked -> exited
         terminal: exited
     }
 }
@@ -112,9 +116,6 @@ entity Frame {
     session: Session
     sub_goal: SubGoal
     status: writing | verifying | parked | committed | failed
-    ci_passed: Boolean
-
-    main_bound: sub_goal.placement = tidy_branch or (sub_goal.amends != null and sub_goal.amends.main_bound)
 
     transitions status {
         writing -> verifying
@@ -146,12 +147,14 @@ entity Yield {
     completes: Commit? when kind = sub_goal | increment
     bears_on: Set<SubGoal>
     triaged: Boolean
+
+    changes_work: changes_goal or changes_target or (kind != route_question and kind != user_decision and kind != constraint)
 }
 
 invariant PlacementFitsKind {
     for s in SubGoals:
         (s.placement = inside_commit implies s.kind = amend) and (s.kind = amend implies s.placement = inside_commit)
-            and ((s.placement = tidy_branch or s.placement = under_advance) implies s.kind = tidy)
+            and ((s.placement = bottom or s.placement = under_advance) implies s.kind = tidy)
 }
 
 invariant OneFrameInHand {
@@ -241,6 +244,9 @@ rule RevertDone {
     requires: session.status = reverting
     ensures: session.status = choosing
     ensures: session.revert_in_hand = false
+    ensures: session.in_review_units = false
+    ensures: session.code_reviewed = false
+    ensures: session.done_checked = false
     ensures: MoveDue(session: session)
     ensures:
         for sub_goal in not_replayed:
@@ -276,11 +282,12 @@ rule TakePark {
 rule Park {
     when: Parks(session, cause)
     requires: cause = user_stops or session.autopilot
-    requires: cause = user_stops implies session.status in {planning, choosing, reverting, finishing}
+    requires: cause = user_stops implies session.status in {planning, choosing, reverting, awaiting_landing}
     requires: cause = plan_drafted implies session.status = planning
     requires: cause = pick_up_blocked implies (session.status = choosing and not session.picked_up)
-    requires: cause = finish_undecidable implies session.status = finishing
+    let handed_over = session.status = awaiting_landing
     ensures: session.status = parked
+    ensures: session.parked_handed_over = handed_over
     ensures:
         for frame in session.in_hand:
             frame.status = parked
@@ -291,10 +298,11 @@ rule Resume {
     requires: session.status = parked
     ensures: session.status =
         if session.revert_in_hand: reverting
+        else if session.parked_handed_over and session.done_checked and session.untriaged.count = 0: awaiting_landing
         else if session.plan.status = agreed: choosing
         else: planning
     ensures:
-        if not session.revert_in_hand and session.plan.status = agreed:
+        if not session.revert_in_hand and not (session.parked_handed_over and session.done_checked and session.untriaged.count = 0) and session.plan.status = agreed:
             if not session.picked_up:
                 PickUpCard(session: session)
             else if session.open_frames.count = 0:
@@ -337,45 +345,38 @@ rule PassGate {
 rule TakeDone {
     when: Take(session, move)
     requires: move = done and session.status = choosing and session.open_frames.count = 0
-    requires: session.sub_goals.all(s => s.status = done or s.status = superseded)
+    requires: session.landing = code_complete
     requires: session.in_review_units and session.code_reviewed and session.done_checked
-    ensures: session.status = finishing
+    ensures: session.status = awaiting_landing
 }
 
-rule Finish {
-    when: FinishDecided(session, outcome, user_agreed)
-    requires: session.status = finishing
-    requires: outcome = session.plan.finish or user_agreed or (session.autopilot and outcome = no_pr)
-    ensures:
-        if outcome = no_pr:
-            session.status = exited
-            session.exit = done
-        else:
-            session.status = awaiting_merge
-}
-
-rule FinishReopens {
-    when: FinishFoundAmend(session)
-    requires: session.status = finishing or session.status = awaiting_merge
-    ensures: session.status = choosing
-    ensures: MoveDue(session: session)
-}
-
-rule Merged {
-    when: UserMerged(session)
-    requires: session.status = awaiting_merge
-    ensures: session.status = exited
-    ensures: session.exit = done
+rule HandoverReopens {
+    when: y: Yield.created
+    requires: y.session.status = awaiting_landing and y.changes_work
+    ensures: y.session.status = choosing
+    ensures: MoveDue(session: y.session)
 }
 
 rule Restack {
-    when: Restacked(session, base_landed)
-    requires: session.status = awaiting_merge
+    when: Restacked(session)
+    requires: session.status in {choosing, awaiting_landing, parked} and session.open_frames.count = 0 and not session.revert_in_hand
     ensures: session.done_checked = false
     ensures:
-        if base_landed:
+        if session.status = awaiting_landing:
             session.status = choosing
             MoveDue(session: session)
+}
+
+rule UserLanded {
+    when: UserLands(session)
+    requires: session.status != exited
+    ensures: session.status = exited
+    ensures: session.exit = landed
+    ensures: session.revert_in_hand = false
+    ensures:
+        for frame in session.open_frames:
+            frame.status = failed
+            frame.sub_goal.status = pending
 }
 
 rule AddSubGoal {
@@ -444,7 +445,7 @@ rule Triage {
             if not s.autopilot:
                 UserAsked(session: s, about: y)
     ensures:
-        if s.status = choosing and s.untriaged.count > 0:
+        if s.triage_due:
             Triage(y: s.untriaged.first)
 }
 
@@ -489,7 +490,7 @@ rule Verify {
 
 rule Committed {
     when: Verified(frame)
-    requires: frame.status = verifying and (not frame.main_bound or frame.ci_passed)
+    requires: frame.status = verifying
     ensures: frame.status = committed
     ensures: frame.sub_goal.status = done
     ensures: frame.session.in_review_units = false
