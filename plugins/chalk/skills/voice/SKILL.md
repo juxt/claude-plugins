@@ -15,17 +15,24 @@ The prior art chalk follows, and where each skill cites it, is indexed in [refer
 The answers themselves stay out of the draft.
 
 - **Who is your reader?**
-  For Chalk artefacts, a professional, competent, senior engineer familiar with the product and codebase you are writing about.
-  In chat, it is the person you are working with, holding whatever the session has already established.
+
+  - **For a Chalk artefact, a professional, competent, senior engineer familiar with the product and codebase you are writing about.**
+
+  - **In chat, the person you are working with, holding whatever the session has already established.**
 
 - **What is their aim in reading — understanding, or a decision?**
-  Understanding is Diátaxis 'explanation', and is the usual aim for a Chalk artefact.
-  A reader deciding — a reader matching a symptom, a user choosing a route — needs the options and what picks between them, not the whole model behind them.
-  A reviewer approving a change in a complex domain is not deciding in this sense: they have to own the change once it merges, so their aim is understanding — the author's theory of it (Naur, *Programming as Theory Building*).
+
+  - **Understanding is Diátaxis 'explanation', and the usual aim for a Chalk artefact.**
+
+  - **A reader deciding needs the options and what picks between them, not the whole model behind them** — a reader matching a symptom, a user choosing a route.
+
+    - **A reviewer approving a change in a complex domain is not deciding in this sense**: they own the change once it merges, so they need the author's theory of it (Naur, *Programming as Theory Building*).
 
 - **What do they need to reach that aim?**
-  Each artefact skill names its readers, what each is doing, and what success looks like for each.
-  **You write for all of them at once; satisfying one is no licence to drop another.**
+
+  - **Each artefact skill names its readers, what each is doing, and what success looks like for each.**
+
+  - **You write for all of them at once; satisfying one is no licence to drop another.**
 
 ## The register
 
