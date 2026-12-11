@@ -80,7 +80,7 @@ Requires the `gh` CLI to be installed and authenticated (`gh auth login`).
 
   ```markdown
   - chalk writes everything that reaches GitHub, and the session's journal.
-  - Use `chalk:voice` when writing to me.
+  - Use `chalk:chat` when writing to me.
   ```
 
 - **Pair it with [A⭐](../a-star/)**, which runs the work and names what it needs written; chalk writes it.
@@ -91,7 +91,7 @@ Requires the `gh` CLI to be installed and authenticated (`gh auth login`).
 
 Each skill and agent says what it is for in its own description.
 The writing skills (`voice`, `goal-tree`, `journal`, and the `weed-*` agents behind `issue`, `commit` and `pr`) are loaded by the others rather than run directly.
-`code-comments` is the exception: nothing else can know you're about to write a comment, so load it yourself.
+`code-comments` and `chat` are the exceptions: nothing else can know you're about to write a comment, or that a reply is about to reach you, so bind them yourself.
 
 ## Permissions
 

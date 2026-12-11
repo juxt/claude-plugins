@@ -63,7 +63,7 @@ Load, via the Skill tool:
 **Write each section as a mindmap**, per `chalk:voice`.
 **The skill is in helping the reader see quickly what they can skip**, not in making the body short: depth below a subject line costs a skipping reader almost nothing, and a missing model sentence costs every reviewer the rebuild.
 
-**The body MUST open with a tl;dr**, per `chalk:voice` — the summary sentence, then the mindmap, with no heading over it.
+**The body MUST open with a tl;dr**, per `chalk:voice`'s `references/palette.md` — the summary sentence, then the mindmap, with no heading over it.
 
 ## Commits that land first
 
@@ -113,7 +113,7 @@ It is the theory distilled across the branch.
 "Each group's ranks are offsets into the sorted stream" is derivable from a diff, at the cost of reconstructing the algorithm; it stays.
 "`aggregate` now calls `append`" is read off the diff at a glance; it goes.
 
-**Open one or two levels of abstraction above the work**, per `chalk:voice`'s hourglass.
+**Open one or two levels of abstraction above the work**, per the palette's *Open at the level the reader arrives at*.
 
 **Open with Situation: what the reader must hold for What changes to read as the answer**, as a short succession of what still holds, the model first and before any type name.
 **What changes is then one tree of deltas**: each names what was true and why, what is true now and why, and what follows, with the mechanism and decisions under the delta they belong to.
@@ -121,7 +121,7 @@ Where Situation is cut, What changes opens with the model in a sentence instead.
 
 - **A new algorithm or process gets a worked example, aimed at the path that isn't obvious.**
 
-**Before handing it to `weed-pr`, ask what the reader will ask first, and answer it in place**, and check every `→` reads as "therefore".
+**Before handing it to `weed-pr`, ask what the reader will ask first, and answer it in place**.
 
 ## Weed the draft
 

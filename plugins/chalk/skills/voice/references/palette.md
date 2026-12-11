@@ -30,6 +30,11 @@ Where two entries below overlap, put the material in one of them and don't split
 
 - **What wasn't run or measured is tagged `assumption:` at the claim it bears on**, on a PR as on an issue, and so is a motivation not yet confirmed, such as a root cause never reproduced.
 
+## Open at the level the reader arrives at
+
+**An artefact opens one or two levels of abstraction above the work — what is being done, and why, in the context it sits in — and everything above that is the reader's own.**
+It is where Minto's introduction starts: the Situation the reader already holds, before the governing thought.
+
 ## Link the earlier decisions that still bind
 
 **A PR, an issue and a commit's body link each earlier decision whose constraint still binds this work, and each one this work changes.**
@@ -42,6 +47,9 @@ The prior art is Nygard's ADRs, where a decision links the one it supersedes wit
 
 - **A commit's body links a decision the commit changes even where its PR already does, and a constraint that binds that commit alone**; one that binds the whole change stays in the PR's Situation.
 
+- **A SHA is quotable only once it has landed on the target branch**; an unlanded commit is cited by a shortened form of its subject line instead.
+  A rebase or a reword rewrites every SHA after it, and the artefact outlives the branch.
+
 - **An earlier decision with no live constraint on this work stays out**, however much of the model it shaped — history the reader doesn't need is the before restated.
 
 ## The sections
@@ -51,7 +59,11 @@ tl;dr is PEP's Abstract; Potential approach on an issue and What changes on a PR
 Non-Goals is the Kubernetes KEP template's, which PEP lacks.
 
 - **tl;dr** — **compulsory on every path.**
-  It fills the two slots `chalk:voice` gives a tl;dr: the opening summary sentence, then the mindmap.
+  It opens the body with no heading over it: a summary sentence, then a mindmap at takeaway grain — one top-level bullet per takeaway, children backing it up — then the first real section.
+  **It summarises the artefact for its reader, not the session for its author**, and MUST be readable by someone who did not see the session, the branch or the prior state.
+
+  - **The summary sentence is an abstract, and MUST be one sentence**: what is true now, in the terms the reader arrives with.
+    **It MUST NOT argue the change**: the grounds are the body's, and a summary that starts giving them is the body arriving early.
   **A reader who reads only the tl;dr can skip the rest**, so no conclusion further down — a reversal, a consequence that changes what they do, a decision — is missing from it.
 
   - **The abstract works like a bloom filter: false negatives are the failure that matters.**
@@ -130,7 +142,7 @@ Non-Goals is the Kubernetes KEP template's, which PEP lacks.
   It opens with the change in a sentence, preceded by the model where Situation is cut.
   Where the change introduces an algorithm or a process, it carries a worked example aimed at the path that isn't obvious; where it is user-visible, a concrete before/after — SQL with realistic output, a CLI invocation, a config snippet.
 
-  - **Each delta MUST name the fact that was true and is no longer**, per `chalk:voice`.
+  - **Each delta MUST name the fact that was true and is no longer**, stated objectively, never as a belief attributed to the reader: "the watermark wasn't being replicated", not "you believed the watermark was replicated".
     **Where the old fact is just the negation of the new one, the new one names it**: "group-by now spills" says what was true before.
 
   - **A delta that reverses an earlier decision links it**, named as changed with the new reasons.

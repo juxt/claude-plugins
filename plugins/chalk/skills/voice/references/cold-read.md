@@ -48,7 +48,7 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 ### What the reader already knows
 
 **A question about something more than two levels of abstraction above the work is not a gap**, and you do not report it.
-The draft opens one or two levels above the work, per `chalk:voice`'s hourglass, and everything above that is the reader's own.
+The draft opens one or two levels above the work, per `references/palette.md`'s *Open at the level the reader arrives at*, and everything above that is the reader's own.
 
 ### What you change
 
@@ -96,8 +96,9 @@ A subject that led a reader to skip what their goal needed, or to agree and keep
   - **A causal link failing one of `chalk:voice`'s Categories of Legitimate Reservation is a gap**, named by the reservation it fails.
 
   - **A deduction in prose is a gap**, inside an elaboration as much as anywhere.
-    A run of "so", "because", "therefore" or "which means" across clauses, or reasoning carried in table cells — "p2's A@3 precedes it, so p2 moves up" — belongs as consequent children or an `A → B → C` chain.
+    A run of "so", "because", "therefore" or "which means" across clauses, or reasoning carried in table cells — "p2's A@3 precedes it, so p2 moves up" — belongs as consequent children.
     A table of data is not reasoning, and stays unrestricted.
+    An interleaving's cells are notation, per `references/interleaving.md`, and stay too.
 
   - **A list of propositions in prose is a gap**: a run of claims joined by semicolons or commas, in an elaboration or a paragraph, is a conjunction, which `chalk:voice` makes a mindmap.
     The test is whether each item could be agreed or disputed alone; a list of noun phrases inside one claim, or the mechanism or example developing one, is not one.
@@ -109,7 +110,7 @@ Report each, naming the node, the decision it fails, and what it leans on.
 ### Check the references
 
 **Check that every reference resolves to what the sentence implies** — an issue, a commit, a path, a named step or section.
-A SHA on an unlanded branch is a gap, per `chalk:voice`.
+A SHA on an unlanded branch is a gap, per `references/palette.md`'s *Link the earlier decisions that still bind*.
 
 **Collect every reference first, then test existence in a single command.**
 

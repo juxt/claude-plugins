@@ -41,7 +41,9 @@ You MUST load these skills first:
 
    **A commit is a change-log artefact, so the body carries the *transition*** — why it changed from X to Y, and how to migrate.
 
-   **It MUST name the fact that was true and is no longer**, per `chalk:voice`.
+   **It MUST name the fact that was true and is no longer**, stated objectively, never as a belief attributed to the reader: "the watermark wasn't being replicated", not "you believed the watermark was replicated".
+
+   **It carries no typed IDs**, per `chalk:voice`'s labels: nobody replies to a commit body.
 
    **What to omit:** anything self-evident from the diff, the code or the linked issue, and the play-by-play of how you got there — keep the road that closed and why, not the order you walked.
    **What was run and what wasn't is not the body's either**: it dates, and belongs to the PR's Evidence, or an `assumption:` tag at the claim it bears on.
@@ -53,8 +55,6 @@ You MUST load these skills first:
    - **An invariant this commit sets up that later code relies on is stated in its body too, with what would break it**, so a later reader finds it.
    - A test whose assertion changes meaning is called out in the body.
 
-   **Check every `→` in the body reads as "therefore"** — a sequence, a "stacked on" or two independent premises are not one.
-
    **The body runs: this commit's own context, if any, then what changed, naming the fact that was true and no longer is, then the decisions, each a bullet of a mindmap, per `chalk:voice`**.
    - **Its context is only what this commit relies on that the PR's Situation doesn't give**, such as an invariant this commit sets up; often there is none, and the body opens with the change.
    - **It links an earlier decision this commit changes, and one whose constraint binds this commit alone**, per `chalk:voice`'s `references/palette.md`, *Link the earlier decisions that still bind*.
@@ -64,7 +64,7 @@ You MUST load these skills first:
    - **No headings.**
 
    - **Rarely a tl;dr.**
-     The subject line is the body's tl;dr, so most bodies would only repeat it. A body long enough that its argument needs summarising MAY open with one, per `chalk:voice`, ahead of the opening paragraph.
+     The subject line is the body's tl;dr, so most bodies would only repeat it. A body long enough that its argument needs summarising MAY open with one, per `chalk:voice`'s `references/palette.md`, ahead of the opening paragraph.
 
 3. **Weed the message.**
 

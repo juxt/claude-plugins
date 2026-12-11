@@ -13,13 +13,13 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 A sitrep is the return brief: it zooms out one level from the thread in hand, rather than re-entering at the same one.
 It opens at the goals the session serves, with the thread in hand placed under one of them.
-It is `chalk:voice`'s stand-up — done, next, blocked on you — at that altitude, with each part grouped by goal.
+It is `chalk:chat`'s stand-up — done, next, blocked on you — at that altitude, with each part grouped by goal.
 
 `$ARGUMENTS`, if given, narrows the scope; report only on that and say in one line what you left out.
 
 ## Before you write
 
-- **Load `chalk:voice`** — the register, every parent a claim its children back up, and the typed-ID scheme the open items run on.
+- **Load `chalk:chat`**, which loads `chalk:voice` — the register, every parent a claim its children back up, and the typed-ID scheme the open items run on.
 
 - **Its register applies; its palette doesn't.**
 
@@ -77,7 +77,7 @@ Per item, children give **the options and your lean, as completed staff work**, 
 - **A closed item drops out silently.**
 
 **The sitrep is the stand-up, so it carries no separate tl;dr.**
-Blocked on you sits last, per `chalk:voice`'s placement for chat, and readable cold still binds: a return brief is the one chat reply read cold.
+Blocked on you sits last, per `chalk:chat`'s stand-up, and readable cold still binds: a return brief is the one chat reply read cold.
 
 ## When the work has an issue or an open PR
 
