@@ -1,0 +1,514 @@
+-- allium: 3
+-- a-star's machine: the chief-of-staff's session, and the darts, frames and yields it runs. How each rule is carried out is conduct.md, under the rule's name.
+
+enum Finish { no_pr | standalone_pr | pr_on_issue }
+enum Move { dart | drive | revert | replan | park | done }
+enum YieldKind { increment | sub_goal | unwalked_route | earlier_commit | constraint | route_question | invalidating_finding | user_decision }
+enum FrameKind { tidy | advance | amend }
+enum Placement { tidy_branch | under_advance | inside_commit | top }
+enum Gate { review_units | code_review | definition_of_done }
+enum ParkCause { user_stops | plan_drafted | pick_up_blocked | finish_undecidable }
+
+entity Plan {
+    status: shaping | agreed
+    output: issue | implementation
+    finish: Finish when output = implementation
+}
+
+external entity Commit {
+    landed: Boolean
+    main_bound: Boolean
+}
+
+entity Session {
+    plan: Plan
+    autopilot: Boolean
+    picked_up: Boolean
+    in_review_units: Boolean
+    code_reviewed: Boolean
+    done_checked: Boolean
+    revert_in_hand: Boolean
+    status: planning | choosing | reverting | finishing | awaiting_merge | parked | exited
+    exit: filed | done when status = exited
+
+    sub_goals: SubGoal with session = this
+    darts: Dart with session = this
+    frames: Frame with session = this
+    yields: Yield with session = this
+    untriaged: yields where not triaged
+    ready_sub_goals: sub_goals where status = ready and is_ready
+    in_hand: frames where status = writing | verifying
+    open_frames: frames where status = writing | verifying | parked
+    live_darts: darts where status = running | waiting
+    triage_due: status = choosing and untriaged.count > 0
+    stopped: status = parked or status = exited
+
+    transitions status {
+        planning -> choosing
+        planning -> parked
+        planning -> exited
+        choosing -> planning
+        choosing -> reverting
+        choosing -> finishing
+        choosing -> parked
+        reverting -> choosing
+        reverting -> parked
+        finishing -> choosing
+        finishing -> awaiting_merge
+        finishing -> parked
+        finishing -> exited
+        awaiting_merge -> choosing
+        awaiting_merge -> exited
+        parked -> planning
+        parked -> choosing
+        parked -> reverting
+        terminal: exited
+    }
+}
+
+entity SubGoal {
+    session: Session
+    status: pending | ready | in_hand | done | superseded
+    kind: FrameKind
+    placement: Placement
+    amends: Commit? when kind = amend
+    depends_on: Set<SubGoal>
+    waits_on: SubGoal?
+    blocked_by_question: Boolean
+
+    is_ready: depends_on.all(d => d.status = done) and (waits_on = null or waits_on.status = done) and not blocked_by_question
+
+    transitions status {
+        pending -> ready
+        pending -> in_hand
+        ready -> in_hand
+        in_hand -> done
+        in_hand -> pending
+        in_hand -> ready
+        done -> pending
+        done -> ready
+        pending -> superseded
+        ready -> superseded
+        terminal: superseded
+    }
+}
+
+entity Dart {
+    session: Session
+    status: running | waiting | cleared | lost
+
+    transitions status {
+        running -> waiting
+        waiting -> running
+        running -> cleared
+        waiting -> cleared
+        running -> lost
+        waiting -> lost
+        terminal: cleared, lost
+    }
+}
+
+entity Frame {
+    session: Session
+    sub_goal: SubGoal
+    status: writing | verifying | parked | committed | failed
+    ci_passed: Boolean
+
+    main_bound: sub_goal.placement = tidy_branch or (sub_goal.amends != null and sub_goal.amends.main_bound)
+
+    transitions status {
+        writing -> verifying
+        verifying -> writing
+        verifying -> committed
+        writing -> parked
+        verifying -> parked
+        parked -> writing
+        writing -> failed
+        verifying -> failed
+        parked -> failed
+        terminal: committed, failed
+    }
+}
+
+entity Yield {
+    session: Session
+    kind: YieldKind
+    from_dart: Dart?
+    from_frame: Frame?
+    changes_goal: Boolean
+    changes_target: Boolean
+    frame_kind: FrameKind when kind = sub_goal | increment
+    placement: Placement when kind = sub_goal | increment
+    commit: Commit when kind = earlier_commit
+    blocks_frame: Boolean when kind = earlier_commit | sub_goal | increment
+    supersedes: Set<Commit> when kind = sub_goal | increment
+    unlanded_superseded: supersedes where not landed
+    completes: Commit? when kind = sub_goal | increment
+    bears_on: Set<SubGoal>
+    triaged: Boolean
+}
+
+invariant PlacementFitsKind {
+    for s in SubGoals:
+        (s.placement = inside_commit implies s.kind = amend) and (s.kind = amend implies s.placement = inside_commit)
+            and ((s.placement = tidy_branch or s.placement = under_advance) implies s.kind = tidy)
+}
+
+invariant OneFrameInHand {
+    for session in Sessions:
+        session.in_hand.count <= 1
+}
+
+rule BeginPlanning {
+    when: UserStartsCard(plan, autopilot, parked)
+    requires: parked = null or parked.status = parked
+    ensures:
+        if parked != null:
+            parked.autopilot = autopilot
+            SessionResumed(session: parked)
+        else:
+            let session = Session.created(
+                plan: plan, autopilot: autopilot, picked_up: false,
+                status: if plan.status = agreed: choosing else: planning)
+            if plan.status = agreed:
+                PickUpCard(session: session)
+}
+
+rule Go {
+    when: UserSaysGo(session)
+    requires: session.status = planning
+    ensures: session.plan.status = agreed
+    ensures:
+        if session.plan.output = issue:
+            session.status = exited
+            session.exit = filed
+        else:
+            session.status = choosing
+            if not session.picked_up:
+                PickUpCard(session: session)
+            else:
+                MoveDue(session: session)
+}
+
+rule PickUp {
+    when: CardPickedUp(session)
+    requires: session.status = choosing and not session.picked_up
+    ensures: session.picked_up = true
+    ensures: MoveDue(session: session)
+}
+
+rule SetAutopilot {
+    when: UserSetsAutopilot(session, autopilot)
+    requires: session.autopilot != autopilot
+    ensures: session.autopilot = autopilot
+}
+
+rule ChooseMove {
+    when: MoveDue(session)
+    requires: session.status = choosing
+    ensures: Take(session: session, move:
+        if session.open_frames.count = 0 and session.ready_sub_goals.count > 0: drive else: dart)
+}
+
+rule TakeDart {
+    when: Take(session, move)
+    requires: move = dart and session.status = choosing
+    ensures: Dart.created(session: session, status: running)
+}
+
+rule TakeDrive {
+    when: Take(session, move)
+    requires: move = drive and session.status = choosing and session.picked_up
+    requires: session.open_frames.count = 0 and session.ready_sub_goals.count > 0
+    let sub_goal = session.ready_sub_goals.first
+    ensures: sub_goal.status = in_hand
+    ensures: Frame.created(session: session, sub_goal: sub_goal, status: writing)
+}
+
+rule TakeRevert {
+    when: Take(session, move)
+    requires: move = revert and session.status = choosing and session.picked_up
+    ensures: session.status = reverting
+    ensures: session.revert_in_hand = true
+    ensures:
+        for frame in session.open_frames:
+            frame.status = failed
+            frame.sub_goal.status = if frame.sub_goal.is_ready: ready else: pending
+}
+
+rule RevertDone {
+    when: Replayed(session, not_replayed)
+    requires: session.status = reverting
+    ensures: session.status = choosing
+    ensures: session.revert_in_hand = false
+    ensures: MoveDue(session: session)
+    ensures:
+        for sub_goal in not_replayed:
+            sub_goal.status = if sub_goal.is_ready: ready else: pending
+}
+
+rule TakeReplan {
+    when: Take(session, move)
+    requires: move = replan and session.status = choosing
+    ensures: session.status = planning
+    ensures: session.plan.status = shaping
+    ensures:
+        for frame in session.open_frames:
+            frame.status = failed
+            frame.sub_goal.status = pending
+    ensures:
+        for dart in session.live_darts:
+            dart.status = lost
+    ensures:
+        for y in session.untriaged:
+            y.triaged = true
+}
+
+rule TakePark {
+    when: Take(session, move)
+    requires: move = park and session.status = choosing and session.ready_sub_goals.count = 0
+    ensures: session.status = parked
+    ensures:
+        for frame in session.in_hand:
+            frame.status = parked
+}
+
+rule Park {
+    when: Parks(session, cause)
+    requires: cause = user_stops or session.autopilot
+    requires: cause = user_stops implies session.status in {planning, choosing, reverting, finishing}
+    requires: cause = plan_drafted implies session.status = planning
+    requires: cause = pick_up_blocked implies (session.status = choosing and not session.picked_up)
+    requires: cause = finish_undecidable implies session.status = finishing
+    ensures: session.status = parked
+    ensures:
+        for frame in session.in_hand:
+            frame.status = parked
+}
+
+rule Resume {
+    when: SessionResumed(session)
+    requires: session.status = parked
+    ensures: session.status =
+        if session.revert_in_hand: reverting
+        else if session.plan.status = agreed: choosing
+        else: planning
+    ensures:
+        if not session.revert_in_hand and session.plan.status = agreed:
+            if not session.picked_up:
+                PickUpCard(session: session)
+            else if session.open_frames.count = 0:
+                MoveDue(session: session)
+    ensures:
+        for frame in session.frames where status = parked:
+            frame.status = writing
+}
+
+rule DartLost {
+    when: session: Session.stopped
+    for dart in session.live_darts:
+        ensures: dart.status = lost
+}
+
+rule ShapeFindsMiss {
+    when: ShapingFoundMiss(session, needs_revert, first_caller)
+    requires: session.status = choosing and session.open_frames.count = 0
+    ensures: session.in_review_units = false
+    ensures:
+        if needs_revert:
+            Take(session: session, move: revert)
+        else:
+            SubGoalFound(session: session, kind: amend, placement: inside_commit, amends: first_caller, prerequisite_of: null)
+}
+
+rule PassGate {
+    when: GatePassed(session, gate)
+    requires: session.status = choosing and session.open_frames.count = 0
+    requires: gate = review_units or (gate = code_review and session.in_review_units) or (gate = definition_of_done and session.code_reviewed)
+    ensures:
+        if gate = review_units:
+            session.in_review_units = true
+        else if gate = code_review:
+            session.code_reviewed = true
+        else:
+            session.done_checked = true
+}
+
+rule TakeDone {
+    when: Take(session, move)
+    requires: move = done and session.status = choosing and session.open_frames.count = 0
+    requires: session.sub_goals.all(s => s.status = done or s.status = superseded)
+    requires: session.in_review_units and session.code_reviewed and session.done_checked
+    ensures: session.status = finishing
+}
+
+rule Finish {
+    when: FinishDecided(session, outcome, user_agreed)
+    requires: session.status = finishing
+    requires: outcome = session.plan.finish or user_agreed or (session.autopilot and outcome = no_pr)
+    ensures:
+        if outcome = no_pr:
+            session.status = exited
+            session.exit = done
+        else:
+            session.status = awaiting_merge
+}
+
+rule FinishReopens {
+    when: FinishFoundAmend(session)
+    requires: session.status = finishing or session.status = awaiting_merge
+    ensures: session.status = choosing
+    ensures: MoveDue(session: session)
+}
+
+rule Merged {
+    when: UserMerged(session)
+    requires: session.status = awaiting_merge
+    ensures: session.status = exited
+    ensures: session.exit = done
+}
+
+rule Restack {
+    when: Restacked(session, base_landed)
+    requires: session.status = awaiting_merge
+    ensures: session.done_checked = false
+    ensures:
+        if base_landed:
+            session.status = choosing
+            MoveDue(session: session)
+}
+
+rule AddSubGoal {
+    when: SubGoalFound(session, kind, placement, amends, prerequisite_of)
+    ensures:
+        let sub_goal = SubGoal.created(
+            session: session, status: pending, kind: kind, placement: placement, amends: amends)
+        if sub_goal.is_ready:
+            sub_goal.status = ready
+        if prerequisite_of != null and prerequisite_of.status = writing:
+            PrerequisiteFound(frame: prerequisite_of, sub_goal: sub_goal)
+}
+
+rule SubGoalReady {
+    when: sub_goal: SubGoal.is_ready
+    requires: sub_goal.status = pending
+    ensures: sub_goal.status = ready
+}
+
+rule SubGoalReReadied {
+    when: ChiefOfStaffReadies(sub_goal)
+    requires: sub_goal.status = pending and sub_goal.is_ready
+    ensures: sub_goal.status = ready
+}
+
+rule Supersede {
+    when: ChiefOfStaffSupersedes(sub_goal)
+    requires: sub_goal.status = pending or sub_goal.status = ready
+    ensures: sub_goal.status = superseded
+}
+
+rule TriageDue {
+    when: session: Session.triage_due
+    ensures: Triage(y: session.untriaged.first)
+}
+
+rule Triage {
+    when: Triage(y)
+    let s = y.session
+    ensures: y.triaged = true
+    ensures:
+        if y.changes_goal or y.changes_target:
+            Take(session: s, move: if y.changes_goal: replan else: revert)
+            if y.from_dart != null:
+                DartReport(dart: y.from_dart)
+        else if y.kind = unwalked_route:
+            Take(session: s, move: dart)
+        else if (y.kind = sub_goal or y.kind = increment) and y.unlanded_superseded.count > 1:
+            Take(session: s, move: revert)
+        else if (y.kind = sub_goal or y.kind = increment) and y.unlanded_superseded.count = 1:
+            for commit in y.unlanded_superseded:
+                SubGoalFound(session: s, kind: amend, placement: inside_commit, amends: commit, prerequisite_of: null)
+        else if (y.kind = sub_goal or y.kind = increment) and y.completes != null and not y.completes.landed:
+            SubGoalFound(session: s, kind: amend, placement: inside_commit, amends: y.completes, prerequisite_of: null)
+        else if (y.kind = sub_goal or y.kind = increment) and y.completes != null and y.frame_kind = amend:
+            SubGoalFound(session: s, kind: advance, placement: top, amends: null, prerequisite_of: if y.blocks_frame: y.from_frame else: null)
+        else if y.kind = sub_goal or y.kind = increment:
+            SubGoalFound(session: s, kind: y.frame_kind, placement: y.placement, amends: null, prerequisite_of: if y.blocks_frame: y.from_frame else: null)
+        else if y.kind = earlier_commit:
+            SubGoalFound(session: s, kind: amend, placement: inside_commit, amends: y.commit, prerequisite_of: if y.blocks_frame: y.from_frame else: null)
+        else if y.kind = route_question and y.from_dart != null:
+            ChiefOfStaffResumes(dart: y.from_dart)
+        else if y.kind = user_decision or y.kind = invalidating_finding:
+            for sub_goal in y.bears_on:
+                sub_goal.blocked_by_question = true
+            if not s.autopilot:
+                UserAsked(session: s, about: y)
+    ensures:
+        if s.status = choosing and s.untriaged.count > 0:
+            Triage(y: s.untriaged.first)
+}
+
+rule UserSettles {
+    when: UserAnswers(y)
+    requires: y.kind = user_decision or y.kind = invalidating_finding
+    ensures:
+        for sub_goal in y.bears_on:
+            sub_goal.blocked_by_question = false
+    ensures:
+        if y.from_dart != null:
+            ChiefOfStaffResumes(dart: y.from_dart)
+}
+
+rule DartAsks {
+    when: DartEndsTurn(dart, yield_kind, changes_goal, changes_target)
+    requires: dart.status = running
+    requires: yield_kind = route_question or yield_kind = invalidating_finding
+    ensures: dart.status = waiting
+    ensures: Yield.created(
+        session: dart.session, kind: yield_kind, from_dart: dart,
+        changes_goal: changes_goal, changes_target: changes_target, triaged: false)
+}
+
+rule DartAnswered {
+    when: ChiefOfStaffResumes(dart)
+    requires: dart.status = waiting
+    ensures: dart.status = running
+}
+
+rule DartReports {
+    when: DartReport(dart)
+    requires: dart.status = running or dart.status = waiting
+    ensures: dart.status = cleared
+}
+
+rule Verify {
+    when: ReadyToVerify(frame)
+    requires: frame.status = writing
+    ensures: frame.status = verifying
+}
+
+rule Committed {
+    when: Verified(frame)
+    requires: frame.status = verifying and (not frame.main_bound or frame.ci_passed)
+    ensures: frame.status = committed
+    ensures: frame.sub_goal.status = done
+    ensures: frame.session.in_review_units = false
+    ensures: frame.session.code_reviewed = false
+    ensures: frame.session.done_checked = false
+}
+
+rule RevertForPrerequisite {
+    when: PrerequisiteFound(frame, sub_goal)
+    requires: frame.status = writing or frame.status = verifying
+    requires: sub_goal.status = pending or sub_goal.status = ready
+    ensures: frame.status = failed
+    ensures: frame.sub_goal.status = pending
+    ensures: frame.sub_goal.waits_on = sub_goal
+}
+
+rule Fail {
+    when: DriveFailed(frame)
+    requires: frame.status = writing or frame.status = verifying
+    ensures: frame.status = failed
+    ensures: frame.sub_goal.status = pending
+}
