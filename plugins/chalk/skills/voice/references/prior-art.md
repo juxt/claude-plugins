@@ -9,7 +9,7 @@ A bare section name under *where* is `chalk:voice`'s.
 | Cooperative principle and its maxims | Grice, "Logic and Conversation" (1975) | the register | The register |
 | The pyramid | Minto, *The Pyramid Principle* | the mindmap: governing thought, each node summarising the group below | The tree |
 | Linked, convergent and conductive grounds | Freeman, Walton; Wellman, Govier | how grounds combine | The tree |
-| Categories of Legitimate Reservation | Goldratt | testing each causal link | Each causal link survives the reservations |
+| Categories of Legitimate Reservation | Goldratt | testing each causal link | The tree |
 | Explanation | Diátaxis | an artefact's usual aim | Audience |
 | Programming as theory building | Naur | the reviewer owns the author's theory of the change | Audience; `chalk:pr` |
 | Run-in subheads | Chicago; Butterick, *Practical Typography* | layout, departing in that the head is a claim | Layout |

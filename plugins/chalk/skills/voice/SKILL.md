@@ -158,9 +158,7 @@ Every node they read is context they hold while reading the next, their capacity
 
   - **A child MUST sit at a different level of detail from its parent**, which summarises it, per Minto.
 
-  - **A list whose items are merely *related* to their parent is not a mindmap, and you MUST restructure it.**
-
-  - **A node MUST be decidable from its ancestors and its previous siblings.**
+  - **A node MUST be decidable from its ancestors and its previous siblings**, so a sibling it depends on comes before it; strength, frequency or severity — Minto's order of degree — only break ties among siblings that do not depend on each other.
     It preferably leans on those siblings' subject lines only, not their bodies.
 
 - **The relation among siblings is the reader's skip rights over the set, so the parent MUST make it clear.**
@@ -169,10 +167,11 @@ Every node they read is context they hold while reading the next, their capacity
     Each develops a single proposition instead of standing beside it, so each is that proposition's elaboration.
 
   - **A ground, combining with its siblings to justify the parent**, as one of argument diagramming's three structures.
+    Its link MUST survive Goldratt's Categories of Legitimate Reservation: clarity, entity existence, causality existence — producing the parent, not standing beside it — cause insufficiency, additional cause, predicted effect existence, cause-effect reversal and tautology.
 
-    - **Linked — they reach the parent only together**, so the reader must take all of them and a gap is fatal: the set MUST be complete or say that it is not.
+    - **Linked — they reach the parent only together**, so the reader must take all of them; one missing is cause insufficiency.
 
-    - **Convergent — each reaches it alone**, so the reader may stop at the first they accept: each MUST stand without its siblings, and they SHOULD run strongest first.
+    - **Convergent — each reaches it alone**, so the reader may stop at the first they accept, and they SHOULD run strongest first.
 
     - **Conductive — it rests on their balance**, none sufficient alone, so the reader must weigh all of them, and this structure buys them no skipping at all.
       A decision rationale is usually this, and it MUST say so: a reader who takes it for convergent comes away believing a single ground carried the decision.
@@ -184,38 +183,12 @@ Every node they read is context they hold while reading the next, their capacity
     **Succession is not consequence**: a stage follows the one above it in time, not from it, so it takes a plain ordered list; a process explained step by step is a walkthrough, below.
 
   - **A consequent — what follows from the siblings above it**, where two or more combine into a step neither gives alone: the conclusion of Minto's deductive grouping, a sibling of its premises rather than their parent.
-    It obliges the reader to hold its prior siblings, which is why it MUST come after them.
-
-- **Siblings are read in order, and dependency fixes it.**
-  A proposition that depends on an earlier sibling MUST come after it; strength, frequency or severity — Minto's order of degree — only break ties among siblings that do not depend on each other.
-
-### Each causal link survives the reservations
-
-**Every link where one claim is offered as the cause of another — a ground to its parent, premises to their consequent — MUST survive Goldratt's Categories of Legitimate Reservation**, from his Thinking Processes.
-
-- Clarity — the reader can say what the cause, the effect and the link between them claim.
-
-- Entity existence — the cause and the effect are each true.
-
-- Causality existence — the cause produces the effect, rather than standing beside it.
-
-- **Cause insufficiency — the cause produces the effect alone, or the set names what it needs alongside.**
-  The missing cause is a linked sibling, and a linked set without it is incomplete.
-
-- Additional cause — no unnamed cause would produce the same effect.
-
-- Predicted effect existence — the cause's other effects are there to be seen.
-
-- Cause-effect reversal — the effect does not produce the cause.
-
-- Tautology — the cause has evidence other than the effect it explains.
+    It obliges the reader to hold its prior siblings, and its link to them survives the same reservations as a ground's.
 
 ### The walkthrough
 
-**A walkthrough — of a mechanism, an algorithm, a worked example — is a mindmap whose siblings are successors.**
+**A walkthrough — of a mechanism, an algorithm, a worked example — is a mindmap whose siblings are successors, numbered.**
 Asked for by name, it takes this form, not a table or a run of prose.
-
-- **The steps are numbered**, since the order is part of what the reader has to get right.
 
 - **It opens with its anchor**: what the mechanism is for and the state it starts from, before any step.
 
