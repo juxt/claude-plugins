@@ -63,7 +63,7 @@ A⭐ aims to solve the following problems, and optimises for sustainability — 
 ## What A⭐ does, and what it doesn't
 
 **A⭐ owns the whole process, and `/a-star <card>` is the way in.**
-It is stated as state machines in [`spec/`](spec/) (`common`, `chief-of-staff`, `dart`, `drive`): what each move needs to be true, and what it records.
+It is stated as a state machine in [`spec/machine.allium`](spec/machine.allium) — what each move needs to be true — and how each rule is carried out in [`spec/conduct.md`](spec/conduct.md).
 
 - **It does:**
   - agree the goal with you — what the card is for, and how you'll know it's done, reasoned as a KAOS goal model (van Lamsweerde) — until you say go;
@@ -86,7 +86,7 @@ It is stated as state machines in [`spec/`](spec/) (`common`, `chief-of-staff`, 
   - how a commit message, PR description or issue is written, and what the tracker wants.
 
 - **Three choices are A⭐'s own, and your project answers them**: for a main-bound tidy's branch, what to verify; for the feature branch, what to verify, whether to push each commit and when a commit is done, for every commit on it, tidies that aren't main-bound included; and branch cleanup.
-  Where it doesn't answer one, A⭐ asks, bar two defaults in `spec/chief-of-staff.allium`'s `BeginPlanning` guidance: branch cleanup, and verifying each commit with Continuous Delivery's commit stage — its own tests and those of the code it touched — wherever CI runs the rest on the pushed branch.
+  Where it doesn't answer one, A⭐ asks, bar two defaults in `spec/conduct.md`'s `BeginPlanning`: branch cleanup, and verifying each commit with Continuous Delivery's commit stage — its own tests and those of the code it touched — wherever CI runs the rest on the pushed branch.
   Your definition of done gates what reaches you for review, each commit and the finish, not a drive's own verification.
   Where each commit goes is A⭐'s rule, not your project's, and so is that a main-bound tidy's branch is pushed and done once CI passes on it.
 
