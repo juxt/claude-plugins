@@ -114,11 +114,9 @@ A relation between propositions MUST NOT be written as prose.
 **A mindmap is the pyramid of Minto's *The Pyramid Principle*, its grounds combining as argument diagramming says they do, and each causal link holding under Goldratt's Categories of Legitimate Reservation.**
 Minto gives the shape: a governing thought at the top, and every node a summary of the group below it, raising the question that group answers.
 Argument diagramming gives how grounds combine: linked and convergent support (Freeman, Walton), and the conductive argument (Wellman, Govier).
-The rules below follow from one model of the reader, and name the rule each takes from these; the rest are chalk's own.
 
 **Your job is the reader's working memory.**
-Every node they read is context they hold while reading the next, their capacity is small, and it is already spoken for.
-*Paging in* a node costs them that capacity and evicts something else, so the tree exists to let them page in what their goal needs and nothing more.
+*Paging in* a node costs them some of it and evicts something else, so the tree exists to let them page in what their goal needs and nothing more.
 
 - **Every node is a conclusion stated in its subject line** — in Minto's terms, the summary of the group below it.
 
@@ -127,8 +125,6 @@ Every node they read is context they hold while reading the next, their capacity
   1. Irrelevant to my goal — skip the node and its whole subtree, unread.
   2. Understood and agreed — take the claim, skip the body, move on.
   3. Neither — page in the body, and recurse into it.
-
-  - **Decision 3 is the expensive one**, and every rule below exists to let the reader reach 1 or 2 more often.
 
 - **Decision 1 needs a subject the reader can place.**
 
@@ -165,8 +161,11 @@ Every node they read is context they hold while reading the next, their capacity
 
   - **A child MUST sit at a different level of detail from its parent**, which summarises it, per Minto.
 
-  - **A node MUST be decidable from its ancestors and its previous siblings**, so a sibling it depends on comes before it; strength, frequency or severity — Minto's order of degree — only break ties among siblings that do not depend on each other.
-    It preferably leans on those siblings' subject lines only, not their bodies.
+  - **A node MUST be decidable from its ancestors and its previous siblings**, preferably from those siblings' subject lines only, not their bodies.
+
+    - **A sibling it depends on comes before it.**
+
+    - **Among siblings that don't depend on each other, strength, frequency or severity breaks the tie** — Minto's order of degree.
 
 - **The relation among siblings is the reader's skip rights over the set, so the parent MUST make it clear.**
 
@@ -187,7 +186,10 @@ Every node they read is context they hold while reading the next, their capacity
     Each MUST name the condition that picks it, or the reader cannot tell which is theirs and has to read all of them.
 
   - **A successor — one stage of an ordered process**, where the order is part of what the reader has to get right.
-    **Succession is not consequence**: a stage follows the one above it in time, not from it, so it takes a plain ordered list; a process explained step by step is a walkthrough, below.
+
+    - **Succession is not consequence, so stages take a plain ordered list**: a stage follows the one above it in time, not from it.
+
+    - **A process explained step by step is a walkthrough.**
 
   - **A consequent — what follows from the siblings above it**, where two or more combine into a step neither gives alone: the conclusion of Minto's deductive grouping, a sibling of its premises rather than their parent.
     It obliges the reader to hold its prior siblings, and its link to them survives the same reservations as a ground's.
@@ -209,16 +211,21 @@ Asked for by name, it takes this form, not a table or a run of prose.
 ### Nodes carry labels a reader can act on
 
 - **You SHOULD tag a bullet where the tag sharpens it**, prefixing the subject line — 'goal:', 'pro:', 'con:', 'idea:', 'assumption:', 'check:'.
-  A tag is a claim, not decoration: 'assumption:' says you have not verified it, which stops the next reader building on it as though you had.
 
-- **A node up for reply — a decision, an open question, an idea, a fork — MUST carry a typed ID**, prefixing the subject line, so the reader can answer it by reference, wherever it is written: an artefact, a plan file, a chat reply.
+  - **A tag is a claim, not decoration**: 'assumption:' says you have not verified it, so the next reader doesn't build on it as though you had.
+
+- **A node up for reply — a decision, an open question, an idea, a fork — MUST carry a typed ID**, prefixing the subject line.
   **D1** for a decision, **Q1** for a question, **I1** for an idea, **F1** for a fork still open, **D2.1** for D2's first child; **C1** for a constraint and **A1** for an assumption, where a skill IDs them.
+
+  - **The ID lets the reader answer by reference, wherever the node is written** — an artefact, a plan file, a chat reply.
 
   - **An ID MUST NOT collide with a name the domain already uses** — TPC-H's Q1–Q22, a ticket scheme, a version — so lengthen the prefix: **OQ1** beside query names.
 
   - **Output holding nothing up for reply carries none** — a plain answer, a confirmation, a report of what ran.
 
-  - **An ID MUST be stable across its scope — the artefact, or in chat the session — and a new node takes the next free number, never a recycled one.**
+  - **An ID MUST be stable across its scope** — the artefact, or in chat the session.
+
+  - **A new node takes the next free number, never a recycled one.**
 
   - **A citation MUST carry the node's subject line, not the ID alone**: a reader who can't see the original — a later artefact, a fresh session, a chat reply a message on — gets nothing from "Q1 is still open".
 
