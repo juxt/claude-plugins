@@ -11,7 +11,7 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 ## A reply spends the user's working memory
 
-- **A reply's top level holds about four things, by judgement** — Cowan's limit, under Sweller's cognitive load theory.
+- **A reply's top level holds about four things, by judgement** — Cowan's limit, under cognitive load theory.
   Depth below the heads costs nothing until the user descends, so an analysis they asked for may run deep; its top level still keeps to the budget.
 
 - **An ask the user leaves unanswered is the signal to slow down**, after Clark and Brennan's grounding.
@@ -27,7 +27,7 @@ A turn that only answers a question gets no closer.
 
 - **It departs from the daily stand-up in two places.**
 
-  - **It goes at the bottom, under a `tl;dr` heading, and is not repeated at the top**, since the terminal scrolls up and the last thing written is the first read.
+  - **It goes at the bottom, under a `tl;dr` heading, and is not repeated at the top**.
 
   - **Its blockers carry typed IDs, and nothing else in it does**: a Q, or an F where it is a fork with options.
 

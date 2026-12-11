@@ -14,6 +14,7 @@ A bare section name under *where* is `chalk:voice`'s.
 | Explanation | Diátaxis | an artefact's usual aim | Audience |
 | Programming as theory building | Naur | the reviewer owns the author's theory of the change | Audience; `chalk:pr` |
 | Run-in subheads | Chicago; Butterick, *Practical Typography* | layout, departing in that the head is a claim | Layout |
+| Semantic Line Breaks | [sembr.org](https://sembr.org) | sentence-per-line for a diffed destination | Layout |
 | Chesterton's fence | Chesterton | the reader assumes the code was chosen with care | The register; `chalk:code-comments`; palette |
 | Chief-of-staff | the role in companies and governments | the writer's role: completed staff work, deciding what's yours, no surprises | The reader's attention is the constraint |
 | BLUF; progressive disclosure | military writing; interface design | subjects first, depth on request | The reader's attention is the constraint; The tree's three decisions |

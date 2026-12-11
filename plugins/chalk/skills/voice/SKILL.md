@@ -27,7 +27,7 @@ The prior art chalk follows, and where each skill cites it, is indexed in [refer
 
 - **Elevate it: the register and the mindmap below each make a read cheaper.**
 
-- **A rule in a chalk skill MUST go beyond this practice or Grice's maxims**: one that only restates either is deleted, as they already bind.
+- **A rule in a chalk skill MUST go beyond this practice or Grice's maxims**: one that only restates either is deleted.
 
 ## Audience
 
@@ -46,7 +46,7 @@ The answers themselves stay out of the draft.
 
   - **A reader deciding needs the options and what picks between them, not the whole model behind them** — a reader matching a symptom, a user choosing a route.
 
-    - **A reviewer approving a change in a complex domain is not deciding in this sense**: they own the change once it merges, and hold its theory (Naur, *Programming as Theory Building*).
+    - **A reviewer approving a change in a complex domain is not deciding in this sense**: they own the change once it merges, and hold its theory (Naur).
 
 - **What do they need to reach that aim?**
 
@@ -56,7 +56,7 @@ The answers themselves stay out of the draft.
 
 ## The register
 
-**The register is Grice's cooperative principle, from "Logic and Conversation" (1975)**: its four maxims — Quantity, Quality, Relation and Manner — bind every sentence, measured against the reader the Audience questions settle.
+**The register is Grice's cooperative principle**: its four maxims — Quantity, Quality, Relation and Manner — bind every sentence, measured against the reader the Audience questions settle.
 
 ### Every sentence serves the reader, not you
 
@@ -64,7 +64,7 @@ The answers themselves stay out of the draft.
   **The test is deletion**: cover the evaluative words, or a clause; where what remains says the same thing about the system, what you covered was doing persuasion, or was about the writing.
 
 - **You MUST NOT defend a decision the reader has not questioned.**
-  Chesterton's fence: they assume it was chosen with care.
+  Chesterton's fence, from the reader's side: they assume it was chosen with care.
 
   - **What they can't supply for themselves is the constraint.**
     Naming what forced the choice is content; arguing that the choice was a good one is not.
@@ -122,10 +122,7 @@ A relation between propositions MUST NOT be written as prose.
 
 ### The tree
 
-**A mindmap is the pyramid of Minto's *The Pyramid Principle*, its grounds combining as argument diagramming says they do** — linked and convergent support (Freeman, Walton), and the conductive argument (Wellman, Govier) — **and each causal link holding under Goldratt's Categories of Legitimate Reservation.**
-
-**Your job is the reader's working memory.**
-*Paging in* a node costs them some of it and evicts something else, so the tree exists to let them page in what their goal needs and nothing more.
+**A mindmap is Minto's pyramid, its grounds linked, convergent or conductive as argument diagramming has them, and each causal link holding under Goldratt's Categories of Legitimate Reservation.**
 
 - **Every node is a conclusion stated in its subject line.**
 
@@ -222,8 +219,6 @@ Asked for by name, it takes this form, not a table or a run of prose.
 - **A node up for reply — a decision, an open question, an idea, a fork — MUST carry a typed ID**, prefixing the subject line.
   **D1** for a decision, **Q1** for a question, **I1** for an idea, **F1** for a fork still open, **D2.1** for D2's first child; **C1** for a constraint and **A1** for an assumption, where a skill IDs them.
 
-  - **The ID lets the reader answer by reference, wherever the node is written** — an artefact, a plan file, a chat reply.
-
   - **An ID MUST NOT collide with a name the domain already uses** — TPC-H's Q1–Q22, a ticket scheme, a version — so lengthen the prefix: **OQ1** beside query names.
 
   - **Output holding nothing up for reply carries none** — a plain answer, a confirmation, a report of what ran.
@@ -238,13 +233,13 @@ Asked for by name, it takes this form, not a table or a run of prose.
 
 - **A blank line separates blocks**: one bullet from the next, one paragraph of an elaboration from the next.
 
-- **A subject MUST take its own line, its claim a bold run-in head**, after the Chicago Manual of Style's run-in subheads, with as little emphasis as possible (Butterick's *Practical Typography*).
+- **A subject MUST take its own line, its claim a bold run-in head**, after Chicago's run-in subheads, with as little emphasis as possible.
   Chalk departs from Chicago in one place: the head is the claim, never a topic label (Minto).
 
 - **Its elaboration starts on the line immediately below, in the same block**, indented to the subject's first character: two spaces under a top-level bullet, four under a nested one.
 
 - **The destination decides only the line format, by whether it is read rendered or as a diff**, and the format holds inside a bullet too.
 
-  - **Rendered — commit bodies, issue and PR descriptions, chat — is paragraph-per-line**, the renderer wrapping it; the break after a subject is the one exception.
+  - **Rendered — commit bodies, issue and PR descriptions, chat — is paragraph-per-line**; the break after a subject is the one exception.
 
-  - **Diffed — in-repo dev documentation, code comments — is sentence-per-line**, per [Semantic Line Breaks](https://sembr.org).
+  - **Diffed — in-repo dev documentation, code comments — is sentence-per-line**, per Semantic Line Breaks.
