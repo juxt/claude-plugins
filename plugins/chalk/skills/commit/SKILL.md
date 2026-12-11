@@ -66,7 +66,7 @@ You MUST load these skills first:
    - **No headings.**
 
    - **Rarely a tl;dr.**
-     The subject line is the body's tl;dr, so most bodies would only repeat it. A body long enough that its argument needs summarising MAY open with one, per `chalk:voice`, ahead of the opening paragraph.
+     The subject line is the body's tl;dr, so most bodies would only repeat it. A body long enough that its argument needs summarising MAY open with one, per `chalk:voice`'s `references/palette.md`, ahead of the opening paragraph.
 
 3. **Weed the message.**
 

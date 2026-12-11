@@ -63,7 +63,7 @@ Load, via the Skill tool:
 **Write each section as a mindmap**, per `chalk:voice`.
 **The skill is in helping the reader see quickly what they can skip**, not in making the body short: depth below a subject line costs a skipping reader almost nothing, and a missing model sentence costs every reviewer the rebuild.
 
-**The body MUST open with a tl;dr**, per `chalk:voice` — the summary sentence, then the mindmap, with no heading over it.
+**The body MUST open with a tl;dr**, per `chalk:voice`'s `references/palette.md` — the summary sentence, then the mindmap, with no heading over it.
 
 ## Commits that land first
 

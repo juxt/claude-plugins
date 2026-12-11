@@ -54,7 +54,11 @@ tl;dr is PEP's Abstract; Potential approach on an issue and What changes on a PR
 Non-Goals is the Kubernetes KEP template's, which PEP lacks.
 
 - **tl;dr** — **compulsory on every path.**
-  It fills the two slots `chalk:voice` gives a tl;dr: the opening summary sentence, then the mindmap.
+  It opens the body with no heading over it: a summary sentence, then a mindmap at takeaway grain — one top-level bullet per takeaway, children backing it up — then the first real section.
+  **It summarises the artefact for its reader, not the session for its author**, and MUST be readable by someone who did not see the session, the branch or the prior state.
+
+  - **The summary sentence is an abstract, and MUST be one sentence**: what is true now, in the terms the reader arrives with.
+    **It MUST NOT argue the change**: the grounds are the body's, and a summary that starts giving them is the body arriving early.
   **A reader who reads only the tl;dr can skip the rest**, so no conclusion further down — a reversal, a consequence that changes what they do, a decision — is missing from it.
 
   - **The abstract works like a bloom filter: false negatives are the failure that matters.**

@@ -50,7 +50,7 @@ Load, via the Skill tool:
 
 **Write each section as a mindmap**, per `chalk:voice`.
 
-**The body MUST open with a tl;dr**, per `chalk:voice` — the summary sentence, then the mindmap, with no heading over it.
+**The body MUST open with a tl;dr**, per `chalk:voice`'s `references/palette.md` — the summary sentence, then the mindmap, with no heading over it.
 
 ## Establish the why
 

@@ -8,7 +8,7 @@ description: How to write to the user in chat — the session as their chief-of-
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 **Load `chalk:voice` first** — the register, the mindmap, the layout and the typed IDs bind a chat reply as they bind an artefact.
-Its artefact rules — the palette, the opening tl;dr — don't.
+Its artefact rules, in `references/palette.md`, don't.
 
 ## The reply is a brief
 
@@ -32,7 +32,7 @@ Its artefact rules — the palette, the opening tl;dr — don't.
 
 ## A working turn closes with a stand-up
 
-**A turn that did work or leaves something open closes with a stand-up: `chalk:voice`'s tl;dr, at takeaway grain, as the daily stand-up's three questions.**
+**A turn that did work or leaves something open closes with a stand-up: a mindmap at takeaway grain — one bullet per takeaway — sorted into the daily stand-up's three questions.**
 A turn that only answers a question gets no closer.
 
 - **Its top-level bullets are the three parts, labelled Done, Next and Blocked on you**, with the takeaways as their children.
@@ -48,7 +48,7 @@ A turn that only answers a question gets no closer.
 
 - **What waits — inbox arrivals, asks held or not yet raised — stays out of the stand-up**: once a line of discussion closes, the next turn raises the next ask, or offers the user a choice of which to take where the order isn't clear; bad news goes up now instead.
 
-- **It is read against what the user holds, so `chalk:voice`'s readable-cold rule gives way to it** — the one tl;dr that rule doesn't bind.
+- **It is read against what the user holds, not cold**: it may lean on what the session established.
   `chalk:sitrep` is the chat reply read cold.
 
 ## An earlier message is out of sight

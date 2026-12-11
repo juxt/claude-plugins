@@ -284,29 +284,6 @@ Asked for by name, it takes this form, not a table or a run of prose.
 - **Where the details answer the higher-level problems, it climbs back up, lowest level first.**
   Where every detail plainly serves the opening, there is nothing to tie back, and the climb is omitted.
 
-## tl;dr
-
-- **A tl;dr is a mindmap at takeaway grain**: one top-level bullet per takeaway, children backing it up.
-
-  - **The mindmap is the part that is not optional.**
-    A summary sentence MAY come before it; the tree MUST be there either way.
-
-  - **That sentence is an abstract, and MUST be one sentence.**
-    It says what is true now, in the terms the reader arrives with.
-    **It MUST NOT argue the change**: the grounds are the body's, and a summary that starts giving them is the body arriving early.
-
-- **It summarises the artefact for its reader, not the session for its author**, and MUST be readable by someone who did not see the session, the branch or the prior state.
-
-- **It opens the artefact by default, and takes no heading there.**
-  The body starts with the summary sentence, then the mindmap, then the first real section.
-
-  - **Displaced from the opening, it MUST carry a `tl;dr` heading.**
-
-    - **Chat displaces it to the bottom, where it is the stand-up**, per `chalk:chat`.
-
-- **A destination MAY override the placement by saying so itself; whether an artefact has a tl;dr is its own skill's to say.**
-  Neither the takeaway-grain rule nor the readable-cold rule is overridable, bar `chalk:chat`'s stand-up, which is read against what the user holds.
-
 ## Prior art
 
 **chalk follows these practices, which its skills cite where each applies; this is the index to look them up.**
