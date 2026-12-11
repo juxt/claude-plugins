@@ -1,7 +1,7 @@
 ---
 name: a-star
 description: >
-  The a-star process, and the user's entry point to it: agree the goal with them until they say go, pick the card up, then take each move — dart, drive, revert, replan, park or done — by its guard, and finish or park the work.
+  The a-star process, and the user's entry point to it: agree the goal with them until they say go, pick the card up, then take each move — dart, drive, revert, replan, park or done — by its guard, and hand over or park the work.
   Every other a-star skill loads this one first — it points at the spec that carries the chief-of-staff, planning, the moves and their guards, triage, the roles, where sub-goals come from, the structure/behaviour split, what a-star records, and what it needs the project to say — and indexes the prior art a-star follows.
   Use when the user says "/a-star <issue>", "pick this up", "pick up #N", "start on #N", "let's plan this", "park this", "put this down", or resumes a card from an earlier session.
 user-invocable: true
@@ -12,7 +12,7 @@ argument-hint: "[issue]"
 
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
-**a-star owns the whole process, from the first question to the last report: it agrees the goal with the user, picks the card up, takes each move — dart, drive, revert, replan, park or done — and finishes or parks the work.**
+**a-star owns the whole process, from the first question to the last report: it agrees the goal with the user, picks the card up, takes each move — dart, drive, revert, replan, park or done — and hands over or parks the work.**
 The process is [`machine.allium`](../../spec/machine.allium), the state machine, and [`conduct.md`](../../spec/conduct.md), how each of its rules is carried out.
 
 - **You, the main session, are the chief-of-staff, and read both.**
@@ -53,4 +53,26 @@ Where a spec departs from one, it says so at the citation, and the row notes it.
 | Interruption at breakpoints; inbox | Iqbal & Bailey; Allen's GTD | arrivals wait for a thread's close | Autopilot off |
 | Parking lot | facilitation | a tangent is taken or parked, the user choosing | Autopilot off |
 | Ports and adapters | Cockburn's hexagonal architecture | needs named as plain verbs, bound by the project | conduct.md's header; README |
-| Ship/show/ask | Wilsenach, on Martin Fowler's blog | the project's, not a-star's: whether a change gets a PR | General |
+| Lifecycle hooks | git hooks | the landing states: a-star names the moment, the project's instructions say what happens; departs in calling nothing | conduct.md's Landing states; the defaults below |
+| Ship/show/ask | Wilsenach, on Martin Fowler's blog | the project's, not a-star's: whether a change gets a PR | the `ready_to_land` default |
+
+## The landing states' defaults
+
+**Where the project's instructions say nothing of a landing state (`Session.landing` in `machine.allium`), you follow its default here.**
+A PR that a default or the project's instructions call for is raised through the need raise a PR.
+
+- **`code_complete`: nothing.**
+
+- **`ready_to_land`: the PR the goal's landing names.**
+  At the go, recommend the first of these whose condition holds:
+  1. no PR, where the commit carries it all, or an issue carries the knowledge and nothing in the implementation is counter-intuitive;
+  2. a standalone PR, where there is no issue and something to share beyond the commit: one that carries the problem itself;
+  3. a PR on the issue, where the implementation is worth sharing in its own right: one that resolves the issue, or is part of it, or the unmerged PR of a card this one supersedes, its description rewritten.
+
+  Push the branch with `--force-with-lease`, then raise the PR.
+  Where there is no PR, the handover first updates the issue's description, where the work changed what it should say.
+  A blocking question on the PR holds the handover until it is settled; on autopilot it is left open on the PR, marked for the user.
+  A PR that exists mirrors the branch: a draft below `ready_to_land`, ready at it, its head and description following the branch.
+
+- **`landed`: branch cleanup.**
+  Delete local branches and worktrees whose work has fully landed, and offer to delete remote ones; never the checkout the session runs in, nor the branch it has checked out.

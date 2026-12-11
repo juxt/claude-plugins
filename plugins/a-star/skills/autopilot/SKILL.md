@@ -15,4 +15,4 @@ argument-hint: "on | off"
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 Load `a-star:a-star` first.
-Turning it on or off is the `SetAutopilot` rule; what each setting means is conduct.md's Autopilot off and Autopilot on, and for the user's decisions its `Triage` section; on autopilot, its `Park` and `Finish` sections too, in `spec/conduct.md`.
+Turning it on or off is the `SetAutopilot` rule; what each setting means is conduct.md's Autopilot off and Autopilot on, and for the user's decisions its `Triage` section; on autopilot, its `Park` and `TakeDone` sections too, in `spec/conduct.md`.
