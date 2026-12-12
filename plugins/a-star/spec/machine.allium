@@ -2,23 +2,18 @@
 -- a-star's machine: the card on a Kanban board (Anderson), the Mikado graph of nodes beneath it (Ellnestam & Brolund), and the attempts on it. How each rule is carried out is conduct.md, under the rule's name.
 
 enum Kind { tidy | advance | amend | decision }
-enum Placement { tidy_branch | under_advance | inside_commit | top }
+enum Placement { bottom | under_advance | inside_commit | top }
 enum Gate { review_units | code_review | definition_of_done }
 enum AttemptKind { dart | drive }
 enum FindingKind { prerequisite | amend | goal_change | target_change | question }
-enum Finish { no_pr | standalone_pr | pr_on_issue }
 
-external entity Commit {
-    main_bound: Boolean
-}
+external entity Commit {}
 
 entity Card {
     status: shaping | in_progress | in_review | landed | filed
     output: issue | implementation
-    finish: Finish when output = implementation
     autopilot: Boolean
     blocked: Boolean
-    pr_raised: Boolean
     passed: Gate?
 
     nodes: Node with card = this
@@ -32,6 +27,7 @@ entity Card {
         shaping -> filed
         in_progress -> shaping
         in_progress -> in_review
+        in_progress -> landed
         in_review -> in_progress
         in_review -> shaping
         in_review -> landed
@@ -63,9 +59,6 @@ entity Attempt {
     kind: AttemptKind
     node: Node? when kind = drive
     status: running | committed | reverted
-    ci_passed: Boolean when kind = drive
-
-    main_bound: node.placement = tidy_branch or (node.amends != null and node.amends.main_bound)
 
     transitions status {
         running -> committed
@@ -89,7 +82,7 @@ entity Finding {
 invariant PlacementFitsKind {
     for n in Nodes:
         (n.placement = inside_commit implies n.kind = amend) and (n.kind = amend implies n.placement = inside_commit)
-            and ((n.placement = tidy_branch or n.placement = under_advance) implies n.kind = tidy)
+            and ((n.placement = bottom or n.placement = under_advance) implies n.kind = tidy)
 }
 
 invariant OneDriveInHand {
@@ -99,11 +92,11 @@ invariant OneDriveInHand {
 
 rule Start {
     when: UserStartsCard(output, autopilot)
-    ensures: Card.created(status: shaping, output: output, autopilot: autopilot, blocked: false, pr_raised: false, passed: null)
+    ensures: Card.created(status: shaping, output: output, autopilot: autopilot, blocked: false, passed: null)
 }
 
 rule Go {
-    when: UserSaysGo(card, finish)
+    when: UserSaysGo(card)
     requires: card.status = shaping and not card.blocked
     requires: card.output = issue or card.nodes.all(n => n.kind != decision or n.status = done)
     ensures:
@@ -113,7 +106,6 @@ rule Go {
                 AttemptReverts(attempt: a)
         else:
             card.status = in_progress
-            card.finish = finish
 }
 
 rule SetAutopilot {
@@ -139,7 +131,6 @@ rule TakeDrive {
 rule Committed {
     when: AttemptPasses(attempt)
     requires: attempt.kind = drive and attempt.status = running
-    requires: not attempt.main_bound or attempt.ci_passed
     ensures: attempt.status = committed
     ensures: attempt.node.status = done
     ensures: attempt.card.passed = null
@@ -160,7 +151,6 @@ rule Triage {
         if f.kind = goal_change:
             card.status = shaping
             card.passed = null
-            card.pr_raised = false
             for a in card.running:
                 AttemptReverts(attempt: a)
         else if f.kind = target_change:
@@ -183,7 +173,6 @@ rule Triage {
             card.passed = null
             if card.status = in_review:
                 card.status = in_progress
-                card.pr_raised = false
             if f.of != null:
                 f.of.prerequisites.add(node)
                 for a in f.of.attempts where status = running:
@@ -211,7 +200,6 @@ rule Restart {
     requires: card.status in {in_progress, in_review}
     ensures: card.status = in_progress
     ensures: card.passed = null
-    ensures: card.pr_raised = false
     ensures:
         for a in card.running:
             AttemptReverts(attempt: a)
@@ -226,15 +214,12 @@ rule Restart {
 }
 
 rule Restack {
-    when: Restacked(card, base_landed)
-    requires: card.status = in_review and card.pr_raised
+    when: Restacked(card)
+    requires: card.status in {in_progress, in_review} and card.in_hand.count = 0
+    ensures: card.status = in_progress
     ensures:
         if card.passed = definition_of_done:
             card.passed = code_review
-    ensures:
-        if base_landed:
-            card.status = in_progress
-            card.pr_raised = false
 }
 
 rule PassGate {
@@ -253,7 +238,6 @@ rule Park {
     when: Parks(card, by_user)
     requires: card.status in {shaping, in_progress, in_review} and not card.blocked
     requires: by_user or card.autopilot
-    requires: not card.pr_raised
     ensures: card.blocked = true
     ensures:
         for a in card.running:
@@ -267,19 +251,11 @@ rule Resume {
     ensures: card.autopilot = autopilot
 }
 
-rule Finish {
-    when: FinishDecided(card, outcome, user_agreed)
-    requires: card.status = in_review and not card.blocked and not card.pr_raised
-    requires: outcome = card.finish or user_agreed or (card.autopilot and outcome = no_pr)
-    ensures:
-        if outcome = no_pr:
-            card.status = landed
-        else:
-            card.pr_raised = true
-}
-
-rule Merged {
-    when: UserMerged(card)
-    requires: card.status = in_review and card.pr_raised
+rule UserLanded {
+    when: UserLands(card)
+    requires: card.status in {in_progress, in_review}
     ensures: card.status = landed
+    ensures:
+        for a in card.running:
+            AttemptReverts(attempt: a)
 }
