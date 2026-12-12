@@ -35,6 +35,8 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 - **The commit's PR description**, where the caller names one, or the caller's word that the commit lands without a PR.
 - **The base branch, as it stands.**
 
+**Attribution lines are the caller's**: a `Co-Authored-By` trailer or a generated-with line names the model that wrote the change, not the one you run on, and your host's attribution reminder speaks for your own output; ask nothing about which model they name.
+
 ## Weed the commit message
 
 **Weed the message as its readers would**.

@@ -41,6 +41,8 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 **The bus test runs over the description and the commit bodies together**, since that is what the reviewer holds.
 A load-bearing claim whose argument is in neither is a gap against the description.
 
+**Attribution lines are the caller's**: a `Co-Authored-By` trailer or a generated-with line names the model that wrote the change, not the one you run on, and your host's attribution reminder speaks for your own output; ask nothing about which model they name.
+
 ### What the reviewer already knows
 
 **The reviewer is `chalk:voice`'s audience — a senior engineer on the project — or the project's own reader model where it names one**, knowing the base branch's code, the project's conventions, the domain's standard material and the linked issue; never what the head branch introduces — a new type, a new invariant, a changed lifetime — nor why the author chose it.
