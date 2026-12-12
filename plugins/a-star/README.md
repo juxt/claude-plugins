@@ -63,14 +63,14 @@ A⭐ aims to solve the following problems, and optimises for sustainability — 
 ## What A⭐ does, and what it doesn't
 
 **A⭐ owns the whole process, and `/a-star <card>` is the way in.**
-It is stated as a state machine in [`spec/machine.allium`](spec/machine.allium) — what each move needs to be true — and how each rule is carried out in [`spec/conduct.md`](spec/conduct.md).
+It is stated as a state machine in [`spec/machine.allium`](spec/machine.allium) — the card as a Kanban card (Anderson) moving through `shaping`, `in_progress`, `in_review` and `landed`, over a Mikado graph of nodes and the attempts on them — and how each rule is carried out in [`spec/conduct.md`](spec/conduct.md).
 
 - **It does:**
   - agree the goal with you — what the card is for, and how you'll know it's done, reasoned as a KAOS goal model (van Lamsweerde) — until you say go;
   - pick the card up: update the tracker, create or check out the branch;
-  - dart to the goal with a cheap sub-agent, and turn what the dart found into sub-goals;
-  - drive each sub-goal to a commit through a drive sub-agent, as one tidy, advance or amend — a drive that turns up a prerequisite reverts, Mikado-style, and is tried again after it;
-  - triage what darts and drives turn up, and take each move — dart, drive, revert, replan, park or done — without asking you, the route being its own — a replan brings the goal back to you;
+  - dart to the goal with a cheap sub-agent, and turn what the dart found into the graph's nodes;
+  - drive each node to a commit through a drive sub-agent, as one tidy, advance or amend — a drive that turns up a prerequisite reverts, Mikado-style, and is tried again after it;
+  - triage what darts and drives turn up, and take each move — dart, drive, restack, a definition-of-done gate or park — without asking you, the route being its own — a change to the goal comes back to you;
   - decide the finish with you, a PR or not;
   - park the work so a later session resumes from the issue;
   - adjust all of this to whether you're watching: `/a-star:autopilot on` or `off`.
@@ -86,7 +86,7 @@ It is stated as a state machine in [`spec/machine.allium`](spec/machine.allium) 
   - how a commit message, PR description or issue is written, and what the tracker wants.
 
 - **Three choices are A⭐'s own, and your project answers them**: for a main-bound tidy's branch, what to verify; for the feature branch, what to verify, whether to push each commit and when a commit is done, for every commit on it, tidies that aren't main-bound included; and branch cleanup.
-  Where it doesn't answer one, A⭐ asks, bar two defaults in `spec/conduct.md`'s `BeginPlanning`: branch cleanup, and verifying each commit with Continuous Delivery's commit stage — its own tests and those of the code it touched — wherever CI runs the rest on the pushed branch.
+  Where it doesn't answer one, A⭐ asks, bar two defaults in `spec/conduct.md`'s `Start`: branch cleanup, and verifying each commit with Continuous Delivery's commit stage — its own tests and those of the code it touched — wherever CI runs the rest on the pushed branch.
   Your definition of done gates what reaches you for review, each commit and the finish, not a drive's own verification.
   Where each commit goes is A⭐'s rule, not your project's, and so is that a main-bound tidy's branch is pushed and done once CI passes on it.
 
@@ -95,8 +95,8 @@ It is stated as a state machine in [`spec/machine.allium`](spec/machine.allium) 
 - `/a-star [issue]` — plan the work with you, then pick it up and carry it through; also "pick up #N", "start on #N", "let's plan this"
 - `/a-star:autopilot on|off` — say whether you're watching ("I'm going AFK", "I'm back"); autopilot starts off, unless the session runs headless or scheduled
   On autopilot the session flies within your goal: it decides what it can, records every decision for review, and parks what it can't; the go and merging stay yours
-- `/a-star:dart` — reach the goal end-to-end, and break the card into sub-goals
-- `/a-star:drive <sub-goal>` — commit one sub-goal to the project's standards: a tidy, an advance, or an amend of an earlier commit, reverting for a prerequisite if need be
+- `/a-star:dart` — reach the goal end-to-end, and break the card into nodes
+- `/a-star:drive <node>` — commit one node to the project's standards: a tidy, an advance, or an amend of an earlier commit, reverting for a prerequisite if need be
 
 **You own the goal; A⭐ owns the route.**
 The goal is a story card in Ron Jeffries' three Cs — the card, the conversation that agrees it, the confirmation of how you'll know it's done — and only you change it.
