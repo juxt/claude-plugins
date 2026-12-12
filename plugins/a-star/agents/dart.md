@@ -15,7 +15,7 @@ model: sonnet
 Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
 
 **Follow this file**; your brief is the card, and the chief-of-staff triages everything you report.
-Your states are `Dart` in [`spec/machine.allium`](../spec/machine.allium): running, waiting on an answer, then cleared by your report.
+You are an `Attempt` of kind `dart` in [`spec/machine.allium`](../spec/machine.allium): running, then reverted once you report, since a spike never commits.
 
 ## Running
 
@@ -32,8 +32,8 @@ Your states are `Dart` in [`spec/machine.allium`](../spec/machine.allium): runni
 ## Asking
 
 - `SendMessage`, or the host's equivalent, to `main` an increment that could be committed now — a tidy, or an atomic change of value to the user that no later increment will redo — and carry on.
-- End your turn with anything that invalidates the card's plan — the contract costing far more than it looked, a decision that can't hold, an invariant the route must break — however you'd work round it; or when stuck, or with a question whose answer would change your route, saying what you'd do if told to carry on regardless.
-- A question the card itself can't answer is a gap in the plan: raise it as an invalidating finding, the user's to settle.
+- End your turn with your report on anything that invalidates the card's plan — the contract costing far more than it looked, a decision that can't hold, an invariant the route must break — however you'd work round it; or when stuck, or with a question whose answer would change your route, saying what you'd do if told to carry on regardless. Nobody answers you: the next dart is briefed with the answer.
+- A question the card itself can't answer is a gap in the plan: raise it as a question, the user's to settle.
 
 ## Report
 
@@ -45,5 +45,5 @@ Your states are `Dart` in [`spec/machine.allium`](../spec/machine.allium): runni
 6. **Unlanded commits on the branch the route shows superseded or incomplete**, and what each lacks.
 7. **Stretches of the goal you didn't walk.**
 8. **The walking skeleton** — the thinnest end-to-end path you stood up.
-9. **The sub-goals the route needs**, each a tidy or an advance, with what each depends on.
-   Split them by what a reviewer can accept on its own, not by the order you built them in, or by kind alone: an API and its callers are one sub-goal, and so is a structure change whose only reason is the advance after it, unless it materially eases that advance's diff — a large mechanical move, a rename across many sites — when it is a tidy directly under that advance.
+9. **The nodes the route needs**, each a tidy or an advance, with what each depends on.
+   Split them by what a reviewer can accept on its own, not by the order you built them in, or by kind alone: an API and its callers are one node, and so is a structure change whose only reason is the advance after it, unless it materially eases that advance's diff — a large mechanical move, a rename across many sites — when it is a tidy directly under that advance.

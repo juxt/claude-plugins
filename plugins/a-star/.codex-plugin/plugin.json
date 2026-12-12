@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "A-star",
     "shortDescription": "Find the route, then land reviewable changes",
-    "longDescription": "Explore a card end-to-end with a disposable dart, then drive each discovered sub-goal into a small, compliant commit.",
+    "longDescription": "Explore a card end-to-end with a disposable dart, then drive each discovered node into a small, compliant commit.",
     "developerName": "JUXT",
     "category": "Coding",
     "capabilities": [
@@ -31,7 +31,7 @@
     "defaultPrompt": [
       "Plan and carry this card through with A-star.",
       "Throw a dart at this card's goal.",
-      "Drive the next ready sub-goal."
+      "Drive the next ready node."
     ],
     "screenshots": []
   }
