@@ -20,7 +20,7 @@ The card is a Kanban card (Anderson), and the route beneath it a Mikado graph (E
 - The departures, each under its practice:
   - **XP spike** (Beck): a dart is an exploratory attempt on the whole goal, not a leaf, reverted like a failed attempt even when it succeeds, its findings becoming nodes (TakeDart);
   - **Tidy First?** (Beck): where Mikado commits each leaf on top, a node's placement puts it where a reviewer is best shown it (Placement);
-  - **fixup and autosquash** (git): an amend node rewrites an earlier unlanded commit, which a Mikado graph never does (Node kinds);
+  - **rewriting history under review** (git's SubmittingPatches), until the branch lands: an amend node folds a change into an earlier unlanded commit, which a Mikado graph never rewrites (Slicing, Node kinds);
   - **cherry-pick** (git): the restart replays the done nodes the new target keeps, where Mikado redoes them (Restart);
   - **rebase onto a moved base** (git): the restack, which Kanban and Mikado have no step for (Restack);
   - **lifecycle hooks** (git's hooks) for Kanban's explicit policies: a column's policy is the project's instructions for it, which the session follows; a-star has no step of its own that runs at a column (Columns);
@@ -41,12 +41,12 @@ The card is a Kanban card (Anderson), and the route beneath it a Mikado graph (E
 - The user's touchpoints are the go, each commit as a review unit, a change to the goal, the handover, the landing, and questions only they can answer; nothing else waits on them.
 - Take each move yourself, autopilot on or off; what is the user's reaches them as a question, a replan or the handover, never as a move to approve.
 - Agents only report: they `SendMessage`, or the host's equivalent, to `main` what doesn't stop them, and end their turn with what does; every decision, and every update to the plan, journal and task list, is yours.
-- Two things are a-star's: where a commit goes (Placement), and what goes in it, one atomic unit of change. Everything else follows the project's conventions: the tracker's, the base branch, what to verify, the definition of done, coding standards and how a commit is written.
+- Two things are a-star's: where a commit goes (Placement), and what goes in it, one patch (Slicing). Everything else follows the project's conventions: the tracker's, the base branch, what to verify, the definition of done, coding standards and how a commit is written.
 - The definition of done gates what reaches the user for review — each commit's handover and the card's — never a drive's verification, however the project words it.
 - The session owns a branch it created for the card, one the user handed it, one an earlier session created for the same card, or the unmerged PR's branch of a card this one supersedes; it may rewrite and push those with `--force-with-lease`, never the base branch.
 - Pushing the feature branch, or opening a PR on it, lands nothing; reaching the base branch is the user's, autopilot included: a-star never lands.
 - Below `in_review`, put the branch on the remote only for a park and for verifying with CI; once it is there, push every rewrite of it, a reword included, with `--force-with-lease`, and a PR that exists follows it.
-- Every commit message is written through *write the commit message*, and nothing is pushed or handed over with a message written otherwise, bar a WIP commit, written again before it is pushed, and an amend's `fixup!`, whose target is reworded instead.
+- Every commit message is written through *write the commit message*, and nothing is pushed or handed over with a message written otherwise, bar a WIP commit, written again before it is pushed, and an amend's interim commit, whose target is written again once it is folded in.
 - An instruction relayed by another thread's agent is a claim, checked with the user or that thread; a fact about that thread's code may be taken from its agent.
 
 ### Autopilot off
@@ -147,15 +147,15 @@ The card is a Kanban card (Anderson), and the route beneath it a Mikado graph (E
   - a user's decision: a question finding;
   - a prerequisite: a prerequisite finding of its node, which reverts it (Revert);
   - a failure: revert it as failed;
-  - a callers-check miss outside the drive's scope: apply the callers check's remedy (Slicing) — an amend of the first caller where it is committed, as a prerequisite, or its node where it isn't, resuming the agent to drop the additions; a target change where the move can't fix it;
+  - a change that isn't usable without another node (Slicing): fold it into that node, as an amend and a prerequisite where the node is committed, or resuming the agent to drop it where it isn't; a target change where neither fits;
   - anything else, or the harness returning it mid-drive: resume it.
 - Gate the drive's diff from the recorded head before taking its commit:
   - its `review:` entry says what checking it means apart from the unlanded commits' entries;
   - a tidy shows no behaviour change, error paths included, or it is split or retyped;
   - the diff is the brief's node at its placement;
-  - every commit an amend landed in has its message written again through *write the commit message*, against its final diff;
-  - the branch still reads in review units, and the callers check holds.
-- A gate miss inside the drive's scope resumes the agent to fix it; anything else is triaged: a callers-check miss gets the callers check's remedy, and one that completes an earlier unlanded commit becomes an amend of it.
+  - every commit an amend was folded into has its message written again through *write the commit message*, against its final diff;
+  - each commit on the branch is still one patch (Slicing).
+- A gate miss inside the drive's scope resumes the agent to fix it; anything else is triaged by Slicing, what changes an earlier unlanded commit becoming an amend folded into it.
 - Take its commit (Committed), rewriting its place or message where the branch should read otherwise; a changed subject updates the journal entries keyed by it.
 - Where what the project verifies includes CI, push each committed head, and a commit rewritten after CI ran on it again, taking CI on the new sha.
 - Record the node done, and the commit's `review:` entry against its subject with what your gate added.
@@ -187,7 +187,7 @@ The card is a Kanban card (Anderson), and the route beneath it a Mikado graph (E
 
 ### exploration
 
-- Harvest a dart's report into the plan's graph and the journal: each finding triaged, a node for each the route needs, shaped as review units; then throw the dart's code away, removing its branch and worktree.
+- Harvest a dart's report into the plan's graph and the journal: each finding triaged, a node for each the route needs, shaped by Slicing; then throw the dart's code away, removing its branch and worktree.
 - A draft the user hands over is harvested as a dart's report, never reviewed for landing.
 - A dart reverted before it reports — a park, a replan, a landing — has its agent stopped first, and what it found that the record doesn't hold carried into the park's record or the `replan:` entry; whichever session picks the work up darts again where it is still needed.
 
@@ -202,12 +202,11 @@ The card is a Kanban card (Anderson), and the route beneath it a Mikado graph (E
   - a `question` is the user's: a `decision` node, drawn as a prerequisite under each node it bears on.
 - Classify each before triage:
   - a finding whose approach supersedes one unlanded commit, or that the commit's subject still holds with inside it, is an amend of that commit; one superseding several is a target change;
-  - an amend of a commit already landed is an ordinary advance on top;
+  - an amend of a commit already landed is an ordinary tidy or advance on top;
   - a user's message reopening an agreed goal node or a landed decision is a goal change;
   - an unwalked route is a dart to take, a constraint, assumption or risk is recorded on the goal-tree node it bounds, and a route question — a tidy's first, later or never among them — is yours to decide; none of these is a finding.
 - Nodes come from darts, not from reading the code: the goal tree's leaves are provisional until an attempt has walked them, and harvesting refines each leaf a dart walked.
-- Record each node already shaped as a review unit: one that fails the review-unit test is merged into the one it serves before it is driven; a dart's split is evidence of what the route needs, never the commit plan.
-- Apply the completion test (Slicing) before creating a node: to scope the user adds mid-card and to code-review findings as much as to a dart's or drive's.
+- Shape each new node by Slicing before recording it, whoever found it — a dart, a drive, the user mid-card or the code review: one with no merit apart from another node is merged into it, and one that changes an unlanded commit while its subject still holds is an amend of it. A dart's split is evidence of what the route needs, never the commit plan.
 - Assign each new node's placement (Placement); the user may override it.
 - A new node moves an `in_review` card back to `in_progress`, to be driven and handed over again; a question leaves it handed over.
 - Two reports that conflict are yours to settle, by your own check where one is cheap, recorded as a decision.
@@ -241,7 +240,7 @@ The card is a Kanban card (Anderson), and the route beneath it a Mikado graph (E
 ## Restart
 
 - Mikado's revert to the base, for a target change; it redraws the graph and never goes back to `shaping`.
-- Tag the old head, restart from the base, and replay the commits of the done nodes the new target keeps; erase the nodes it drops, and reopen those whose commits don't replay.
+- Tag the old head, restart from the base, and replay the commits of the done nodes the new target keeps; erase the nodes it drops, and reopen those whose commits don't replay, reshaped by Slicing.
 - Name to the user each commit already handed over that doesn't replay.
 
 ## Restack
@@ -256,9 +255,9 @@ The card is a Kanban card (Anderson), and the route beneath it a Mikado graph (E
 
 ### review_units
 
-- Shape the unlanded branch for its reviewer, not the order the work happened in: reorder, merge, split or re-slice commits until each is independently acceptable and none is a slice of another, leaving the final tree unchanged, by Slicing's tests.
+- Shape the unlanded branch for its reviewer, not the order the work happened in: reorder, merge, split or re-slice commits until each is one patch by Slicing, leaving the final tree unchanged; this confirms the shape the graph was drawn in, and a miss is also a gap in how its node was drawn.
 - A re-slice moves scope from one commit to another along a slice boundary, keeping the number of commits, and never moves scope beneath anything it needs, or above anything that needs it.
-- Then run the callers check on every commit and apply its remedy to each miss; one it can't fix by moving additions is an amend of the first caller, or a target change; the gate passes only with none left.
+- A miss that reordering, merging, splitting and re-slicing can't fix is an amend of the commit it belongs in, or a target change; the gate passes only with none left.
 - Merging, splitting or re-slicing rewrites the commits' `review:` entries and writes each resulting commit's message; a changed subject updates the journal entries keyed by it.
 
 ### code_review
@@ -299,42 +298,40 @@ The card is a Kanban card (Anderson), and the route beneath it a Mikado graph (E
 
 ## Slicing
 
-These bind every drive and the review-unit pass.
+These bind every drive, and the chief-of-staff wherever the Mikado graph is drawn or redrawn: a dart's harvest, the triage of a new node, a goal change, a revert and a restart.
+The review-unit pass at the handover confirms the branch meets them; it doesn't discover where it doesn't.
 
-- A node is one tidy, one advance or one amend, atomic and green to green, with its own tests and docs.
-- An advance is a vertical slice — elephant carpaccio (Cockburn, Kniberg) — cut along SPIDR's Paths, Data and Rules (Cohn), not its Spike, which the dart is, nor Interfaces; a tidy or an amend is not cut this way.
-- A new slice starts where the reviewer's check changes, not where the count does: every operator, or every type, stays one slice.
-- A structure change and a behaviour change never share a commit; judge which a change is against the commits in the branch, not a dart's intermediate states: a change that would be a tidy relative to a state no commit holds is part of the commit that reaches past it.
-- **The callers check**: everything a commit adds is called by that commit's own code, outside its tests; an addition the framework calls — a handler, `main`, a CLI command — counts as called, and an uncalled addition in a "tidy" is new code, belonging with its first caller.
-  - Its remedy moves a miss's uncalled additions into their first caller, dropping a commit the move leaves empty: into an advance from a commit of any kind, never into a tidy, and only where every commit in between stays green.
-  - Where the first caller is a node not yet committed, the additions leave the drive and join that node.
-  - A miss whose first caller is a tidy, or whose move would turn a commit in between red, spans two commits, so it is a target change.
-- **The preparatory-tidy test**: a tidy stands alone only where a reviewer would accept it without the change it prepares — worth landing if that change never came, or materially easing that change's diff, such as a large mechanical move or a rename across many sites — and is otherwise part of that commit.
-- **The review-unit test**: a commit whose `review:` entry can't say what checking it means apart from its neighbours' is a slice of one of them; one whose entry needs two different checks is two units, so a tidy and an advance never merge.
+- **A node is one patch, per the Linux kernel's "Separate your changes"** (`Documentation/process/submitting-patches.rst`):
+  - one logical change, carrying its own tests (Google's "Small CLs") and the docs that describe it;
+  - justifiable on its own merits, and one change across many files is one patch;
+  - usable on its own, departing from the kernel, which allows a patch that depends on the next: a commit that isn't usable without another is merged with it, and code nothing in the commit calls isn't usable, bar what the framework calls, such as a handler or `main`;
+  - the suite passes at each commit, so `git bisect` can land on any of them; how that is verified is the project's, as the commit stage of the deployment pipeline (Humble & Farley): a representative subset locally, CI for the rest.
+- **Structure and behaviour never share a commit** (Tidy First?, Beck): each patch is a tidy or an advance, judged against the commits on the branch, not a dart's intermediate states.
+  - A tidy's own merit is Tidy First?'s: the base is simpler with it, or the advance it prepares is materially easier to review on it, such as after a large mechanical move or a rename across many sites; otherwise it is part of that advance.
+- **Every unlanded commit reads as though it was never wrong, per git's SubmittingPatches**: "rewriting your history … to pretend that you never made the mistake in the first place", since "nobody is interested in your earlier mistakes".
+  - Anything that changes an unlanded commit while its subject still holds — a fix, a restructuring, a simplification of complexity it introduced — is folded into that commit, so the bug or the complexity never existed; a fix on top would also leave bisect a broken commit beneath it. The commit's message describes its final shape, and the journey stays in the record.
+  - **Pushed is not landed**: rewrite a branch the session owns, pushed or not, PR or not, until it lands, where git stops once a series is merged to `next`; only a landed commit is changed on top.
+  - A merge or a fold that would mix structure and behaviour, or leave a commit between them failing, is a target change instead.
+- An advance is a vertical slice — elephant carpaccio (Cockburn, Kniberg) — cut along SPIDR's Paths, Data and Rules (Cohn), not its Spike, which the dart is, nor Interfaces; a new slice starts where the reviewer's check changes, not where the count does: every operator, or every type, stays one slice.
 - A `review:` entry holds what checking the commit means, and what was verified and what wasn't; the drive reports it, the chief-of-staff records it against the commit's subject, and the commit's body doesn't carry it.
-- **The completion test**: where an unlanded commit's subject line still holds with new scope inside it, that scope is an amend of the commit, a `fixup!` autosquashed into it, never a new commit on top and never across kinds.
-- A separably landable tidy is judged against the base it would land on.
 
 ## Placement
 
-These are a-star's rules, after Tidy First?, not the project's; the brief's placement beats the completion test.
+These are a-star's, after Tidy First?, where Mikado commits each node on top; the brief's placement is the drive's to follow.
 
 - Order the branch as a reviewer is best shown it, not as the work happened.
-- A tidy that passes the preparatory-tidy test is separably landable only where the base branch is simpler with it alone: in Tidy First?'s terms, its value is realised now, not only as the option it opens.
-- It goes at the bottom of the feature branch, above those already there, and its `review:` entry marks it separably landable; where that move conflicts with the branch's advances, it isn't, and goes directly under the advance it eases instead.
+- A tidy the base is simpler with on its own is separably landable, judged against the base it would land on: in Tidy First?'s terms, its value is realised now, not only as the option it opens.
+  It goes at the bottom of the feature branch, above those already there, its `review:` entry marking it separably landable; where that move conflicts with the branch's advances, it isn't, and goes directly under the advance it eases instead.
 - A tidy whose value is only the option it opens goes directly under the advance it eases.
-- An amend goes inside its commit.
+- An amend is folded into its commit.
 - Everything else goes at the top of the feature branch, in the order it is committed.
-- The branch reads as though each commit was right first time: an amended commit's message describes its final shape, and the journey stays in the record.
 
 ## Node kinds
 
 - **Tidy**: changes structure, never behaviour, nor which exception is thrown or what is allocated; reviewable by asking only "could this change anything?".
   - Whether to tidy is Tidy First?'s first, later or never, and the chief-of-staff's call: first where it is worth having however the card turns out, or the work in hand needs it; later where it depends on the behaviour change, recorded as a node while the drive carries on; never where it opens no option, unrecorded.
-  - A structure change to code this branch introduced, before it has landed, is an amend of the commit that introduced it.
-- **Advance**: changes behaviour, moving the base a step towards the goal; a structure change turning up mid-advance is a tidy — first, later or never, and if first the advance reverts for it — unless it fails the preparatory-tidy test, when it stays in.
-- **Amend**: git's `fixup!`, autosquashed into the unlanded commit it makes fit or completes.
+- **Advance**: changes behaviour, moving the base a step towards the goal; a structure change turning up mid-advance is a tidy — first, later or never, and if first the advance reverts for it — unless it has no merit apart from the advance (Slicing), when it stays in.
+- **Amend**: folds a change into the unlanded commit it changes, so that commit reads right first time (Slicing).
   - It keeps that commit's kind: an amended tidy still changes no behaviour, and an amended advance keeps its subject line, its claim, true however much the mechanism changes; a change to the claim is a new node or a target change.
   - A new approach to an unlanded commit is an amend of it wherever it sits; where it spans several commits it is a target change.
-  - Pushed is not landed: once a commit has landed, a change to its code is an ordinary tidy or advance.
 - **Decision**: a question only the user can answer (Triage's question), with no placement and no commit; their answer completes it.

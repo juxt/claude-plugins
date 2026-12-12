@@ -46,4 +46,4 @@ You are an `Attempt` of kind `dart` in [`spec/machine.allium`](../spec/machine.a
 7. **Stretches of the goal you didn't walk.**
 8. **The walking skeleton** — the thinnest end-to-end path you stood up.
 9. **The nodes the route needs**, each a tidy or an advance, with what each depends on.
-   Split them by what a reviewer can accept on its own, not by the order you built them in, or by kind alone: an API and its callers are one node, and so is a structure change whose only reason is the advance after it, unless it materially eases that advance's diff — a large mechanical move, a rename across many sites — when it is a tidy directly under that advance.
+   Shape each as one patch, as Slicing does — an API and its callers are one node — not by the order you built them in, or by kind alone.

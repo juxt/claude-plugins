@@ -41,15 +41,17 @@ Where a spec departs from one, it says so at the citation, and the row notes it.
 | Mikado Method | Ellnestam & Brolund | the route: nodes `open` or `done`, attempts on leaves that commit or revert, prerequisites drawn beneath, nodes erased, and the restart as its revert to the base | conduct.md's The machine's practices, `TakeDrive`, `Revert`, `Erase`, `Restart` |
 | XP spike | Beck | the dart: an exploratory attempt on the whole goal, always reverted, its findings nodes; departs from Mikado, whose attempts are on leaves | `TakeDart`, `agents/dart.md` |
 | Walking skeleton | Cockburn | the dart's first end-to-end path | `agents/dart.md` |
-| *Tidy First?* | Beck | structure and behaviour never share a commit: tidy, advance; and placement, departing from Mikado's commit-on-top | Slicing, Placement, Node kinds |
-| fixup and autosquash | git | the amend node, rewriting an earlier unlanded commit; departs from Mikado | Node kinds |
+| "Separate your changes" | Linux kernel, `Documentation/process/submitting-patches.rst` | what a node is: one patch, one logical change with its docs, justifiable on its own merits, building at each; departs in merging a patch that isn't usable without the next | Slicing |
+| Small CLs | Google's engineering practices | a change's tests in the same commit | Slicing |
+| *Tidy First?* | Beck | structure and behaviour never share a commit: tidy, advance; a tidy's own merit; and placement, departing from Mikado's commit-on-top | Slicing, Placement, Node kinds |
+| Rewriting history under review | git's `Documentation/SubmittingPatches` | anything changing an unlanded commit folded into it, the amend node; departs from git in rewriting until the branch lands, not until it reaches `next`, and from Mikado | Slicing, Node kinds |
 | cherry-pick; rebase | git | the restart's replay of the done nodes it keeps, where Mikado redoes them; the restack onto a moved base | `Restart`, `Restack` |
 | Elephant carpaccio; SPIDR | Cockburn, Kniberg; Cohn | how an advance is sliced | Slicing |
 | "Obviously no bugs" | Hoare | the bar a commit meets in review | `agents/drive.md` |
 | Simple, not easy | Hickey, *Simple Made Easy* | un-braided concerns, derived state | `agents/drive.md` |
 | Essential vs accidental complexity | Moseley & Marks, *Out of the Tar Pit* | complexity earns its place in the commit | `agents/drive.md` |
 | Make illegal states unrepresentable; YAGNI | Minsky; XP | types over checks; no unasked generality | `agents/drive.md` |
-| Commit stage of the deployment pipeline | Humble & Farley, *Continuous Delivery* | what a drive verifies | `agents/drive.md`'s Verify |
+| Commit stage of the deployment pipeline | Humble & Farley, *Continuous Delivery* | how each commit passing the suite is verified | Slicing; `agents/drive.md`'s Verify |
 | Chief-of-staff | the role in companies and governments | the main session towards the user: delegation by intent, completed staff work, no surprises, BLUF | General |
 | Two-way and one-way doors | Bezos | which calls are the session's, and which the user's | General, Autopilot on |
 | Pilot Monitoring; autopilot | aviation's Crew Resource Management | calling out deviations while the user watches; flying within intent while they don't | General, Autopilot on |
