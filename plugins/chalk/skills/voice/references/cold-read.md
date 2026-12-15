@@ -12,7 +12,8 @@ Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, etc. per RFC 2119.
   Give it only the same inputs the named agent accepts.
   Choose the host's lower-cost balanced model at medium reasoning effort; resolve the concrete model name when spawning rather than recording a provider-specific name here.
 
-- **Pass a linked or parent issue as a file holding its body verbatim** — no comments, no summary, no annotation — fetched by the chalk github agent, or directly with `gh issue view <n> --json body`.
+- **Where the agent accepts a linked or parent issue, pass its body verbatim in a file.**
+  Fetch it through the Chalk GitHub agent or directly with `gh issue view <n> --json body`.
 
 - You MUST NOT give it the session or the plan.
 

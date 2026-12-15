@@ -87,10 +87,13 @@ You MUST load these skills first:
 
 3. **Weed the message.**
 
-   **Delegate to the `weed-commits` agent** over the drafted message, in a file, beside the diff it describes — the staged diff, or for a reword the commit's — passing the base branch, the commit's PR or whether it lands without one, and nothing of the session's reasoning.
-   Apply its findings to the draft, and send it back until it has no `high` question left.
+   **Delegate to the `weed-commits` agent** as the caller's side of `chalk:voice`'s [`references/cold-read.md`](../voice/references/cold-read.md#the-callers-side) sets out, passing the draft's path, the base branch, and the commit's PR or whether it lands without one.
+   For a new commit, the agent reads the staged diff.
+   For a reword, also identify the commit whose diff the agent should read.
 
 4. **Commit, or for a reword hand the message back.**
+
+   Finalize the message only once `weed-commits` has no `high` question left.
 
    Commit the weeded message: headline, blank line, body. Present the exact message in the host before invoking the commit; where the host's command approval displays it in full, that request is the user's review point.
    Commit what is staged and nothing else; push nothing and rewrite no earlier commit.
